@@ -166,6 +166,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 .mode[data-act=chars]{background:linear-gradient(180deg,#FFE57A,#F2B632);box-shadow:0 5px 0 #B07C12,inset 0 3px 0 rgba(255,255,255,.55)}
 .mode[data-act] small{color:rgba(255,255,255,.97)!important;text-shadow:0 1px 0 rgba(0,0,0,.4),0 0 2px rgba(0,0,0,.25)}
 .cdbig{display:inline-block;margin:0 0 10px;padding:4px 14px;border-radius:999px;border:3px solid var(--ink);background:linear-gradient(180deg,#FF9A8A,#E2453A);box-shadow:0 4px 0 #9A2A22,inset 0 3px 0 rgba(255,255,255,.45);color:#fff;font-weight:900;font-size:15px;text-shadow:0 2px 0 var(--ink),1px 0 0 var(--ink),-1px 0 0 var(--ink),0 -1px 0 var(--ink)}
+.vt{text-align:left;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 12px;margin:10px 0;box-shadow:0 4px 0 #C9A25E}.vt p{margin:6px 0;font-size:14px;line-height:1.5}.vt b{display:inline-block;min-width:70px;color:#3F8FCC}.vtc{color:#fff;font-weight:900;border:2.5px solid var(--ink);border-radius:999px;padding:1px 10px;text-shadow:0 1px 0 var(--ink),1px 0 0 var(--ink),-1px 0 0 var(--ink)}.vt em{font-style:normal;font-weight:900;border:2px solid var(--ink);border-radius:8px;padding:0 6px;margin-left:4px}.g5{background:#D8DCE3}.vt .real{font-size:12.5px;color:#6B6058;border-top:2px dashed #E3D3B0;padding-top:6px}
 /* ===== UX 優化 ===== */
 .toast{top:calc(env(safe-area-inset-top) + 12px);bottom:auto;transform:translate(-50%,-150%);opacity:0;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .2s;z-index:120}
 .toast.on{transform:translate(-50%,0);opacity:1}
@@ -600,6 +601,16 @@ const CORE = (() => {
   const v = (c, k) => { const x = CARDS[c.id].v[k]; let r = Array.isArray(x) ? x[c.up ? 1 : 0] : x; if (c.m && typeof r === 'number' && !['n', 'e', 'x', 'c', 'g'].includes(k)) r = Math.ceil(r * 1.5); return r; };
   const CARDS = {
     spray: { n: '噴霧消毒', t: 'atk', r: 'common', cost: 1, tg: 'enemy', v: { d: [6, 9] }, d: c => [`造成 {${v(c, 'd')}} 點清除傷害`], e: (C, x) => hit(C, x.tgt, v(x.c, 'd')) },
+    bait: { n: '誘餌站', t: 'atk', r: 'common', cost: 1, tg: 'enemy', v: { d: [5, 7], s: [3, 4] }, d: c => [`造成 {${v(c, 'd')}} 點傷害`, `{鼠類}吃到毒餌：再 {${v(c, 's')}} 層{感染}`], e: (C, x) => { hit(C, x.tgt, v(x.c, 'd')); if (x.tgt && x.tgt.tags.includes('rodent')) give(C, x.tgt, 'infect', v(x.c, 's')); } },
+    laser: { n: '雷射驅鳥', t: 'skl', r: 'common', cost: 1, tg: 'enemy', v: { s: [1, 2] }, d: c => [`{鳥類}暫停下一次行動`, `其他敵人 {${v(c, 's')}} 層{虛弱}`, `抽 {1} 張牌`], e: (C, x) => { if (x.tgt && x.tgt.tags.includes('bird')) { x.tgt.stun = 1; push(C, { k: 'mech', who: x.tgt.uid, t: '被驅離' }); } else give(C, x.tgt, 'weak', v(x.c, 's')); draw(C, 1); } },
+    cover: { n: '飼料槽加蓋', t: 'pow', r: 'uncommon', cost: 1, tg: 'self', v: { b: [3, 4] }, d: c => [`整場戰鬥：{鳥類}、{鼠類}`, `每次攻擊 −{${v(c, 'b')}}`], e: (C, x) => { C.p.pw.cover += v(x.c, 'b'); } },
+    manure: { n: '清糞除蛆', t: 'atk', r: 'common', cost: 1, tg: 'all', v: { d: [5, 7] }, d: c => [`對所有敵人造成 {${v(c, 'd')}} 點`, `{蚊蠅}不能再繁殖`], e: (C, x) => { C.noBreed = 1; allE(C).forEach(e => hit(C, e, v(x.c, 'd'))); } },
+    drain: { n: '清除積水', t: 'skl', r: 'common', cost: 0, tg: 'self', v: { s: [2, 3] }, d: c => [`所有{蚊蠅}{牛蜱} {${v(c, 's')}} 層{虛弱}`, `抽 {1} 張牌`], e: (C, x) => { allE(C).filter(e => e.tags.includes('insect') || e.tags.includes('tick')).forEach(e => give(C, e, 'weak', v(x.c, 's'))); draw(C, 1); } },
+    transfer: { n: '場外轉運台', t: 'def', r: 'uncommon', cost: 1, tg: 'self', v: { b: [6, 9] }, d: c => [`獲得 {${v(c, 'b')}} 點防護`, `{車輛}這回合的攻擊無效`], e: (C, x) => { block(C, v(x.c, 'b')); C.p.noVeh = 1; } },
+    visitlog: { n: '訪客登記', t: 'skl', r: 'common', cost: 0, tg: 'enemy', v: { s: [1, 2] }, d: c => [`{人員}暫停下一次行動`, `其他敵人 {${v(c, 's')}} 層{易感}`], e: (C, x) => { if (x.tgt && x.tgt.tags.includes('person')) { x.tgt.stun = 1; push(C, { k: 'mech', who: x.tgt.uid, t: '登記管制' }); } else give(C, x.tgt, 'vuln', v(x.c, 's')); } },
+    broadis: { n: '廣效消毒劑', t: 'atk', r: 'uncommon', cost: 1, tg: 'enemy', v: { d: [6, 8] }, d: c => [`造成 {${v(c, 'd')}} 點傷害`, `對{病毒}、{細菌} ×2`], e: (C, x) => hit(C, x.tgt, v(x.c, 'd')) },
+    acidis: { n: '酸鹼消毒劑', t: 'atk', r: 'uncommon', cost: 2, tg: 'enemy', v: { d: [11, 14] }, d: c => [`造成 {${v(c, 'd')}} 點傷害`, `對{口蹄疫}、{非洲豬瘟} ×2`], e: (C, x) => hit(C, x.tgt, v(x.c, 'd')) },
+    quicklime: { n: '生石灰', t: 'atk', r: 'common', cost: 1, tg: 'enemy', v: { d: [6, 8], b: [3, 4] }, d: c => [`造成 {${v(c, 'd')}} 點傷害，對{原蟲} ×2`, `獲得 {${v(c, 'b')}} 點防護`], e: (C, x) => { hit(C, x.tgt, v(x.c, 'd')); block(C, v(x.c, 'b')); } },
     pool: { n: '消毒池', t: 'def', r: 'common', cost: 1, tg: 'self', v: { b: [5, 8] }, d: c => [`獲得 {${v(c, 'b')}} 點防護`], e: (C, x) => block(C, v(x.c, 'b')) },
     isolate: { n: '隔離觀察', ch: 'pig', t: 'skl', r: 'common', cost: 1, tg: 'enemy', v: { d: [4, 6], s: [2, 3] }, d: c => [`造成 {${v(c, 'd')}} 點傷害`, `給予 {${v(c, 's')}} 層{易感}`], e: (C, x) => { hit(C, x.tgt, v(x.c, 'd')); give(C, x.tgt, 'vuln', v(x.c, 's')); } },
     trap: { n: '捕鼠站', t: 'atk', r: 'common', cost: 1, tg: 'enemy', v: { d: [4, 5] }, tag: 'rodent', d: c => [`造成 {${v(c, 'd')}} 點傷害 2 次`, `對{鼠類}傷害加倍`], e: (C, x) => { const m = x.tgt && x.tgt.tags.includes('rodent') ? 2 : 1; hit(C, x.tgt, v(x.c, 'd') * m); hit(C, x.tgt, v(x.c, 'd') * m); } },
@@ -698,10 +709,10 @@ const CORE = (() => {
     dirt: { n: '污染', t: 'status', r: 'curse', cost: -2, tg: 'self', v: {}, ethereal: 1, d: () => [`{無法打出}`, `回合結束在手上：失去 {2} 健康`, `會自己消失`] },
   };
   const CHARS = {
-    pig: { n: '養豬場長', sp: 'pig', hp: 70, deck: ['spray', 'spray', 'spray', 'spray', 'spray', 'pool', 'pool', 'pool', 'pool', 'isolate'], relic: 'render', d: '血量厚、打得穩。對手是 PED、口蹄疫、非洲豬瘟。' },
-    broiler: { n: '肉雞場長', sp: 'poultry', hp: 60, deck: ['spray', 'spray', 'spray', 'spray', 'pool', 'pool', 'pool', 'pool', 'litter', 'eyedrop'], relic: 'tunnel', d: '牌便宜、節奏快，一回合連打很多張。對手是球蟲、新城病、禽流感。' },
-    dairy: { n: '乳牛場長', sp: 'cattle', hp: 84, deck: ['spray', 'spray', 'spray', 'spray', 'spray', 'pool', 'pool', 'pool', 'milking', 'teatdip'], relic: 'mistfan', d: '健康最多、防護能留到下回合，穩紮穩打。對手是乳房炎、牛結節疹、牛結核病。' },
-    layer: { n: '蛋雞場長', sp: 'poultry', hp: 74, deck: ['spray', 'spray', 'spray', 'spray', 'pool', 'pool', 'pool', 'pool', 'collect', 'eggwash'], relic: 'eggbelt', d: '會回血、會賺錢，打長期戰。對手是球蟲、新城病、禽流感。' },
+    pig: { n: '養豬場長', sp: 'pig', hp: 70, deck: ['spray', 'spray', 'spray', 'pool', 'pool', 'pool', 'pool', 'isolate', 'trap', 'control'], relic: 'render', d: '血量厚、打得穩。對手是 PED、口蹄疫、非洲豬瘟。' },
+    broiler: { n: '肉雞場長', sp: 'poultry', hp: 60, deck: ['spray', 'spray', 'pool', 'pool', 'pool', 'quicklime', 'litter', 'eyedrop', 'birdnet', 'lamp'], relic: 'tunnel', d: '牌便宜、節奏快，一回合連打很多張。對手是球蟲、新城病、禽流感。' },
+    dairy: { n: '乳牛場長', sp: 'cattle', hp: 84, deck: ['spray', 'spray', 'spray', 'pool', 'pool', 'pool', 'milking', 'teatdip', 'tickdip', 'lamp'], relic: 'mistfan', d: '健康最多、防護能留到下回合，穩紮穩打。對手是乳房炎、牛結節疹、牛結核病。' },
+    layer: { n: '蛋雞場長', sp: 'poultry', hp: 74, deck: ['spray', 'spray', 'pool', 'pool', 'pool', 'quicklime', 'collect', 'eggwash', 'birdnet', 'lamp'], relic: 'eggbelt', d: '會回血、會賺錢，打長期戰。對手是球蟲、新城病、禽流感。' },
   };
   const STARTER = CHARS.pig.deck;
   const TALENTS = {
@@ -730,7 +741,7 @@ const CORE = (() => {
     swilltruck: { n: '廚餘車', hp: [44, 48], tags: ['vehicle'], art: 'swill', ai: (e, C, r) => (e.turn % 2 === 0 ? { k: 'infect', x: 6, label: '傾倒廚餘' } : { k: 'atk', d: 13, label: '撞擊' }) },
     birds: { n: '候鳥群', hp: [28, 32], tags: ['bird'], art: 'birds', ai: (e, C, r) => [{ k: 'atk', d: 10, label: '俯衝' }, { k: 'card', card: 'dirt', x: 2, label: '糞便污染' }, { k: 'atk', d: 4, x: 3, label: '群聚' }][e.turn % 3] },
     smuggler: { n: '走私肉品客', hp: [34, 38], tags: ['person'], art: 'smuggler', ai: (e, C, r) => (e.turn % 2 === 0 ? { k: 'atk', d: 9, blk: 8, label: '閃躲' } : { k: 'infect', x: 4, label: '夾帶肉品' }) },
-    ratking: { n: '鼠王', hp: [48, 52], tags: ['rodent'], art: 'ratking', ai: (e, C, r) => [{ k: 'atk', d: 7, x: 2, label: '啃咬' }, { k: 'summon', id: 'rats', label: '呼叫鼠群' }, { k: 'buff', str: 3, label: '囤糧' }][e.turn % 3] },
+    ratking: { n: '鼠王', hp: [40, 44], tags: ['rodent'], art: 'ratking', ai: (e, C, r) => [{ k: 'atk', d: 7, x: 2, label: '啃咬' }, { k: 'summon', id: 'rats', label: '呼叫鼠群' }, { k: 'buff', str: 3, label: '囤糧' }][e.turn % 3] },
     dealer: { n: '收購販子', hp: [84, 90], tags: ['vehicle', 'person'], elite: 1, art: 'dealer', ai: (e, C, r) => [{ k: 'card', card: 'deadsale', x: 1, to: 'draw', label: '利誘' }, { k: 'atk', d: 16, label: '撞擊' }, { k: 'atk', d: 6, x: 3, label: '討價還價' }][e.turn % 3] },
     fmd: { n: '口蹄疫', hp: [150, 150], tags: ['virus'], boss: 1, art: 'fmd', ai: (e, C, r) => [{ k: 'atk', d: 14, label: '水泡爆發' }, { k: 'infect', x: 4, label: '空氣傳播' }, { k: 'buff', str: 2, blk: 12, label: '蔓延' }, { k: 'atk', d: 6, x: 3, label: '連續侵襲' }][e.turn % 4] },
     convoy: { n: '運豬車隊', hp: [50, 55], tags: ['vehicle'], art: 'truck2', ai: (e, C, r) => [{ k: 'atk', d: 10, x: 2, label: '車隊進場' }, { k: 'debuff', st: 'vuln', x: 2, label: '揚塵' }, { k: 'atk', d: 15, label: '輾壓' }][e.turn % 3] },
@@ -758,11 +769,22 @@ const CORE = (() => {
     tb: { n: '牛結核病', hp: [220, 220], tags: ['bacteria'], boss: 1, art: 'tbrod', ai: (e, C, r) => { const half = e.hp < e.max / 2; const P = half ? [{ k: 'atk', d: 24, label: '爆發' }, { k: 'infect', x: 5, label: '飛沫傳染' }, { k: 'atk', d: 8, x: 3, label: '狂暴侵襲' }] : [{ k: 'buff', str: 2, blk: 16, label: '潛伏' }, { k: 'atk', d: 17, label: '咳嗽' }, { k: 'summon', id: 'bact', label: '排菌' }, { k: 'infect', x: 4, label: '擴散' }]; return P[e.turn % P.length]; } },
   };
   /* 頭目特性與弱點 */
+  /* ── 病原與媒介 ── */
+  const PATHO = ['virus', 'bacteria', 'protozoa'], VECT = ['rodent', 'bird', 'insect', 'tick', 'vehicle', 'person', 'boar'];
+  const DIS = ['spray', 'fog', 'burst', 'slam'], HALF = ['rodent', 'bird', 'insect', 'tick', 'boar', 'protozoa'];
+  const COUNTER = { rodent: ['trap', 'bait', 'seal', 'cover'], bird: ['birdnet', 'laser', 'cover', 'shednet', 'migrant', 'efence'], insect: ['lamp', 'manure', 'drain', 'tickdip', 'dewormer'], tick: ['tickdip', 'drain', 'dewormer'], vehicle: ['wash', 'borderdis', 'control', 'transfer'], person: ['shower', 'visitlog', 'beagle'], boar: ['efence', 'fence'], protozoa: ['quicklime', 'coccidio', 'litter', 'dewormer'], virus: ['broadis'], bacteria: ['broadis'] };
+  const X2 = { bait: ['rodent'], manure: ['insect'], broadis: ['virus', 'bacteria'], quicklime: ['protozoa'] }, X2ID = { acidis: ['fmd', 'asf'] };
+  const LINK = { bacteria: ['rodent', 'insect', 'tick'], virus: ['bird', 'insect', 'vehicle', 'person', 'boar'], protozoa: ['person', 'vehicle', 'insect'] };
+  const kindOf = e => e.tags.find(t => PATHO.includes(t)) ? 'patho' : e.tags.find(t => VECT.includes(t)) ? 'vect' : null;
+  function effMul(id, e) { if (!id || !e) return 1; if (X2[id] && X2[id].some(t => e.tags.includes(t))) return 2; if (X2ID[id] && X2ID[id].includes(e.id)) return 2; if (DIS.includes(id) && e.tags.some(t => HALF.includes(t))) return 0.5; return 1; }
+  function effOf(id, e) { if (!id || !e) return null; if (effMul(id, e) === 2) return 'good'; if (X2ID[id]) return null; if (e.tags.some(t => COUNTER[t] && COUNTER[t].includes(id))) return 'good'; if (effMul(id, e) === 0.5) return 'bad'; return null; }
+  const carriers = (C, e) => { const L = e.tags.flatMap(t => LINK[t] || []); return L.length ? allE(C).filter(x => x !== e && x.tags.some(t => L.includes(t))) : []; };
+  function chains(C) { const out = []; for (const p of allE(C)) for (const v of carriers(C, p)) out.push([v.uid, p.uid]); return out; }
   const MECH = {
     ped: { d: '糞口傳播：你回合結束時沒有防護，感染 +2', w: '消毒類清除牌（噴霧、全場噴霧、高壓清洗…）傷害 +50%', mul: ['spray', 'fog', 'burst', 'stamp', 'wash', 'borderdis', 'double'] },
     fmd: { d: '蔓延：會累積大量防護', w: '隔離、管制類牌會打掉它全部防護並給 2 層虛弱', on: ['isolate', 'fence', 'lockdown', 'control', 'banship', 'xray'] },
     asf: { d: '帶原：你打出廚餘、車子直接進場這類詛咒時，它回復 15 健康並 +1 力量', w: '車輛與廚餘管控（高壓清洗、自動消毒通道、邊境車輛消毒、AIoT）傷害 +50%', mul: ['wash', 'gate', 'borderdis', 'control', 'aiot'] },
-    cocci: { d: '孢子化：會不斷產生卵囊', w: '墊料翻新、環境整理、空舍清消、驅蟲藥：對所有原蟲造成 8 點', on: ['litter', 'tidy', 'clean', 'dewormer'] },
+    cocci: { d: '孢子化：會不斷產生卵囊', w: '墊料翻新、環境整理、空舍清消、驅蟲藥、生石灰：對所有原蟲造成 8 點', on: ['litter', 'tidy', 'clean', 'dewormer', 'quicklime'] },
     nd: { d: '神經症狀：你回合結束時沒有防護，虛弱 +1', w: '疫苗類牌：對它直接造成 12 點', on: ['chickvac', 'layervac', 'vaccine', 'allvac', 'eyedrop', 'lsdvac'] },
     hpai: { d: '候鳥帶原：場上有鳥類時，它受到的傷害減半', w: '防鳥網、全場防鳥網、候鳥監測、電子圍籬：所有鳥類受 10 點並虛弱 2', on: ['birdnet', 'shednet', 'migrant', 'efence'] },
     mastitis: { d: '發炎：你身上感染達 3 層以上時，它每回合回復 3 健康', w: '乳頭藥浴、乳房注入劑、擠乳 傷害或效果 +50%', mul: ['teatdip', 'intramam', 'milking', 'antibio'] },
@@ -770,17 +792,17 @@ const CORE = (() => {
     tb: { d: '潛伏：身上沒有易感時，受到的傷害 −30%', w: '結核菌素測驗、快篩、早期發現能讓它現形（易感）', mul: [] },
   };
   const ENC_P = {
-    1: { easy: [['rats'], ['sparrows', 'sparrows'], ['visitor'], ['mosq', 'mosq']], hard: [['truck'], ['rats', 'visitor'], ['mosq', 'sparrows', 'mosq'], ['truck', 'sparrows']], elite: [['boar']], boss: ['ped'] },
-    2: { easy: [['swilltruck'], ['birds'], ['smuggler'], ['ratking']], hard: [['swilltruck', 'mosq'], ['birds', 'smuggler'], ['ratking', 'visitor'], ['truck', 'birds']], elite: [['dealer']], boss: ['fmd'] },
+    1: { easy: [['rats'], ['sparrows', 'sparrows'], ['visitor'], ['mosq', 'mosq']], hard: [['truck', 'mini'], ['rats', 'visitor'], ['mosq', 'sparrows', 'mosq'], ['rats', 'bact']], elite: [['boar']], boss: ['ped'] },
+    2: { easy: [['swilltruck'], ['birds'], ['smuggler'], ['ratking']], hard: [['swilltruck', 'mini', 'mini'], ['birds', 'smuggler'], ['ratking', 'visitor'], ['truck', 'birds']], elite: [['dealer']], boss: ['fmd'] },
     3: { easy: [['convoy'], ['boars'], ['ratking', 'birds']], hard: [['convoy', 'smuggler'], ['boars', 'mosq', 'mosq'], ['swilltruck', 'birds']], elite: [['typhoon'], ['boar', 'boar']], boss: ['asf'] },
   };
   const ENC_B = {
-    1: { easy: [['rats'], ['sparrows', 'sparrows'], ['visitor'], ['flies', 'flies']], hard: [['truck'], ['rats', 'sparrows'], ['flies', 'sparrows', 'flies'], ['truck', 'visitor']], elite: [['heatwave']], boss: ['cocci'] },
+    1: { easy: [['rats'], ['sparrows', 'sparrows'], ['visitor'], ['flies', 'flies']], hard: [['truck'], ['rats', 'sparrows'], ['flies', 'oocyst', 'oocyst'], ['visitor', 'oocyst', 'oocyst']], elite: [['heatwave']], boss: ['cocci'] },
     2: { easy: [['ib'], ['birds'], ['ratking'], ['flies', 'visitor']], hard: [['ib', 'flies'], ['birds', 'sparrows', 'sparrows'], ['ratking', 'visitor'], ['truck', 'birds']], elite: [['livetrader']], boss: ['nd'] },
     3: { easy: [['wildduck'], ['convoyp'], ['ratking', 'birds']], hard: [['wildduck', 'flies', 'flies'], ['convoyp', 'visitor'], ['ib', 'ib'], ['wildduck', 'birds']], elite: [['typhoon'], ['heatwave', 'heatwave']], boss: ['hpai'] },
   };
   const ENC_C = {
-    1: { easy: [['ticks'], ['flies', 'flies'], ['visitor'], ['bact', 'bact']], hard: [['truck'], ['ticks', 'flies'], ['bact', 'ticks', 'bact'], ['truck', 'visitor']], elite: [['heatwave']], boss: ['mastitis'] },
+    1: { easy: [['ticks'], ['flies', 'flies'], ['visitor'], ['bact', 'bact']], hard: [['truck'], ['ticks', 'flies'], ['bact', 'ticks', 'bact'], ['rats', 'bact']], elite: [['heatwave']], boss: ['mastitis'] },
     2: { easy: [['ticks', 'mosq'], ['ratking'], ['bact', 'mosq'], ['birds']], hard: [['ticks', 'ticks', 'mosq'], ['truck', 'ticks'], ['ratking', 'visitor'], ['mosq', 'mosq', 'flies']], elite: [['cowdealer']], boss: ['lsd'] },
     3: { easy: [['convoyc'], ['ratking', 'birds'], ['ticks', 'ticks', 'ticks']], hard: [['convoyc', 'visitor'], ['ticks', 'mosq', 'mosq'], ['bact', 'bact', 'ticks', 'mosq'], ['swilltruck', 'birds']], elite: [['typhoon'], ['heatwave', 'heatwave']], boss: ['tb'] },
   };
@@ -890,7 +912,7 @@ const CORE = (() => {
     if (run && hasR(run, 'trapr') && E.tags.includes('rodent')) e.st.vuln += 2; if (run && hasR(run, 'camera')) e.st.vuln += 1; return e; }
   function startCombat(run, ids, kind) {
     const r = RR(run), C = { kind, r, turn: 0, fx: [], over: null, run,
-      p: { energy: 0, block: 0, st: { vuln: 0, weak: 0, dex: hasR(run, 'fridge') ? 1 : 0, infect: 0 }, pw: { curtain: 0, feed: 0, allvac: 0, biosec: 0, gate: 0, hq: 0, trace: 0, smart: 0, tunnel: 0, cage: 0, brand: 0, genomic: 0, aiot: 0, free3: 0 }, nextBlock: hasR(run, 'autopool') ? 10 : 0, dbl: 0, atkCount: 0, played: 0, turnPlayed: 0, bonusGold: 0, nextEnergyMinus: 0, tookHit: 0, maxTP: 0, maxBlock: 0 }, wdq: [], obj: null,
+      p: { energy: 0, block: 0, st: { vuln: 0, weak: 0, dex: hasR(run, 'fridge') ? 1 : 0, infect: 0 }, pw: { cover: 0, curtain: 0, feed: 0, allvac: 0, biosec: 0, gate: 0, hq: 0, trace: 0, smart: 0, tunnel: 0, cage: 0, brand: 0, genomic: 0, aiot: 0, free3: 0 }, nextBlock: hasR(run, 'autopool') ? 10 : 0, dbl: 0, atkCount: 0, played: 0, turnPlayed: 0, bonusGold: 0, nextEnergyMinus: 0, tookHit: 0, maxTP: 0, maxBlock: 0 }, wdq: [], obj: null,
       draw: shuffle(r, run.deck.map((c, i) => ({ ...c, k: i + '_' + Math.floor(r() * 1e6) }))), hand: [], discard: [], exhaust: [], enemies: ids.map(id => mkEnemy(id, r, run)) };
     C.enemies.forEach(e => { e.intent = ENEMIES[e.id].ai(e, C, r); });
     if (kind !== 'boss') C.obj = pick(r, Object.keys(OBJ));
@@ -914,20 +936,21 @@ const CORE = (() => {
   function redHit(C, id) { C.run.redHits[id] = (C.run.redHits[id] || 0) + 1; if (!C.run.redSeen.includes(id)) { C.run.redSeen.push(id); C.eduQueue = C.eduQueue || []; C.eduQueue.push(id); } }
   function hit(C, e, base) {
     if (!e || e.hp <= 0) e = allE(C)[0]; if (!e) return;
-    let d = base; if (C.p.dbl) { d *= 2; C.p.dbl = 0; } if (C.p.st.weak > 0) d = Math.floor(d * 0.75); if (e.st.vuln > 0) d = Math.floor(d * 1.5);
+    let d = base; const em = effMul(C.cur, e); if (em !== 1) d = Math.floor(d * em); if (C.p.dbl) { d *= 2; C.p.dbl = 0; } if (C.p.st.weak > 0) d = Math.floor(d * 0.75); if (e.st.vuln > 0) d = Math.floor(d * 1.5);
     const M = MECH[e.id]; if (M && M.mul && C.cur && M.mul.includes(C.cur)) d = Math.floor(d * 1.5);
     if (e.id === 'hpai' && allE(C).some(x => x.tags.includes('bird'))) d = Math.floor(d / 2); if (e.id === 'tb' && !(e.st.vuln > 0)) d = Math.floor(d * 0.7);
     const ab = Math.min(e.block, d); e.block -= ab; d -= ab; e.hp -= d; C.run.stats.dmg += d; push(C, { k: 'hit', who: e.uid, n: d, b: ab });
-    if (e.hp <= 0) { e.hp = 0; C.run.stats.kills++; push(C, { k: 'die', who: e.uid }); }
+    if (e.hp <= 0) { e.hp = 0; C.run.stats.kills++; push(C, { k: 'die', who: e.uid }); cutCheck(C, e); }
     checkOver(C);
   }
+  function cutCheck(C, dead) { if (kindOf(dead) !== 'vect') return; for (const p of allE(C)) { const L = p.tags.flatMap(t => LINK[t] || []); if (!dead.tags.some(t => L.includes(t))) continue; if (carriers(C, p).length) continue; give(C, p, 'vuln', 2); push(C, { k: 'cut', who: p.uid }); C.run.stats.cuts = (C.run.stats.cuts || 0) + 1; } }
   function enemyHit(C, e, base) {
-    let d = base + (e.st.str || 0); if (e.st.weak > 0) d = Math.floor(d * 0.75); if (C.p.st.vuln > 0) d = Math.floor(d * 1.5); if (hasR(C.run, 'netr') && e.tags.includes('bird')) d = Math.floor(d * 0.7);
+    let d = base + (e.st.str || 0); if (e.st.weak > 0) d = Math.floor(d * 0.75); if (C.p.st.vuln > 0) d = Math.floor(d * 1.5); if (hasR(C.run, 'netr') && e.tags.includes('bird')) d = Math.floor(d * 0.7); if (C.p.pw.cover && (e.tags.includes('bird') || e.tags.includes('rodent'))) d -= C.p.pw.cover; if (C.p.noVeh && e.tags.includes('vehicle')) { d = 0; }
     d = Math.max(0, d); const ab = Math.min(C.p.block, d); C.p.block -= ab; d -= ab; C.run.hp -= d; if (d > 0) C.p.tookHit = 1; push(C, { k: 'hit', who: 'p', n: d, b: ab, from: e.uid }); checkOver(C);
   }
   function checkOver(C) { if (C.over) return; if (C.run.hp <= 0) { C.run.hp = 0; C.over = 'lose'; } else if (!allE(C).length) C.over = 'win'; }
   function startTurn(C) {
-    C.turn++; const p = C.p;
+    C.turn++; const p = C.p; p.noVeh = 0;
     p.block = hasR(C.run, 'mistfan') ? Math.floor(p.block / 3) : 0;
     C.wdq.forEach(w => w.t--); C.wdq.filter(w => w.t <= 0).forEach(w => { C.discard.push(w.c); push(C, { k: 'wdback', id: w.c.id }); }); C.wdq = C.wdq.filter(w => w.t > 0); if (p.nextBlock) { block(C, p.nextBlock - p.st.dex); p.nextBlock = 0; }
     p.energy = Math.max(0, 3 + p.pw.smart + (hasR(C.run, 'eartag') ? 1 : 0) + (C.turn === 1 && hasR(C.run, 'gen') ? 1 : 0) - p.nextEnergyMinus); p.nextEnergyMinus = 0; p.turnPlayed = 0;
@@ -974,7 +997,7 @@ const CORE = (() => {
     const e = C.enemies.find(x => x.uid === uid); if (!e || e.hp <= 0) return 'skip';
     e.block = 0; if (e.st.infect > 0) { e.hp -= e.st.infect; push(C, { k: 'hit', who: e.uid, n: e.st.infect, st: 'infect' }); e.st.infect--; if (e.hp <= 0) { e.hp = 0; push(C, { k: 'die', who: e.uid }); checkOver(C); return 'act'; } }
     if (e.id === 'mastitis' && C.p.st.infect >= 3) { e.hp = Math.min(e.max, e.hp + 3); push(C, { k: 'mech', who: e.uid, t: '發炎 +3' }); }
-    if (e.id === 'lsd' && allE(C).some(x => x.tags.includes('insect'))) { give(C, null, 'infect', 1); push(C, { k: 'mech', who: e.uid, t: '病媒叮咬' }); }
+    if (e.id === 'lsd' && allE(C).some(x => x.tags.includes('insect'))) { give(C, null, 'infect', 1); push(C, { k: 'mech', who: e.uid, t: '病媒叮咬' }); } else if (kindOf(e) === 'patho' && !e.stun && carriers(C, e).length) { give(C, null, 'infect', 1); push(C, { k: 'mech', who: e.uid, t: '帶原傳播' }); }
     if (e.stun) { e.stun = 0; push(C, { k: 'mech', who: e.uid, t: '暫停行動' }); e.turn++; e.intent = ENEMIES[e.id].ai(e, C, C.r); return 'act'; }
     const I = e.intent; push(C, { k: 'act', who: e.uid, label: I.label });
     if (I.k === 'atk') { if (I.strip) { C.p.block = 0; } for (let i = 0; i < (I.x || 1); i++) enemyHit(C, e, I.d); if (I.blk) { e.block += I.blk; } }
@@ -983,11 +1006,11 @@ const CORE = (() => {
     else if (I.k === 'infect') give(C, null, 'infect', I.x);
     else if (I.k === 'card') { for (let i = 0; i < I.x; i++) { const c = { id: I.card, up: 0, k: 'tmp' + Math.floor(C.r() * 1e9) }; (I.to === 'draw' ? C.draw.splice(Math.floor(C.r() * (C.draw.length + 1)), 0, c) : C.discard.push(c)); } push(C, { k: 'addcard', id: I.card, n: I.x });
       if (I.card === 'deadsale') { /* 利誘：販子硬塞的詛咒在戰鬥中也算 */ } }
-    else if (I.k === 'summon') { if (allE(C).length < 4) { const n = mkEnemy(I.id, C.r, C.run); n.intent = ENEMIES[n.id].ai(n, C, C.r); C.enemies.push(n); push(C, { k: 'summon', who: n.uid }); } }
+    else if (I.k === 'summon') { if (C.noBreed && ['insect', 'protozoa'].some(t => ENEMIES[I.id].tags.includes(t))) push(C, { k: 'mech', who: e.uid, t: '無法繁殖' }); else if (allE(C).length < 4) { const n = mkEnemy(I.id, C.r, C.run); n.intent = ENEMIES[n.id].ai(n, C, C.r); C.enemies.push(n); push(C, { k: 'summon', who: n.uid }); } }
     e.turn++; e.intent = ENEMIES[e.id].ai(e, C, C.r); checkOver(C); return 'act';
   }
   // 顯示用：敵人這次攻擊實際會打多少
-  function intentDmg(C, e) { const I = e.intent; if (!I || I.k !== 'atk') return 0; let d = I.d + (e.st.str || 0); if (e.st.weak > 0) d = Math.floor(d * 0.75); if (C.p.st.vuln > 0) d = Math.floor(d * 1.5); if (hasR(C.run, 'netr') && e.tags.includes('bird')) d = Math.floor(d * 0.7); return Math.max(0, d); }
+  function intentDmg(C, e) { const I = e.intent; if (!I || I.k !== 'atk') return 0; let d = I.d + (e.st.str || 0); if (e.st.weak > 0) d = Math.floor(d * 0.75); if (C.p.st.vuln > 0) d = Math.floor(d * 1.5); if (hasR(C.run, 'netr') && e.tags.includes('bird')) d = Math.floor(d * 0.7); if (C.p.pw.cover && (e.tags.includes('bird') || e.tags.includes('rodent'))) d -= C.p.pw.cover; if (C.p.noVeh && e.tags.includes('vehicle')) d = 0; return Math.max(0, d); }
   function previewDmg(C, c, e) { const D = CARDS[c.id]; if (D.t !== 'atk' || !D.v.d) return null; let d = v(c, 'd'); if (c.id === 'wash' && e && e.tags.includes('vehicle')) d += 6; if (e && MECH[e.id] && MECH[e.id].mul && MECH[e.id].mul.includes(c.id)) d = Math.floor(d * 1.5); if (C.p.dbl) d *= 2; if (C.p.st.weak > 0) d = Math.floor(d * 0.75); if (e && e.st.vuln > 0) d = Math.floor(d * 1.5); return d; }
 
   /* ── 戰後與節點 ── */
@@ -1026,7 +1049,7 @@ const CORE = (() => {
   function mergeable(run) { const cnt = {}; run.deck.forEach(c => { if (!c.m && !['curse', 'status'].includes(CARDS[c.id].t)) cnt[c.id] = (cnt[c.id] || 0) + 1; }); return Object.keys(cnt).filter(k => cnt[k] >= 2); }
   function merge(run, id) { const idx = run.deck.map((c, i) => [c, i]).filter(([c]) => c.id === id && !c.m).map(([, i]) => i); if (idx.length < 2) return false; run.deck.splice(idx[1], 1); run.deck.splice(idx[0], 1); run.deck.push({ id, up: 1, m: 1 }); run.stats.merge = (run.stats.merge || 0) + 1; return true; }
   function obCheck(run) { if (run.ob && run.ob.st === 'on' && run.pos && run.pos !== 'boss' && run.map.nodes[run.pos] && run.map.nodes[run.pos].row > 4) { run.ob.st = 'spread'; return true; } if (run.ob && run.ob.st === 'on' && run.pos === 'boss') run.ob.st = 'spread'; return false; }
-  return { rng, CHARS, MODS, ASC, TALENTS, OBJ, MECH, CH_ORDER, makeCode, parseCode, mergeable, merge, obCheck, dailyOpts, score, encOf, CARDS, STARTER, ENEMIES, ENC, RELICS, EVENTS, RED_EVENTS, makeMap, newRun, reachable, startCombat, play, endTurn, enemyStep, canPlay, costOf, allE, intentDmg, previewDmg, finishCombat, addRelic, shopStock, encounter, nextEvent, applyEvent, advanceAct, describe, byR, hasR, cardChoices, v };
+  return { PATHO, VECT, COUNTER, LINK, effMul, effOf, kindOf, chains, carriers, rng, CHARS, MODS, ASC, TALENTS, OBJ, MECH, CH_ORDER, makeCode, parseCode, mergeable, merge, obCheck, dailyOpts, score, encOf, CARDS, STARTER, ENEMIES, ENC, RELICS, EVENTS, RED_EVENTS, makeMap, newRun, reachable, startCombat, play, endTurn, enemyStep, canPlay, costOf, allE, intentDmg, previewDmg, finishCombat, addRelic, shopStock, encounter, nextEvent, applyEvent, advanceAct, describe, byR, hasR, cardChoices, v };
 })();
 if (typeof module !== 'undefined') module.exports = CORE;
 
@@ -1100,7 +1123,18 @@ const DART = (() => {
   };
   /* ── 卡片插畫（視窗 146×104，背景已畫好） ── */
   const C = (w, h) => [w / 2, h / 2];
+  const XX = (g, x, y, r = 12) => { g.save(); g.lineCap = 'round'; g.lineWidth = 8; g.strokeStyle = T.K; g.beginPath(); g.moveTo(x - r, y - r); g.lineTo(x + r, y + r); g.moveTo(x + r, y - r); g.lineTo(x - r, y + r); g.stroke(); g.lineWidth = 4.5; g.strokeStyle = '#F2604F'; g.stroke(); g.restore(); };
   const ART = {
+  bait: (g) => { T.rr(g, 34, 34, 84, 56, 14); T.fs(g, '#3E7B52', 3.5); T.rr(g, 40, 38, 72, 12, 6); g.fillStyle = 'rgba(255,255,255,.3)'; g.fill(); T.circ(g, 50, 72, 11); g.fillStyle = T.K; g.fill(); T.circ(g, 102, 72, 11); g.fill(); T.rat(g, 22, 72, 0.4); T.rr(g, 58, 54, 36, 18, 6); T.fs(g, '#FFE07A', 2.5); g.fillStyle = T.K; g.font = `900 11px ${T.FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('誘餌', 76, 63.5); },
+  laser: (g) => { T.rr(g, 20, 40, 10, 60, 4); T.fs(g, '#9AA6BC', 3); T.rr(g, 10, 22, 30, 22, 7); T.fs(g, '#5BB0E8', 3); T.circ(g, 36, 33, 5); T.fs(g, '#F2604F', 2); g.save(); g.strokeStyle = 'rgba(242,96,79,.85)'; g.lineWidth = 3; for (const a of [-0.35, -0.12, 0.1]) { g.beginPath(); g.moveTo(40, 33); g.lineTo(40 + Math.cos(a) * 120, 33 + Math.sin(a) * 120); g.stroke(); } g.restore(); T.sparrow(g, 112, 26, 0.7, { flap: 1, flip: true }); T.sparrow(g, 124, 60, 0.55, { flap: 2, flip: true }); },
+  cover: (g) => { T.feeder(g, 74, 74, 1.05); T.rr(g, 30, 44, 90, 14, 7); T.fs(g, '#FFC93A', 3); T.sparrow(g, 118, 26, 0.6, { flip: true }); },
+  manure: (g) => { T.mud(g, 50, 80, 16); T.mud(g, 92, 84, 12); T.broom(g, 118, 58, 0.8, 0.5); T.fly(g, 44, 44, 0.9, 0); XX(g, 44, 44, 13); },
+  drain: (g) => { T.basin(g, 14, 72, 70, 20, '#7FD3F2'); g.save(); g.translate(98, 56); g.rotate(-0.9); T.bucket(g, 0, 0, 0.8); g.restore(); for (let i = 0; i < 3; i++) T.drop(g, 72 + i * 10, 64 + i * 6, 0.35); T.mosquito(g, 40, 32, 0.9, 0); XX(g, 40, 32, 13); },
+  transfer: (g) => { T.truck(g, 44, 70, 0.55); g.save(); g.fillStyle = '#C99A6B'; g.beginPath(); g.moveTo(80, 86); g.lineTo(118, 60); g.lineTo(130, 60); g.lineTo(130, 86); g.closePath(); g.fill(); T.ol(g, 3); g.stroke(); g.restore(); for (let i = 0; i < 4; i++) { T.rr(g, 92 + i * 14, 30, 6, 30, 3); T.fs(g, '#FFFFFF', 2.5); } T.rr(g, 88, 36, 54, 6, 3); T.fs(g, '#F2604F', 2.2); },
+  visitlog: (g) => { T.person(g, 44, 96, 0.5, { shirt: '#9CD5F5' }); T.clipboard(g, 106, 56, 0.85); },
+  broadis: (g) => { T.sprayBottle(g, 54, 60, 0.95, -0.2); T.germ(g, 108, 38, 15, '#8FD06A'); XX(g, 108, 38, 12); T.germ(g, 118, 78, 12, '#B79BEA'); XX(g, 118, 78, 10); },
+  acidis: (g) => { for (const [x, c, l] of [[44, '#FFC93A', '酸'], [102, '#9AB5F5', '鹼']]) { T.rr(g, x - 20, 30, 40, 62, 10); T.fs(g, c, 3.5); T.rr(g, x - 9, 18, 18, 14, 4); T.fs(g, '#FFFFFF', 3); g.fillStyle = T.K; g.font = `900 18px ${T.FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(l, x, 62); } T.fmd(g, 73, 22, 13, 1, 'sad'); },
+  quicklime: (g) => { T.bag(g, 54, 54, 1, '#EEF2F6', '生石灰'); for (let i = 0; i < 8; i++) { T.circ(g, 92 + (i * 13) % 40, 82 + (i % 3) * 5, 3); g.fillStyle = '#FFFFFF'; g.fill(); } T.oocyst(g, 114, 40, 14, 0, 'sad'); XX(g, 114, 40, 12); },
     spray: (g, w, h) => { T.sprayBottle(g, 40, 60, 0.95, -0.5); T.mist(g, 96, 44, 30, 10, 2); T.germ(g, 114, 66, 11, '#9AD86A', 0, 'sad'); },
     pool: (g, w, h) => { T.basin(g, 73, 76, 116, 34); T.boots(g, 73, 56, 0.62); },
     isolate: (g, w, h) => { T.pig(g, 62, 54, 0.42, { sick: 1 }); for (const px of [104, 122, 140]) { T.rr(g, px - 5, 18, 10, 82, 5); T.fs(g, '#C99A6B', 3); } T.rr(g, 96, 34, 50, 10, 5); T.fs(g, '#D9A061', 3); },
@@ -1327,7 +1361,7 @@ function howHTML() { return `<section class="page"><h2>怎麼玩</h2><div class=
   <p><b>出牌</b>：每回合 3 點預算、抽 5 張牌。<b>點一下手牌</b>會放大顯示，看清楚再按「打出」。熟練之後也可以直接把牌<b>往上拖</b>到敵人身上。</p>
   <p><b>敵人頭上的圖示</b>是它下一步要做的事：劍＝攻擊（數字是傷害）、綠水滴＝讓你感染、紫箭頭＝削弱你、黃箭頭＝變強。<b>輕點敵人</b>可以鎖定它（再點一次取消），指定敵人的牌就會自動打它；<b>長按敵人</b>看詳細說明與頭目弱點；<b>點一下自己</b>可以看身上的狀態、持續效果和這回合預計會受多少傷。</p>
   <p><b>防護</b>只擋這一回合。<b>感染</b>每回合扣血再減 1。<b>易感</b>受到的傷害 +50%，<b>虛弱</b>造成的傷害 −25%。</p>
-  <p><b>卡牌等級</b>：普通（灰框）→ 進階（藍框、掃光）→ 稀有（金框、金光與星閃）→ 傳說（彩虹框、光環與星屑）。</p>
+  <p><b>病原與媒介</b>：敵人分兩種。<b>病原</b>（病毒、細菌、原蟲）用消毒劑對付；<b>媒介</b>（老鼠、鳥、蚊蠅、牛蜱、野豬）消毒劑效果只有一半，要用<b>對症</b>的牌，例如捕鼠站、防鳥網、捕蠅燈。車輛和人員要消毒加管制。拖牌到敵人身上時會標出「對症」或「效果不佳 ×½」。</p><p><b>傳播</b>：媒介和病原同時在場時會傳播，病原每次行動你多 1 層感染；先打倒媒介就能<b>切斷傳播途徑</b>，病原易感 2 回合。</p><p><b>消毒劑</b>：廣效消毒劑對病毒、細菌 ×2；酸鹼消毒劑對口蹄疫、非洲豬瘟 ×2；生石灰對球蟲卵囊 ×2。</p><p><b>卡牌等級</b>：普通（灰框）→ 進階（藍框、掃光）→ 稀有（金框、金光與星閃）→ 傳說（彩虹框、光環與星屑）。</p>
   <p><b>場長抉擇</b>：路上的誘惑會把<b>詛咒牌</b>塞進牌組，之後才知道代價。</p>
   <p><b>戰鬥目標</b>：每場一般戰鬥有額外目標（右上角），達成多拿 25 基金、獎勵牌直接是升級版。</p>
   <p><b>停藥期</b>：藥物牌打出後要等幾回合才會回到棄牌堆，就像真實的用藥停藥期。</p>
@@ -1445,6 +1479,8 @@ function incoming() { if (!CB || CB.phase === 'enemy' || CB.over) return 0; let 
 function predict(k, tgt) { const key = `${k}|${tgt}|${CB.turn}|${CB.p.energy}|${CB.hand.length}|${CB.enemies.map(e => e.hp + ':' + e.block).join(',')}`; if (PRED.has(key)) return PRED.get(key); let v = null;
   try { const c = JSON.parse(JSON.stringify({ ...CB, r: null, fx: [] })); c.r = () => 0.5; if (CORE.play(c, k, tgt)) { v = {}; for (const e of CB.enemies) { if (e.hp <= 0) continue; const e2 = c.enemies.find(x => x.uid === e.uid); if (e2) v[e.uid] = { d: e.hp - Math.max(0, e2.hp), kill: e2.hp <= 0 }; } } } catch (_) {} if (PRED.size > 40) PRED.clear(); PRED.set(key, v); return v; }
 function skull(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = '#FFFFFF'; T.rr(g, -5, 3, 10, 8, 2.5); g.fill(); T.ol(g, 2.2); g.stroke(); T.circ(g, 0, -1.5, 8.5); g.fill(); g.stroke(); g.fillStyle = K; T.circ(g, -3.3, -1.5, 2.5); g.fill(); T.circ(g, 3.3, -1.5, 2.5); g.fill(); g.fillRect(-0.8, 6, 1.6, 4); g.restore(); }
+function typeChip(x, y, e) { const tg = typeOf(e.tags); if (!tg) return; const [a, b, c] = VT[tg], t = `${a}・${b}`; g.save(); g.font = `900 10.5px ${F}`; const w = g.measureText(t).width + 16; cbox(g, x - w / 2, y, w, 17, 8.5, [T.shade(c, 30), c], 2, 2); stext(g, t, x, y + 8, 10.5, '#fff', 3.2); g.restore(); }
+function effChip(x, y, good) { const t = good ? '對症！' : '效果不佳 ×½'; g.save(); g.font = `900 13px ${F}`; const w = g.measureText(t).width + 22; cbox(g, x - w / 2, y - 11, w, 22, 11, good ? 'g' : ['#C9CFD8', '#8E97A6'], 3, 2.5); stext(g, t, x, y - 1, 13, '#fff', 4); g.restore(); }
 function predTag(x, y, pr) { const t = `-${pr.d}`; g.save(); g.font = `900 15px ${F}`; const w = g.measureText(t).width + (pr.kill ? 42 : 24); cbox(g, x - w / 2, y - 13, w, 25, 12.5, pr.kill ? ['#6A5A8A', '#3A3058'] : 'r', 3, 2.5); stext(g, t, x - (pr.kill ? 10 : 0), y - 0.5, 15, '#fff', 5); if (pr.kill) skull(x + w / 2 - 16, y - 1, 0.95); g.restore(); }
 const ST_C = { vuln: '#B26BD6', weak: '#7C82D6', str: '#F28C3C', infect: '#6FBF4A', dex: '#3F8FCC', stun: '#9AA6BC' };
 function statusChips(x, y, st) { const L = Object.entries(st).filter(([k, v]) => v > 0 && ST_N[k]); let cx = x - (L.length * 42) / 2;
@@ -1471,7 +1507,8 @@ function drawBattle(dt) {
   { const pw = Object.values(pg.pw).filter(v => v > 0).length; g.save(); T.circ(g, PP.x + 82, PP.y + 54, 11); T.fs(g, '#FFFFFF', 2.5); g.fillStyle = K; g.font = `900 14px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('i', PP.x + 82, PP.y + 55); if (pw) { T.circ(g, PP.x + 91, PP.y + 45, 6.5); T.fs(g, '#F2B632', 2); g.fillStyle = K; g.font = `900 9px ${F}`; g.fillText(pw, PP.x + 91, PP.y + 45.5); } g.restore(); }
   // 敵人
   const tgtMode = !!TGT || (DRAG && DRAG.on && needTarget(DRAG.k));
-  const PTAGS = []; let PV = null; { const pk = DRAG && DRAG.on && DRAG.y < PANEL ? DRAG.k : TGT; const c0 = pk && CB.hand.find(x => x.k === pk); if (c0 && CORE.canPlay(CB, c0) && CB.phase !== 'enemy') { if (needTarget(pk)) { const en = TGT ? null : (enemyAt(DRAG.x, DRAG.y) || lockAlive()); PV = en ? predict(pk, en.uid) : TGT ? 'each' : null; } else PV = predict(pk, null); } }
+  const PTAGS = []; let PV = null, PVc = null; { const pk = DRAG && DRAG.on && DRAG.y < PANEL ? DRAG.k : TGT; const c0 = pk && CB.hand.find(x => x.k === pk); if (c0 && CORE.canPlay(CB, c0) && CB.phase !== 'enemy') { PVc = c0.id; if (needTarget(pk)) { const en = TGT ? null : (enemyAt(DRAG.x, DRAG.y) || lockAlive()); PV = en ? predict(pk, en.uid) : TGT ? 'each' : null; } else PV = predict(pk, null); } }
+  const CHN = CB.phase !== 'enemy' ? CORE.chains(CB).filter(([a, b]) => ENPOS[a] && ENPOS[b]) : []; for (const [vu, pu] of CHN) { const a = posOf(vu), b = posOf(pu); g.save(); g.setLineDash([10, 8]); g.lineDashOffset = -CLK * 30; g.lineCap = 'round'; g.strokeStyle = K; g.lineWidth = 8; g.beginPath(); g.moveTo(a.x, a.y); g.quadraticCurveTo((a.x + b.x) / 2, Math.min(a.y, b.y) - 40, b.x, b.y); g.stroke(); g.strokeStyle = '#FF6B5A'; g.lineWidth = 4.5; g.stroke(); g.restore(); }
   for (const e of CB.enemies) { const p = ENPOS[e.uid]; if (!p) continue;
     if (e.hp <= 0 && !e.dead) { e.dead = 1; e.fade = 1; } if (e.dead) { e.fade = Math.max(0, (e.fade || 0) - dt * 1.8); if (e.fade <= 0) continue; }
     p.x += (p.tx - p.x) * Math.min(1, dt * 6); p.y += (p.ty - p.y) * Math.min(1, dt * 6); p.s += (p.ts - p.s) * Math.min(1, dt * 6); p.hit = Math.max(0, (p.hit || 0) - dt * 3); p.lunge = Math.max(0, (p.lunge || 0) - dt * 3);
@@ -1481,7 +1518,7 @@ function drawBattle(dt) {
     g.translate(p.x + (p.hit && !e.dead ? Math.sin(CLK * 70) * 6 * p.hit : 0) - p.lunge * 30, p.y + p.lunge * 16); if (p.hit && !e.dead) g.filter = 'brightness(1.5)';
     DART.ENEMY[CORE.ENEMIES[e.id].art](g, 0, 0, p.s, CLK + p.x * 0.01); g.filter = 'none'; g.restore();
     if (e.hp > 0 && LOCK === e.uid) { const eh = (DART.EH[CORE.ENEMIES[e.id].art] || 120) * p.s, cy = p.y - eh * 0.45, R = Math.max(46, eh * 0.55); g.save(); g.translate(p.x, cy); g.rotate(CLK * 1.2); g.setLineDash([10, 8]); g.lineWidth = 4; g.strokeStyle = '#F2604F'; T.circ(g, 0, 0, R); g.stroke(); g.setLineDash([]); for (let i = 0; i < 4; i++) { g.rotate(Math.PI / 2); g.beginPath(); g.moveTo(R - 8, 0); g.lineTo(R + 8, 0); g.lineWidth = 5; g.stroke(); } g.restore(); }
-    if (e.hp > 0) { const by = p.y + 14, bw = Math.max(90, 116 * p.s), pr = PV === 'each' ? (predict(TGT, e.uid) || {})[e.uid] : PV && PV[e.uid]; hpBar(p.x, by, bw, e.hp, e.max, e.block, undefined, pr ? pr.d : 0); g.save(); g.font = `900 12px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; stext(g, e.n, p.x, by + 30, 13, '#fff', 4.5); g.restore(); statusChips(p.x, by + 42, { ...e.st, stun: e.stun ? 1 : 0 }); if (pr && pr.d > 0) PTAGS.push([p.x, by - 20, pr]); else if (LOCK === e.uid) { g.save(); T.rr(g, p.x - 24, by - 22, 48, 18, 9); T.fs(g, '#F2604F', 2.5); g.fillStyle = '#fff'; g.font = `900 11px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('鎖定', p.x, by - 12.5); g.restore(); }
+    if (e.hp > 0) { const by = p.y + 14, bw = Math.max(90, 116 * p.s), pr = PV === 'each' ? (predict(TGT, e.uid) || {})[e.uid] : PV && PV[e.uid]; hpBar(p.x, by, bw, e.hp, e.max, e.block, undefined, pr ? pr.d : 0); g.save(); g.font = `900 12px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; stext(g, e.n, p.x, by + 30, 13, '#fff', 4.5); g.restore(); typeChip(p.x, by + 40, e); statusChips(p.x, by + 62, { ...e.st, stun: e.stun ? 1 : 0 }); if (pr && pr.d >= 0 && PVc) PTAGS.push([p.x, by - 20, pr, CORE.effOf(PVc, e)]); else if (LOCK === e.uid) { g.save(); T.rr(g, p.x - 24, by - 22, 48, 18, 9); T.fs(g, '#F2604F', 2.5); g.fillStyle = '#fff'; g.font = `900 11px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('鎖定', p.x, by - 12.5); g.restore(); }
       if (e.intent && CB.phase !== 'enemy') intentIcon(p.x - 10, Math.max(54, p.y - (DART.EH[CORE.ENEMIES[e.id].art] || 120) * p.s - 18) + Math.sin(CLK * 3) * 2, e.intent, e); }
   }
   // 設備（左上角）
@@ -1501,7 +1538,8 @@ function drawBattle(dt) {
     if (CB.hand.length >= 5 && h.i < CB.hand.length - 1) { const nm = [...CORE.CARDS[h.c.id].n].slice(0, 5); g.save(); g.translate(h.x, h.y); g.rotate(h.r); const x0 = -100 * h.s + 8, y0 = -145 * h.s + 30, hh = nm.length * 13 + 10; cbox(g, x0, y0, 21, hh, 10.5, ok ? 'w' : 'gray', 2, 2); g.fillStyle = K; g.font = `900 11.5px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; nm.forEach((ch, j) => g.fillText(ch, x0 + 10.5, y0 + 11 + j * 13)); g.restore(); } }
   { const f = HAND.find(h => h.focus); if (f) { const ok = CORE.canPlay(CB, f.c) && CB.phase !== 'enemy'; g.save(); g.fillStyle = 'rgba(255,216,77,.35)'; T.circ(g, f.x, CTRL - 40, 96); g.fill(); g.restore(); drawCardAt(f.c, Math.max(92, Math.min(CW - 92, f.x)), CTRL - 40, 0.9, 0, CLK + f.i * 0.7, !ok); }
     if (DRAG && DRAG.on) { const d = HAND.find(h => h.c.k === DRAG.k); if (d) drawCardAt(d.c, d.x, d.y - (DRAG.y < PANEL ? 30 : 0), DRAG.y < PANEL ? 0.46 : d.s, 0, CLK, false); } }
-  for (const [tx, ty, pr] of PTAGS) predTag(tx, ty, pr);
+  for (const [tx, ty, pr, ef] of PTAGS) { if (pr.d > 0 || ef) predTag(tx, ty, pr); if (ef) effChip(tx, ty - 28, ef === 'good'); }
+  { const done = new Set(); for (const [, pu] of CHN) { if (done.has(pu)) continue; done.add(pu); const e = CB.enemies.find(x => x.uid === pu), pb = ENPOS[pu]; if (!e || !pb) continue; const my = Math.max(70, pb.y - (DART.EH[CORE.ENEMIES[e.id].art] || 120) * pb.s - 18) - 36, mx = Math.max(96, Math.min(CW - 96, pb.x)); g.save(); g.font = `900 12px ${F}`; const t = '傳播中：每次行動 +1 感染', w = g.measureText(t).width + 24; cbox(g, mx - w / 2, my - 13, w, 26, 13, 'r', 3, 2.5); stext(g, t, mx, my - 1, 12, '#fff', 4); g.restore(); } }
   if (DRAG && DRAG.on && DRAG.y < PANEL) { g.save(); g.font = `900 13px ${F}`; g.textAlign = 'center'; const t = needTarget(DRAG.k) && CORE.allE(CB).length > 1 ? (enemyAt(DRAG.x, DRAG.y) ? '放開就打出' : '拖到要對付的敵人身上') : '放開就打出'; T.rr(g, CW / 2 - 90, 70, 180, 28, 14); T.fs(g, '#FFFFFF', 3); g.fillStyle = K; g.fillText(t, CW / 2, 89); g.restore(); }
   // 選目標模式
   if (TGT) { const c = CB.hand.find(x => x.k === TGT); if (!c) TGT = null; else { g.save(); T.rr(g, 14, 58, CW - 28, 50, 20); T.fs(g, '#FFFFFF', 4); g.drawImage(cardCanvas(c, 0.78), 22, 62, 30, 43.5); g.fillStyle = K; g.font = `900 15px ${F}`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(`「${CORE.CARDS[c.id].n}」要對付誰？`, 60, 76); g.font = `700 12px ${F}`; g.fillStyle = '#6B6058'; g.fillText('點一個發亮的敵人', 60, 94);
@@ -1512,6 +1550,7 @@ function drawBattle(dt) {
   for (const f of FX) { f.t += dt; if (!PROG.set.anim && f.k !== 'banner') { f.t = f.d; continue; } const p = Math.min(1, f.t / f.d); g.save(); g.globalAlpha = Math.max(0, 1 - p);
     if (f.k === 'num') { const sc = p < 0.12 ? 0.5 + p / 0.12 * (f.big ? 1.2 : 1) : p < 0.28 ? (f.big ? 1.7 : 1.5) - (p - 0.12) / 0.16 * (f.big ? 0.7 : 0.5) : 1; g.globalAlpha = p < 0.72 ? 1 : (1 - p) / 0.28; g.translate(f.x, f.y - Math.max(0, p - 0.25) * 60); if (f.big) g.rotate(Math.sin(p * 30) * 0.06 * (1 - p)); g.scale(sc, sc); stext(g, f.txt, 0, 0, f.big ? 32 : 24, f.col, f.big ? 9 : 7); }
     else if (f.k === 'confetti') { const cols = ['#FF7A9A', '#FFD84D', '#7CC86A', '#5BB0E8', '#B79BEA', '#FF9E3D'], tt = f.t; for (let i = 0; i < 22; i++) { const a = (i / 22) * Math.PI * 2 + f.seed, v = 110 + ((i * 37) % 70); g.save(); g.translate(f.x + Math.cos(a) * v * tt, f.y + Math.sin(a) * v * tt - 90 * tt + 300 * tt * tt); g.rotate(tt * 9 + i); if (i % 3) { T.rr(g, -5, -3, 10, 6, 3); T.fs(g, cols[i % 6], 1.8); } else T.star(g, 0, 0, 6, cols[i % 6], 1.6); g.restore(); } }
+    else if (f.k === 'cutb') { const a = p < 0.12 ? p / 0.12 : p > 0.8 ? (1 - p) / 0.2 : 1, sc = p < 0.12 ? 0.7 + p / 0.12 * 0.3 : 1; g.globalAlpha = a; const by = Math.round(PANEL * 0.36); g.translate(CW / 2, by + 35); g.scale(sc, sc); cbox(g, -(CW - 80) / 2, -35, CW - 80, 70, 30, 'y', 6, 4); stext(g, '切斷傳播途徑！', 0, -11, 24, '#fff', 8); g.fillStyle = K; g.font = `900 13px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('病原失去帶原者，易感 2 回合', 0, 17); }
     else if (f.k === 'flash') { g.globalAlpha = (1 - p) * 0.85; g.fillStyle = '#FFFFFF'; T.circ(g, f.x, f.y, 18 + p * 50); g.fill(); g.globalAlpha = 1 - p; g.strokeStyle = '#FFE14D'; g.lineWidth = 5 * (1 - p) + 1; T.circ(g, f.x, f.y, 24 + p * 60); g.stroke(); }
     else if (f.k === 'burst') { for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2, r = 10 + p * 44; T.circ(g, f.x + Math.cos(a) * r, f.y + Math.sin(a) * r, 5 * (1 - p) + 1.5); T.fs(g, f.col, 2); } }
     else if (f.k === 'ring') { g.strokeStyle = f.col; g.lineWidth = 6 * (1 - p) + 1; T.circ(g, f.x, f.y, 12 + p * 50); g.stroke(); }
@@ -1550,6 +1589,7 @@ function drawPreview() { const c = CB.hand.find(x => x.k === PREV); if (!c) { PR
   const desc = CORE.describe(c).join(''), kws = KW.filter(([w]) => desc.includes(w)).slice(0, 3), D = CORE.CARDS[c.id];
   const lk = lockAlive(), lines = []; if (D.tg === 'all') lines.push(['對象', '所有敵人']); else if (D.tg === 'enemy') lines.push(['對象', lk ? `已鎖定「${lk.n}」` : CORE.allE(CB).length > 1 ? '按打出後點敵人（或先點敵人鎖定）' : '唯一的敵人']); kws.forEach(k => lines.push(k));
   for (const e of CORE.allE(CB)) { const M = CORE.MECH[e.id]; if (M && ((M.mul && M.mul.includes(c.id)) || (M.on && M.on.includes(c.id)))) lines.push(['弱點', `對「${e.n}」有特效`]); }
+  for (const e of CORE.allE(CB)) { const ef = CORE.effOf(c.id, e); if (ef === 'good') lines.push(['對症', `對「${e.n}」效果加倍`]); else if (ef === 'bad') lines.push(['效果不佳', `對「${e.n}」只有一半`]); }
   if (D.news) lines.push(['時事', D.news.length > 24 ? D.news.slice(0, 23) + '…' : D.news]);
   const btnY = Math.min(CH - 70, CTRL + 40), bh = lines.length ? 14 + lines.length * 19 : 0, kwTop = btnY - 14 - bh, room = kwTop - 16 - 20, cs = Math.min(1.2, room / 290), cy = 20 + room / 2;
   PB.play.y = PB.cancel.y = btnY; PB.card = { cy, hw: 100 * cs + 10, hh: 145 * cs + 10 };
@@ -1572,6 +1612,7 @@ function consumeFx() {
     else if (f.k === 'act') { const e = ENPOS[f.who]; if (e) e.lunge = 1; }
     else if (f.k === 'addcard') FX.push({ k: 'num', txt: `塞進 ${f.n} 張「${CORE.CARDS[f.id].n}」`, x: PP.x, y: PP.y - 64, col: '#E6E1D8', t: 0, d: 1.4 });
     else if (f.k === 'summon') FX.push({ k: 'ring', x: 300, y: 240, col: '#B79BEA', t: 0, d: 0.6 });
+    else if (f.k === 'cut') { const p = posOf(f.who); FX.push({ k: 'cutb', t: 0, d: 1.9 }); FX.push({ k: 'ring', x: p.x, y: p.y, col: '#FFD84D', t: 0, d: 0.7 }); sfx('buff'); buzz(30); }
     else if (f.k === 'turn') sfx('turn');
     else if (f.k === 'mech' || f.k === 'weakhit') { const p = posOf(f.who); FX.push({ k: 'num', txt: f.k === 'weakhit' ? '弱點！' : f.t, x: p.x, y: p.y - 40, col: f.k === 'weakhit' ? '#FFE07A' : '#D9C2FF', t: 0, d: 1.2 }); if (f.k === 'weakhit') FX.push({ k: 'ring', x: p.x, y: p.y, col: '#FFD84D', t: 0, d: 0.6 }); }
     else if (f.k === 'wdback') FX.push({ k: 'num', txt: `「${CORE.CARDS[f.id].n}」停藥期滿`, x: 195, y: CTRL - 30, col: '#FFE07A', t: 0, d: 1.2 });
@@ -1619,8 +1660,8 @@ function showEdu(list) { if (!list.length) return; const id = list.shift(), R = 
 function intentText(e) { const I = e.intent; if (!I) return ''; const d = CORE.intentDmg(CB, e);
   const M = { atk: () => `攻擊 <b>${d}</b> 點${I.x > 1 ? ` × ${I.x} 次（共 ${d * I.x}）` : ''}${I.strip ? '，而且會先拆掉你的防護' : ''}${I.blk ? `，並獲得 ${I.blk} 點防護` : ''}`, infect: () => `讓你感染 <b>${I.x}</b> 層（${ST_D.infect}）`, debuff: () => `讓你${ST_N[I.st]} <b>${I.x}</b> 回合（${ST_D[I.st]}）`, buff: () => `${I.str ? `力量 +${I.str}（之後每次攻擊多打 ${I.str}）` : ''}${I.blk ? `${I.str ? '，' : ''}獲得 ${I.blk} 點防護` : ''}`, card: () => `把 ${I.x} 張「${esc(CORE.CARDS[I.card].n)}」塞進你的${I.to === 'draw' ? '抽牌堆' : '棄牌堆'}`, summon: () => `呼叫「${esc(CORE.ENEMIES[I.id].n)}」加入戰鬥` }; const m = (M[I.k] || (() => ''))();
   return `<p class="it"><b>下一步：${esc(I.label)}</b><br>${m}</p>`; }
-const PW_D = { curtain: v => `每回合開始獲得 ${v} 點防護`, feed: v => `每回合開始感染 −${v}、回復 1 健康`, allvac: v => `每回合開始獲得 ${v} 點防護，受到的感染減半`, biosec: v => `每打出 1 張防護牌，隨機敵人受 ${v} 點傷害`, gate: v => `每回合開始所有敵人受 ${v} 點傷害`, hq: v => `每回合多抽 ${v} 張牌`, trace: v => `每打出 3 張清除牌回復 ${v} 點健康`, smart: v => `每回合預算 +${v}`, tunnel: v => `每回合開始感染 −1，並獲得 ${v} 點防護`, cage: v => `每回合開始回復 ${v} 點健康`, brand: v => `每回合開始獲得 ${v} 點防護`, genomic: v => `每回合多抽 1 張並獲得 ${v} 點防護`, aiot: v => `每回合開始移除手上 1 張詛咒並獲得 ${v} 防護`, free3: v => `每回合開始所有病毒易感 1，並獲得 ${v} 點防護` };
-const PW_N = { curtain: '水簾降溫', feed: '抗病飼料', allvac: '全場疫苗', biosec: '生物安全計畫', gate: '自動消毒通道', hq: '防疫指揮中心', trace: '產銷履歷', smart: '智慧畜舍', tunnel: '隧道通風', cage: '籠舍通風', brand: '品牌雞蛋', genomic: '基因選育', aiot: 'AIoT 蒸煮監控', free3: '三大豬病非疫國' };
+const PW_D = { cover: v => `鳥類、鼠類每次攻擊 −${v}`, curtain: v => `每回合開始獲得 ${v} 點防護`, feed: v => `每回合開始感染 −${v}、回復 1 健康`, allvac: v => `每回合開始獲得 ${v} 點防護，受到的感染減半`, biosec: v => `每打出 1 張防護牌，隨機敵人受 ${v} 點傷害`, gate: v => `每回合開始所有敵人受 ${v} 點傷害`, hq: v => `每回合多抽 ${v} 張牌`, trace: v => `每打出 3 張清除牌回復 ${v} 點健康`, smart: v => `每回合預算 +${v}`, tunnel: v => `每回合開始感染 −1，並獲得 ${v} 點防護`, cage: v => `每回合開始回復 ${v} 點健康`, brand: v => `每回合開始獲得 ${v} 點防護`, genomic: v => `每回合多抽 1 張並獲得 ${v} 點防護`, aiot: v => `每回合開始移除手上 1 張詛咒並獲得 ${v} 防護`, free3: v => `每回合開始所有病毒易感 1，並獲得 ${v} 點防護` };
+const PW_N = { cover: '飼料槽加蓋', curtain: '水簾降溫', feed: '抗病飼料', allvac: '全場疫苗', biosec: '生物安全計畫', gate: '自動消毒通道', hq: '防疫指揮中心', trace: '產銷履歷', smart: '智慧畜舍', tunnel: '隧道通風', cage: '籠舍通風', brand: '品牌雞蛋', genomic: '基因選育', aiot: 'AIoT 蒸煮監控', free3: '三大豬病非疫國' };
 function playerInfo() { const p = CB.p, sts = Object.entries(p.st).filter(([k, v]) => v > 0 && ST_N[k]), pws = Object.entries(p.pw).filter(([, v]) => v > 0);
   const inc = CORE.allE(CB).reduce((a, e) => a + (e.intent && e.intent.k === 'atk' ? CORE.intentDmg(CB, e) * (e.intent.x || 1) : 0), 0);
   const other = []; if (p.dbl) other.push('下一張清除牌傷害加倍'); if (p.nextBlock) other.push(`下回合開始獲得 ${p.nextBlock} 點防護`); if (p.nextEnergyMinus) other.push(`下回合預算 −${p.nextEnergyMinus}`); if (p.bonusGold) other.push(`這場戰鬥結束多拿 ${p.bonusGold} 基金`); CB.wdq.forEach(w => other.push(`「${CORE.CARDS[w.c.id].n}」停藥中，${w.t} 回合後回到棄牌堆`)); if (CB.obj) other.push(`戰鬥目標：${CORE.OBJ[CB.obj].d}（達成 +25 基金、獎勵牌升級）`);
@@ -1629,8 +1670,15 @@ function playerInfo() { const p = CB.p, sts = Object.entries(p.st).filter(([k, v
   <h4>身上的狀態</h4>${sts.length ? `<div class="sts">${sts.map(([k, v]) => `<p><b style="background:${ST_C[k]}">${ST_N[k]} ${v}</b>${ST_D[k]}</p>`).join('')}</div>` : '<p class="none">沒有任何狀態。</p>'}
   ${pws.length || other.length ? `<h4>持續效果</h4><div class="sts">${pws.map(([k, v]) => `<p><b style="background:#F2B632">${PW_N[k]}</b>${PW_D[k](v)}</p>`).join('')}${other.map(t => `<p><b style="background:#7CC86A">提醒</b>${t}</p>`).join('')}</div>` : ''}
   <button class="btn go" data-close>知道了</button></div>`); }
+const VT = { rodent: ['媒介', '鼠類', '#B98A5E'], bird: ['媒介', '鳥類', '#5BB0E8'], insect: ['媒介', '蚊蠅', '#6FB84E'], tick: ['媒介', '牛蜱', '#A0645A'], vehicle: ['媒介', '車輛', '#8E97A6'], person: ['媒介', '人員', '#F2A35C'], boar: ['媒介', '野豬', '#8B6A4E'], virus: ['病原', '病毒', '#B26BD6'], bacteria: ['病原', '細菌', '#E2557E'], protozoa: ['病原', '原蟲', '#D98A3A'], storm: ['環境', '天災', '#7C8AA6'] };
+const REAL = { rodent: '消毒劑對活的老鼠幾乎無效，要靠誘餌站、捕鼠器和封堵孔洞。', bird: '鳥要靠防鳥網、飼料槽加蓋和驅鳥來阻隔，噴消毒藥趕不走。', insect: '蚊蠅要清除孳生源（糞便、積水），再加上捕蠅燈和紗網。', tick: '牛蜱靠藥浴驅蜱和環境整理控制。', vehicle: '車輛本身就是要消毒的對象，再加上消毒池、管制和場外轉運。', person: '人員進場要更衣淋浴、登記管制。', boar: '野豬要靠圍籬擋在場外。', virus: '病毒要靠對的消毒劑和疫苗，也要切斷帶原的媒介。', bacteria: '細菌可以用廣效消毒劑清除，也要控制帶菌的老鼠和蒼蠅。', protozoa: '球蟲卵囊很耐消毒劑，要靠更換墊料、生石灰和抗球蟲藥。', storm: '天災只能靠設備和防護撐過去。' };
+const typeOf = tags => tags.find(t => VT[t] && VT[t][0] !== '環境') || tags.find(t => VT[t]);
+function typeBlock(tags, id) { const t = typeOf(tags); if (!t) return ''; const [a, b, c] = VT[t]; const good = (CORE.COUNTER[t] || []).map(k => CORE.CARDS[k].n); if (id === 'fmd' || id === 'asf') good.push('酸鹼消毒劑');
+  const bad = ['rodent', 'bird', 'insect', 'tick', 'boar', 'protozoa'].includes(t) ? '噴霧消毒、全場噴霧、連續噴灑' : '';
+  const L = CORE.LINK[t] ? `場上有${CORE.LINK[t].map(x => VT[x][1]).join('、')}時，它每次行動會讓你多 1 層感染。先打倒這些媒介可以「切斷傳播途徑」。` : a === '媒介' ? (() => { const ps = Object.entries(CORE.LINK).filter(([, vs]) => vs.includes(t)).map(([p]) => VT[p][1]); return ps.length ? `會幫${ps.join('、')}傳播。打倒牠可以切斷傳播途徑。` : ''; })() : '';
+  return `<div class="vt"><p><b>類型</b><span class="vtc" style="background:${c}">${a}・${b}</span></p>${good.length ? `<p><b>對症</b>${good.join('、')}</p>` : ''}${bad ? `<p><b>效果不佳</b>${bad} <em class="g5">×½</em></p>` : ''}${L ? `<p><b>傳播</b>${L}</p>` : ''}<p class="real">現實中：${REAL[t]}</p></div>`; }
 function enemyInfo(e) { const sts = Object.entries(e.st).filter(([k, v]) => v > 0 && ST_N[k]);
-  const M = CORE.MECH[e.id]; modal(`<div class="card"><h3>${esc(e.n)}</h3><p class="sub">健康 ${e.hp} / ${e.max}${e.block ? `・防護 ${e.block}` : ''}・${e.tags.map(t => TAG_N[t] || t).join('、')}</p>${intentText(e)}${M ? `<p class="it mech"><b>頭目特性</b><br>${esc(M.d)}<br><b>弱點</b><br>${esc(M.w)}</p>` : ''}${e.stun ? '<p class="it">下一次行動會<b>暫停</b>。</p>' : ''}<p class="sub">${LOCK === e.uid ? '已鎖定：指定敵人的牌會自動打它。' : '輕點敵人可以鎖定，指定敵人的牌會自動打它。'}</p>${sts.length ? `<div class="sts">${sts.map(([k, v]) => `<p><b style="background:${ST_C[k]}">${ST_N[k]} ${v}</b>${ST_D[k]}</p>`).join('')}</div>` : ''}<button class="btn go" data-close>知道了</button></div>`); }
+  const M = CORE.MECH[e.id]; modal(`<div class="card"><h3>${esc(e.n)}</h3><p class="sub">健康 ${e.hp} / ${e.max}${e.block ? `・防護 ${e.block}` : ''}・${e.tags.map(t => TAG_N[t] || t).join('、')}</p>${intentText(e)}${typeBlock(e.tags, e.id)}${M ? `<p class="it mech"><b>頭目特性</b><br>${esc(M.d)}<br><b>弱點</b><br>${esc(M.w)}</p>` : ''}${e.stun ? '<p class="it">下一次行動會<b>暫停</b>。</p>' : ''}<p class="sub">${LOCK === e.uid ? '已鎖定：指定敵人的牌會自動打它。' : '輕點敵人可以鎖定，指定敵人的牌會自動打它。'}</p>${sts.length ? `<div class="sts">${sts.map(([k, v]) => `<p><b style="background:${ST_C[k]}">${ST_N[k]} ${v}</b>${ST_D[k]}</p>`).join('')}</div>` : ''}<button class="btn go" data-close>知道了</button></div>`); }
 
 /* ── 其他畫面 ── */
 function rewardHTML() { const R = CTX.reward; return `${topbar()}<section class="page"><h2>${CTX.kind === 'boss' ? '打倒頭目！' : CTX.kind === 'elite' ? '擊退重大疫病！' : '疫情控制住了'}</h2>
@@ -1717,7 +1765,7 @@ const FOE_INFO = {
   tb: ['牛結核病是慢性細菌性疾病，病程很長、初期不容易發現，也是人畜共通傳染病。牧場要定期做結核菌素測驗，陽性牛隻依規定處理。', '特性：沒有易感時受到的傷害 −30%。弱點：先用結核菌素測驗、快篩讓它「現形」。'],
 };
 function foeInfo(k) { const E = CORE.ENEMIES[k], I = FOE_INFO[k] || ['', ''], got = PROG.killed[k];
-  modal(`<div class="card foecard"><div id="foeart"></div><h3>${got ? esc(E.n) : '？？？'}</h3>${got ? `<p class="sub">${E.boss ? '頭目' : E.elite ? '重大疫病' : '一般敵人'}・${E.tags.map(t => TAG_N[t] || t).join('、')}・健康 ${E.hp[0] === E.hp[1] ? E.hp[0] : E.hp.join('～')}</p><p>${esc(I[0])}</p><p class="it"><b>對付方式</b><br>${esc(I[1])}</p>` : '<p class="sub">還沒擊退過。擊退一次就會解鎖介紹。</p>'}<button class="btn go" data-close>關閉</button></div>`);
+  modal(`<div class="card foecard"><div id="foeart"></div><h3>${got ? esc(E.n) : '？？？'}</h3>${got ? `<p class="sub">${E.boss ? '頭目' : E.elite ? '重大疫病' : '一般敵人'}・${E.tags.map(t => TAG_N[t] || t).join('、')}・健康 ${E.hp[0] === E.hp[1] ? E.hp[0] : E.hp.join('～')}</p><p>${esc(I[0])}</p><p class="it"><b>對付方式</b><br>${esc(I[1])}</p>${typeBlock(E.tags, k)}` : '<p class="sub">還沒擊退過。擊退一次就會解鎖介紹。</p>'}<button class="btn go" data-close>關閉</button></div>`);
   $('#foeart').appendChild(artCanvas(220, 170, g2 => { g2.save(); T.rr(g2, 2, 2, 216, 166, 18); g2.clip(); T.bubbleBg(g2, 220, 170, E.boss ? '#F1E8FF' : E.elite ? '#FFE0DA' : '#EAF5FD', ['#FFFFFF', 'rgba(255,255,255,.5)'], k.length); if (!got) g2.filter = 'brightness(0) opacity(.3)'; const eh = DART.EH[E.art] || 120; DART.ENEMY[E.art](g2, 110, 156, Math.min(1, 128 / eh), 0.6); g2.restore(); T.rr(g2, 2, 2, 216, 166, 18); T.ol(g2, 3.5); g2.stroke(); })); }
 function fillAlbum() { const box = $('#album'), tab = CTX.albumTab || 'ach';
   if (tab === 'ach') { box.innerHTML = `<p class="sub">已達成 ${ACH.filter(a => PROG.ach[a.k]).length} / ${ACH.length}</p><div class="achs">${ACH.map(a => { const P = !PROG.ach[a.k] && ACH_P[a.k] ? ACH_P[a.k]() : null; return `<div class="ach ${PROG.ach[a.k] ? 'on' : ''}"><b>${PROG.ach[a.k] ? '★' : '☆'} ${esc(a.n)}</b><small>${esc(a.d)}${a.th ? `・獎勵：主題「${THEMES[a.th].n}」` : ''}</small>${P ? `<i class="pbar"><u style="width:${Math.round(P[0] / P[1] * 100)}%"></u><em>${P[0]} / ${P[1]}</em></i>` : ''}</div>`; }).join('')}</div>`; return; }
