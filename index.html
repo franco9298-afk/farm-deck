@@ -165,6 +165,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 
 .mode[data-act=chars]{background:linear-gradient(180deg,#FFE57A,#F2B632);box-shadow:0 5px 0 #B07C12,inset 0 3px 0 rgba(255,255,255,.55)}
 .mode[data-act] small{color:rgba(255,255,255,.97)!important;text-shadow:0 1px 0 rgba(0,0,0,.4),0 0 2px rgba(0,0,0,.25)}
+.cdbig{display:inline-block;margin:0 0 10px;padding:4px 14px;border-radius:999px;border:3px solid var(--ink);background:linear-gradient(180deg,#FF9A8A,#E2453A);box-shadow:0 4px 0 #9A2A22,inset 0 3px 0 rgba(255,255,255,.45);color:#fff;font-weight:900;font-size:15px;text-shadow:0 2px 0 var(--ink),1px 0 0 var(--ink),-1px 0 0 var(--ink),0 -1px 0 var(--ink)}
 /* ===== UX 優化 ===== */
 .toast{top:calc(env(safe-area-inset-top) + 12px);bottom:auto;transform:translate(-50%,-150%);opacity:0;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .2s;z-index:120}
 .toast.on{transform:translate(-50%,0);opacity:1}
@@ -875,7 +876,7 @@ const CORE = (() => {
   const CH_ORDER = ['pig', 'broiler', 'layer', 'dairy'];
   function makeCode(o) { const n = (o.seed % 1679616), s = n.toString(36).toUpperCase().padStart(4, '0'); return 'PBLD'[CH_ORDER.indexOf(o.ch)] + (o.asc || 0) + (o.ti == null ? 0 : o.ti + 1) + s; }
   function parseCode(code) { const m = /^([PBLD])([0-5])([0-3])([0-9A-Z]{4})$/.exec(String(code).trim().toUpperCase()); if (!m) return null; const ch = CH_ORDER['PBLD'.indexOf(m[1])], ti = +m[3] - 1; return { ch, asc: +m[2], talent: ti >= 0 ? TALENTS[ch][ti].k : null, ti: ti >= 0 ? ti : null, seed: parseInt(m[4], 36), code: m[0] }; }
-  function dailyOpts(day) { const r = rng(day * 13 + 7), good = Object.keys(MODS).filter(k => MODS[k].good), bad = Object.keys(MODS).filter(k => !MODS[k].good); return { ch: pick(r, CH_ORDER), mods: [pick(r, good), pick(r, bad)], daily: day }; }
+  function dailyOpts(day) { const r = rng(day * 13 + 7), good = Object.keys(MODS).filter(k => MODS[k].good), bad = Object.keys(MODS).filter(k => !MODS[k].good); const ch = pick(r, CH_ORDER), g = pick(r, good), b1 = pick(r, bad); let b2 = pick(r, bad); if (b2 === b1) b2 = bad[(bad.indexOf(b1) + 1) % bad.length]; return { ch, asc: 2 + Math.floor(r() * 3), mods: [g, b1, b2], daily: day }; }
   function score(run) { const prog = (run.act - 1) * 8 + run.floor; return prog * 10 + run.stats.kills * 2 + Math.max(0, run.hp) + (run.done === 'win' ? 300 : 0) + run.asc * 50; }
   const RR = run => { run.rs = (run.rs + 0x9E3779B9) >>> 0; return rng(run.rs); };
   function reachable(run) { if (!run.pos) return Object.entries(run.map.nodes).filter(([, n]) => n.row === 0).map(([k]) => k); if (run.pos === 'boss') return []; const row = run.map.nodes[run.pos].row; if (row === 6) return ['boss']; return run.map.edges.filter(e => e.startsWith(run.pos + '>')).map(e => e.split('>')[1]); }
@@ -1220,6 +1221,8 @@ const ST_N = { vuln: '易感', weak: '虛弱', str: '力量', infect: '感染', 
 const ST_D = { vuln: '受到的傷害 +50%，每回合減 1', weak: '造成的傷害 −25%，每回合減 1', str: '每次攻擊多打這麼多', infect: '回合結束扣等量健康，然後減 1', dex: '防護牌每張多擋這麼多' };
 const TAG_N = { rodent: '鼠類', bird: '鳥類', vehicle: '車輛', person: '人員', insect: '蚊蠅', boar: '野豬', virus: '病毒', storm: '天候', protozoa: '原蟲', tick: '牛蜱', bacteria: '細菌' };
 const today = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+function cdStr() { const n = new Date(), m = Math.max(1, Math.ceil((new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n) / 60000)), h = Math.floor(m / 60); return `還剩 ${h ? h + ' 小時 ' : ''}${m % 60} 分換題`; }
+setInterval(() => document.querySelectorAll('[data-cd]').forEach(el => { el.textContent = cdStr(); }), 20000);
 const dayStr = n => `${Math.floor(n / 100) % 100}/${n % 100}`;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2000); }
 
@@ -1299,7 +1302,7 @@ function homeHTML() {
   return `<section class="home"><div id="hero"></div><p class="sub">選一位場長，用防疫措施組牌，守住三個季節。</p>
     <div class="modes">${sv ? `<button class="mode main" data-act="resume"><span class="mi" data-mi="resume"></span><b>繼續這一局</b><small>${CORE.CHARS[sv.ch].n}・第 ${sv.act} 幕・健康 ${sv.hp}/${sv.maxHp}${sv.daily ? '・每日挑戰' : sv.asc ? `・進階 ${sv.asc}` : ''}</small></button>` : ''}
       <button class="mode ${sv ? '' : 'main'}" data-act="chars"><span class="mi" data-mi="chars"></span><b>開始新的一局</b><small>養豬・肉雞・蛋雞・乳牛四位場長</small></button>
-      <button class="mode daily" data-act="dailyinfo"><span class="mi" data-mi="dailyinfo"></span><b>每日挑戰 ${dayStr(d)}</b><small>${dv ? `今日最佳 ${dv.best} 分・已挑戰 ${dv.tries} 次` : '每天一題，同樣的地圖與條件'}</small></button>
+      <button class="mode daily" data-act="dailyinfo"><span class="mi" data-mi="dailyinfo"></span><b>每日挑戰</b><small>${dv ? `今日最佳 ${dv.best} 分・` : ''}<span data-cd>${cdStr()}</span></small></button>
       <button class="mode" data-act="duel"><span class="mi" data-mi="duel"></span><b>挑戰碼對決</b><small>輸入朋友的挑戰碼，打同一張地圖比分數</small></button>
       <button class="mode" data-act="album"><span class="mi" data-mi="album"></span><b>收藏冊與成就</b><small>成就 ${Object.keys(PROG.ach).length} / ${ACH.length}・卡牌 ${Object.keys(PROG.got).length} 種・敵人圖鑑 ${Object.keys(PROG.killed).length} 種</small></button>
       <button class="mode" data-act="codex"><span class="mi" data-mi="codex"></span><b>卡牌圖鑑</b><small>所有卡牌、稀有度與特效</small></button>
@@ -1345,8 +1348,8 @@ function charsHTML() { const asc = Math.min(CTX.pickAsc, PROG.ascMax);
 function duelHTML() { return `<section class="page"><h2>挑戰碼對決</h2><p class="sub">同一組挑戰碼＝同一位場長、天賦、難度和同一張地圖。<br>打完會拿到分數，跟朋友比誰高。</p><input id="codein" class="codein" maxlength="7" placeholder="例如 P20K3F9" autocomplete="off" autocapitalize="characters" value="${esc(CTX.codeIn || '')}"><button class="btn go" data-act="startcode">用這組挑戰碼開始</button><p class="sub" style="margin-top:14px">自己的挑戰碼在每一局結束畫面，可以直接分享。</p><button class="btn" data-act="home">返回</button></section>`; }
 function albumHTML() { const tab = CTX.albumTab || 'ach'; return `<section class="page"><h2>收藏冊</h2><div class="tabs">${[['ach', '成就'], ['cards', '卡牌'], ['foes', '敵人圖鑑'], ['theme', '戰場主題']].map(([k, n]) => `<button class="tab ${tab === k ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('')}</div><div id="album"></div><button class="btn go" data-act="home" style="margin-top:12px">回首頁</button></section>`; }
 function dailyHTML() { const d = today(), o = CORE.dailyOpts(d), dv = PROG.daily[d], H = CORE.CHARS[o.ch];
-  return `<section class="page"><h2>每日挑戰 ${dayStr(d)}</h2><div class="hero2" id="dailyart"></div><p class="sub">今天所有人都是同一張地圖、同一位場長與同樣的條件。</p>
-  <div class="dbox"><p><b>今日場長</b>${H.n}</p>${o.mods.map(k => `<p class="${CORE.MODS[k].good ? 'good' : 'bad'}"><b>${esc(CORE.MODS[k].n)}</b>${esc(CORE.MODS[k].d)}</p>`).join('')}<p><b>計分</b>每前進一層 10 分、擊退 2 分、剩餘健康、過關再 +300</p>${dv ? `<p><b>今日最佳</b>${dv.best} 分（${dv.tries} 次）</p>` : ''}</div>
+  return `<section class="page"><h2>每日挑戰</h2><p class="cdbig" data-cd>${cdStr()}</p><div class="hero2" id="dailyart"></div><p class="sub">今天所有人都是同一張地圖、同一位場長與同樣的條件。每日挑戰比一般難：固定進階難度，加上 1 個好條件、2 個壞條件。</p>
+  <div class="dbox"><p><b>今日場長</b>${H.n}</p><p class="bad"><b>難度</b>進階 ${o.asc}：${CORE.ASC.slice(1, o.asc + 1).join('；')}</p>${o.mods.map(k => `<p class="${CORE.MODS[k].good ? 'good' : 'bad'}"><b>${esc(CORE.MODS[k].n)}</b>${esc(CORE.MODS[k].d)}</p>`).join('')}<p><b>計分</b>每前進一層 10 分、擊退 2 分、剩餘健康、過關再 +300</p>${dv ? `<p><b>今日最佳</b>${dv.best} 分（${dv.tries} 次）</p>` : ''}</div>
   <button class="btn go" data-act="startdaily">開始挑戰</button><button class="btn" data-act="home" style="margin-top:8px">返回</button></section>`; }
 
 /* ── 地圖 ── */
