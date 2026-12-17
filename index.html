@@ -361,6 +361,20 @@ body [data-tone=w] small{--ts:#3A4E68}
 /* v26 彈窗標題統一：深海軍藍實字＋細白光，不再混用黑描邊與彩色描邊 */
 html body #modal .card h3,html body #modal .card h2,html body #modal .card .stk{color:#1F2F4B!important;text-shadow:0 1px 0 rgba(255,255,255,.85)!important;-webkit-text-stroke:0!important;letter-spacing:.5px}
 html body #modal .card h3.sec{font-size:15px}
+
+.qtag26{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}.qtag26 span{font-size:11.5px;font-weight:900;border-radius:9px;padding:2px 9px;background:#EEF2F7;color:#4A5A70}.qtag26 .l1{background:#E3F5E1;color:#2E7A34}.qtag26 .l2{background:#E3EEFB;color:#2F6CB0}.qtag26 .l3{background:#F1E6FF;color:#6A3CC0}.qtag26 .tp{background:#FFF1D6;color:#9A6308}
+.qimg26{position:relative;display:flex;flex-direction:column;align-items:center;margin:4px auto 6px;border-radius:16px;background:radial-gradient(circle at 50% 70%,#FFFFFF,#E6F0FA 70%);border:2px solid #D5E0EC;overflow:hidden}.qimg26 canvas{display:block}.qimg26 em{position:absolute;bottom:6px;font-style:normal;font-size:12px;font-weight:900;color:#1F2F4B;background:rgba(255,255,255,.9);border-radius:9px;padding:1px 10px}
+.qz25o.tf26{grid-template-columns:1fr 1fr}.qz25o.tf26 .qz25a{justify-content:center;font-size:17px;padding:14px}.qz25o.tf26 .qz25a b{font-size:16px}
+.lv26{display:flex;gap:6px;margin-top:8px}.lv26 span{flex:1;text-align:center;font-size:12px;font-weight:800;border-radius:10px;padding:4px 0;background:#F3F6FA;color:#4A5A70}.lv26 b{margin-right:4px}.lv26 .l1 b{color:#2E7A34}.lv26 .l2 b{color:#2F6CB0}.lv26 .l3 b{color:#6A3CC0}
+.bn26{display:grid;gap:4px;margin:10px 0 0;text-align:left}.bn26 span{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#8A96A6}.bn26 span i{font-style:normal;font-size:11px;font-weight:900;border-radius:8px;padding:1px 8px;background:#EEF2F7;color:#8A96A6;min-width:56px;text-align:center}.bn26 span.on{color:#24354D}.bn26 span.on i{background:#FFE08A;color:#7A4A06}
+.qz25 .qz25t{grid-template-columns:repeat(3,1fr)}.qz25 .qz25c{flex-direction:row;justify-content:flex-start;gap:6px;padding:5px 8px;text-align:left}.qz25 .qz25c span{font-size:12.5px;line-height:1.2;white-space:nowrap}@media (max-width:380px){.qz25 .qz25c{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:5px 2px}}
+.qz26b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qz26b .btn{margin:0}
+.rs26{margin:6px 0 0;font-weight:900;color:#6A3CC0}
+.rs26b{text-align:left;background:#F3F6FA;border-radius:12px;padding:8px 10px;margin:8px 0;font-size:13px}.rs26b b{display:inline-block;margin-right:6px;font-size:12px;border-radius:8px;padding:1px 8px;background:#DDE5EF;color:#4A5A70}.rs26b.on b{background:#6A3CC0;color:#fff}
+.qrel26{font-size:15px!important}#zoom .zd .qrel26{display:block;width:100%;margin:6px 0 0}.rv26{margin:0 0 10px!important;width:100%}
+.rs26t{position:absolute;top:2px;right:2px;font-style:normal;font-size:9.5px;font-weight:900;color:#fff;background:#6A3CC0;border-radius:7px;padding:0 5px}[data-foe]{position:relative}
+.three:has(>.drill26){grid-template-columns:1fr 1fr!important}
+.big.drill26{background:linear-gradient(180deg,#8EDCF2,#3C9FD0)}
 </style>
 </head>
 <body>
@@ -749,24 +763,18 @@ const CARD = (() => {
   }
   /* 等級特效：卡片本地座標（未縮放 180×262，中心 0,0） */
   function fxBack(g, tier, t, big = 1) {
-    if (tier === 'rare') { g.save(); g.shadowColor = `rgba(242,182,50,${0.55 + 0.35 * Math.sin(t * 3)})`; g.shadowBlur = 26; T.rr(g, -HW, -HH, W, H, 22); g.fillStyle = '#F2B632'; g.fill(); g.restore(); }
-    if (tier === 'legend') {
-      g.save(); g.rotate(t * 0.5); const R = 175 * big; for (let i = 0; i < 12; i++) { g.rotate(TAU / 12); g.fillStyle = i % 2 ? 'rgba(190,150,255,.3)' : 'rgba(255,214,120,.26)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(-20 * big, -R); g.lineTo(20 * big, -R); g.closePath(); g.fill(); } g.restore();
-      g.save(); g.shadowColor = `hsla(${270 + 40 * Math.sin(t * 2)},90%,65%,.95)`; g.shadowBlur = 32; T.rr(g, -HW, -HH, W, H, 22); g.fillStyle = '#9B6CE0'; g.fill(); g.restore();
-    }
+    if ((tier === 'rare' || tier === 'legend') && g.canvas && g.canvas.id === 'cv') { const c = tier === 'rare' ? '255,196,60' : '150,100,255', k = 0.5 + 0.15 * Math.sin(t * 2.4); g.save(); for (const [lw, al] of [[9, 0.12], [5, 0.22], [2.5, 0.4]]) { T.rr(g, -HW + 1, -HH + 1, W - 2, H - 2, 21); g.__rr = 0; g.lineWidth = lw; g.strokeStyle = `rgba(${c},${al * k * 2})`; g.stroke(); } g.restore(); return; }
+    if (tier === 'rare') { g.save(); g.shadowColor = `rgba(255,196,60,${0.42 + 0.14 * Math.sin(t * 2.4)})`; g.shadowBlur = 12; T.rr(g, -HW + 2, -HH + 2, W - 4, H - 4, 21); g.fillStyle = '#D49A1C'; g.fill(); g.restore(); }
+    if (tier === 'legend') { g.save(); g.shadowColor = `rgba(150,100,255,${0.5 + 0.15 * Math.sin(t * 2)})`; g.shadowBlur = 14; T.rr(g, -HW + 2, -HH + 2, W - 4, H - 4, 21); g.fillStyle = '#5A2EA8'; g.fill(); g.restore(); }
   }
-  function sweep(g, t, speed, alpha) { const p = ((t * speed) % 1) * 1.8 - 0.4, sx = p * (W + 140) - HW - 70; g.save(); T.rr(g, -HW, -HH, W, H, 22); g.clip(); const L = g.createLinearGradient(sx - 40, 0, sx + 40, 0); L.addColorStop(0, 'rgba(255,255,255,0)'); L.addColorStop(0.5, `rgba(255,255,255,${alpha})`); L.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = L; g.translate(sx, 0); g.transform(1, 0, -0.45, 1, 0, 0); g.fillRect(-40, -HH - 10, 80, H + 20); g.restore(); }
+  function sweep(g, t, speed, alpha) { const p = ((t * speed) % 1) * 1.8 - 0.4, sx = p * (W + 140) - HW - 70; g.save(); T.rr(g, -HW, -HH, W, H, 22); g.clip(); const L = g.createLinearGradient(sx - 26, 0, sx + 26, 0); L.addColorStop(0, 'rgba(255,255,255,0)'); L.addColorStop(0.5, `rgba(255,255,255,${alpha})`); L.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = L; g.translate(sx, 0); g.transform(1, 0, -0.45, 1, 0, 0); g.fillRect(-26, -HH - 10, 52, H + 20); g.restore(); }
+  function glint(g, x, y, r, a, col) { if (a <= 0.02) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.fillStyle = col; g.beginPath(); for (let i = 0; i < 4; i++) { const an = i * Math.PI / 2; g.lineTo(Math.cos(an) * r, Math.sin(an) * r); g.lineTo(Math.cos(an + Math.PI / 4) * r * 0.18, Math.sin(an + Math.PI / 4) * r * 0.18); } g.closePath(); g.fill(); g.restore(); }
+  function edgeRun(g, t, col, speed) { const per = 2 * (W + H) - 40, pos = ((t * speed) % 1) * per; g.save(); T.rr(g, -HW + 3.5, -HH + 3.5, W - 7, H - 7, 19); g.setLineDash([46, per]); g.lineDashOffset = -pos; g.lineCap = 'round'; g.lineWidth = 2.6; g.strokeStyle = col; g.stroke(); g.restore(); }
   function fxFront(g, tier, t) {
-    if (tier === 'uncommon') { sweep(g, t, 0.42, 0.42); const a = 0.5 + 0.5 * Math.sin(t * 4); g.save(); g.globalAlpha = a; T.star(g, HW - 18, -HH + 18, 6, '#FFFFFF', 2); g.restore(); }
-    if (tier === 'rare' || tier === 'legend') { for (let i = 0; i < 6; i++) { const p = (t * 0.3 + i / 6) % 1, px = -HW + 26 + ((i * 41) % (W - 52)), py = -HH + 120 - p * 80; g.save(); g.globalAlpha = Math.sin(p * Math.PI) * 0.8; T.circ(g, px, py, 2.5 + (i % 3)); g.fillStyle = i % 2 ? 'rgba(255,255,255,.95)' : 'rgba(255,230,140,.95)'; g.fill(); g.restore(); } }
-    if (tier === 'rare') { sweep(g, t, 0.6, 0.6); [[HW - 16, -HH + 17, 0], [-HW + 12, HH - 34, 0.33], [HW - 14, HH - 22, 0.66]].forEach(([sx, sy, o]) => { const a = Math.max(0, Math.sin((t * 0.9 + o) * TAU)); g.save(); g.globalAlpha = a; T.star(g, sx, sy, 4 + a * 7, '#FFFFFF', 2.2); g.restore(); }); }
-    if (tier === 'legend') {
-      g.save(); g.beginPath(); g.rect(-HW - 20, -HH - 20, W + 40, H + 40); g.moveTo(-HW + 17 + 25, -HH + 17); g.arc(-HW + 17, -HH + 17, 25, 0, TAU, true); g.clip('evenodd');
-      T.rr(g, -HW + 2.5, -HH + 2.5, W - 5, H - 5, 20); g.strokeStyle = rainbow(g, t); g.lineWidth = 6; g.stroke(); T.rr(g, -HW, -HH, W, H, 22); T.ol(g, 4.5); g.stroke(); T.rr(g, -HW + 9, -HH + 9, W - 18, H - 18, 15); T.ol(g, 3); g.stroke(); g.restore();
-      sweep(g, t, 0.75, 0.6);
-      for (let i = 0; i < 9; i++) { const p = (t * 0.45 + i / 9) % 1, px = -HW + 12 + ((i * 53) % 156), py = HH - 10 - p * (H + 30); g.save(); g.globalAlpha = Math.sin(p * Math.PI); T.star(g, px, py, 3.5 + ((i * 7) % 4), i % 2 ? '#FFE27A' : '#FFFFFF', 1.8); g.restore(); }
-      [[HW - 14, -HH + 24, 0], [-HW + 14, HH - 34, 0.5]].forEach(([sx, sy, o]) => { const a = Math.max(0, Math.sin((t * 0.9 + o) * TAU)); g.save(); g.globalAlpha = a; T.star(g, sx, sy, 5 + a * 8, '#FFFFFF', 2.2); g.restore(); });
-    }
+    if (tier === 'uncommon') { sweep(g, t, 0.42, 0.3); const a = 0.5 + 0.5 * Math.sin(t * 4); glint(g, HW - 18, -HH + 18, 7, a, '#FFFFFF'); }
+    if (tier === 'rare') { sweep(g, t, 0.5, 0.26); edgeRun(g, t, 'rgba(255,248,200,.95)', 0.22); [[HW - 15, -HH + 16, 0], [-HW + 13, HH - 30, 0.4], [HW - 13, HH - 20, 0.75]].forEach(([sx, sy, o]) => { const a = Math.max(0, Math.sin((t * 0.8 + o) * TAU)); glint(g, sx, sy, 5 + a * 6, a, '#FFFBE6'); }); }
+    if (tier === 'legend') { sweep(g, t, 0.55, 0.24); edgeRun(g, t, 'rgba(255,222,120,.95)', 0.2); edgeRun(g, t + 2.5, 'rgba(230,210,255,.9)', 0.2);
+      [[HW - 14, -HH + 22, 0], [-HW + 14, HH - 32, 0.35], [HW - 16, HH - 46, 0.7], [-HW + 20, -HH + 70, 0.15]].forEach(([sx, sy, o]) => { const a = Math.max(0, Math.sin((t * 0.8 + o) * TAU)); glint(g, sx, sy, 5 + a * 7, a, o > 0.3 ? '#FFE9A0' : '#FFFFFF'); }); }
   }
   return { pig, draw, fxBack, fxFront, TIER, gem, sparkle, W, H , costBadge, TCOL };
 })();
@@ -1395,7 +1403,7 @@ const CORE = (() => {
     if (k === 'up2') { const L = shuffle(r, run.deck.map((c, i) => i).filter(i => !run.deck[i].up && !['curse', 'status'].includes(CARDS[run.deck[i].id].t))).slice(0, 2); L.forEach(i => { run.deck[i].up = 1; log.push(`升級「${CARDS[run.deck[i].id].n}」`); }); }
     if (k === 'loan') { run.gold += 150; const cs = Object.keys(CARDS).filter(id => CARDS[id].t === 'curse' && !['deadsale', 'deadbird', 'deadcow', 'cheapcow'].includes(id)); const id = pick(r, cs); run.deck.push({ id, up: 0 }); log.push(`防疫基金 +150，加入詛咒「${CARDS[id].n}」`); } return log; }
   const COMBOS = [['先清潔，再消毒', '先打清潔牌，再打消毒牌'], ['先診斷，再處置', '先用診斷牌，再打清除牌'], ['生物安全三道防線', '依序打出消毒池、淋浴，再接一張消毒牌'], ['病媒圍堵三連', '同一回合連續打出 3 張病媒防治牌'], ['消毒接力', '連續打出 2 張不同的消毒牌'], ['全面防疫', '同一回合打出攻擊、防護、技能、設備各 1 張']];
-  return { SYN, synApply, BLESS, blessOpts, applyBless, BVAR, ARCH, ARCH_REC, archOf, archCount, archLv, isSimple, COMBOS, setWR, ULTS, useUlt, explainHit, cardChoices, NEWC, byR, SEASONS, seasonOf, AFFIX, BASE, HELPERS, STORY, FLAG, reveal, PATHO, VECT, COUNTER, LINK, effMul, effOf, kindOf, chains, carriers, rng, CHARS, MODS, ASC, TALENTS, OBJ, MECH, CH_ORDER, makeCode, parseCode, mergeable, merge, obCheck, dailyOpts, score, encOf, CARDS, STARTER, ENEMIES, ENC, RELICS, EVENTS, RED_EVENTS, makeMap, newRun, reachable, startCombat, play, endTurn, enemyStep, canPlay, costOf, allE, intentDmg, previewDmg, finishCombat, addRelic, shopStock, encounter, nextEvent, applyEvent, advanceAct, describe, byR, hasR, cardChoices, v };
+  return { draw, SYN, synApply, BLESS, blessOpts, applyBless, BVAR, ARCH, ARCH_REC, archOf, archCount, archLv, isSimple, COMBOS, setWR, ULTS, useUlt, explainHit, cardChoices, NEWC, byR, SEASONS, seasonOf, AFFIX, BASE, HELPERS, STORY, FLAG, reveal, PATHO, VECT, COUNTER, LINK, effMul, effOf, kindOf, chains, carriers, rng, CHARS, MODS, ASC, TALENTS, OBJ, MECH, CH_ORDER, makeCode, parseCode, mergeable, merge, obCheck, dailyOpts, score, encOf, CARDS, STARTER, ENEMIES, ENC, RELICS, EVENTS, RED_EVENTS, makeMap, newRun, reachable, startCombat, play, endTurn, enemyStep, canPlay, costOf, allE, intentDmg, previewDmg, finishCombat, addRelic, shopStock, encounter, nextEvent, applyEvent, advanceAct, describe, byR, hasR, cardChoices, v };
 })();
 if (typeof module !== 'undefined') module.exports = CORE;
 
@@ -1786,22 +1794,25 @@ function fullCard(g, id, x, y, s, t, cc) {
   cc = cc || { id, up: 0 }; const D = CORE.CARDS[id], tier = D.r, HW = 90, HH = 131, ART = DART.ART[id];
   g.save(); g.translate(x, y); g.scale(s, s);
   g.fillStyle = 'rgba(60,40,20,.2)'; T.rr(g, -HW + 5, -HH + 8, 180, 262, 22); g.fill();
-  T.rr(g, -HW, -HH, 180, 262, 22); const fr = g.createLinearGradient(-HW, -HH, HW, HH); if (tier === 'legend') { ['#FF9ABF', '#FFE07A', '#9BE57A', '#9CD5F5', '#D9C2FF'].forEach((c, i) => fr.addColorStop(i / 4, c)); } else { fr.addColorStop(0, '#FFE57A'); fr.addColorStop(1, '#E8A92A'); } g.fillStyle = fr; g.fill(); T.ol(g, 4.5); g.stroke();
+  const LG = tier === 'legend', MT = LG ? ['#2A1258', '#6A3CC0', '#E6D6FF', '#7A48D0', '#2E1466', '#B58CF0', '#3A1A78'] : ['#7A4C04', '#D49A1C', '#FFF4B8', '#E8B030', '#8A5A08', '#F7D35A', '#9A6308'], DKC = LG ? '#1E0E44' : '#5A3604', ACC = LG ? '#F2C64A' : '#FFF6CC';
+  T.rr(g, -HW, -HH, 180, 262, 22); const fr = g.createLinearGradient(-HW, -HH, HW * 0.6, HH); MT.forEach((c, i) => fr.addColorStop(i / (MT.length - 1), c)); g.fillStyle = fr; g.fill(); g.__rr = 0; g.lineWidth = 3; g.strokeStyle = DKC; g.stroke();
+  T.rr(g, -HW + 2.2, -HH + 2.2, 175.6, 257.6, 20); g.__rr = 0; g.lineWidth = 1.4; g.strokeStyle = 'rgba(255,255,255,.65)'; g.stroke();
+  T.rr(g, -HW + 6.5, -HH + 6.5, 167, 249, 17); g.__rr = 0; g.lineWidth = 1.6; g.strokeStyle = ACC; g.stroke(); g.stroke();
   // 全幅背景
   g.save(); T.rr(g, -HW + 8, -HH + 8, 164, 246, 16); g.clip();
-  const bg = g.createLinearGradient(0, -HH, 0, HH); if (tier === 'legend') { bg.addColorStop(0, '#2E2A6E'); bg.addColorStop(0.55, '#7B5BC9'); bg.addColorStop(1, '#F2A6C8'); } else { bg.addColorStop(0, '#FFE9A8'); bg.addColorStop(1, '#F7B86A'); } g.fillStyle = bg; g.fillRect(-HW, -HH, 180, 262);
-  g.save(); g.translate(0, -30); for (let i = 0; i < 14; i++) { g.rotate(Math.PI / 7); g.fillStyle = tier === 'legend' ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.22)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(-14, -300); g.lineTo(14, -300); g.closePath(); g.fill(); } g.restore();
-  if (tier === 'legend') for (let i = 0; i < 26; i++) T.star(g, -HW + (i * 37) % 180, -HH + (i * 53) % 150, 1.5 + (i % 3), '#FFF6C0', 0.6);
+  const bg = g.createRadialGradient(0, -48, 8, 0, -30, 190); if (LG) { bg.addColorStop(0, '#8A66E0'); bg.addColorStop(0.45, '#3E248E'); bg.addColorStop(1, '#140A36'); } else { bg.addColorStop(0, '#FFF1B8'); bg.addColorStop(0.45, '#F7BE4A'); bg.addColorStop(1, '#B8661A'); } g.fillStyle = bg; g.fillRect(-HW, -HH, 180, 262);
+  g.save(); g.translate(0, -30); for (let i = 0; i < 14; i++) { g.rotate(Math.PI / 7); g.fillStyle = LG ? 'rgba(210,190,255,.07)' : 'rgba(255,248,210,.13)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(-14, -300); g.lineTo(14, -300); g.closePath(); g.fill(); } g.restore();
+  if (LG) for (let i = 0; i < 30; i++) T.star(g, -HW + (i * 37) % 180, -HH + (i * 53) % 150, 1.2 + (i % 3) * 0.8, i % 4 ? '#FFF2B0' : '#FFFFFF', 0.5);
   g.save(); g.translate(-73 * 1.5, -HH + 2); g.scale(1.5, 1.5); ART(g, 146, 104, t); g.restore();
   g.restore();
   // 插圖突破上框
   g.save(); g.beginPath(); g.rect(-HW - 20, -HH - 40, 220, 52); g.clip(); g.translate(-73 * 1.5, -HH + 2); g.scale(1.5, 1.5); g.beginPath(); g.rect(0, -40, 146, 34); g.clip(); ART(g, 146, 104, t); g.restore();
   // 名牌緞帶
-  g.save(); g.translate(0, 18); g.beginPath(); g.moveTo(-96, -16); g.lineTo(96, -16); g.lineTo(86, 0); g.lineTo(96, 16); g.lineTo(-96, 16); g.lineTo(-86, 0); g.closePath(); g.fillStyle = tier === 'legend' ? '#8A55D8' : '#E2453A'; g.fill(); T.ol(g, 3.5); g.stroke(); g.font = `900 18px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 6; g.strokeStyle = K; const nm7 = (cc.m ? '★' : '') + D.n + (cc.up ? '+' : ''); g.strokeText(nm7, 0, 1); g.fillStyle = cc.up ? '#9BF07A' : '#fff'; g.fillText(nm7, 0, 1); g.restore();
+  g.save(); g.translate(0, 18); g.beginPath(); g.moveTo(-96, -16); g.lineTo(96, -16); g.lineTo(86, 0); g.lineTo(96, 16); g.lineTo(-96, 16); g.lineTo(-86, 0); g.closePath(); { const RB = g.createLinearGradient(0, -16, 0, 16); if (LG) { RB.addColorStop(0, '#A77CF0'); RB.addColorStop(0.5, '#6A3CC0'); RB.addColorStop(1, '#3E1C8A'); } else { RB.addColorStop(0, '#F2685A'); RB.addColorStop(0.5, '#D4352A'); RB.addColorStop(1, '#9A1E16'); } g.fillStyle = RB; g.fill(); g.lineWidth = 2.6; g.strokeStyle = DKC; g.stroke(); g.beginPath(); g.moveTo(-88, -12.5); g.lineTo(88, -12.5); g.moveTo(-88, 12.5); g.lineTo(88, 12.5); g.lineWidth = 1.3; g.strokeStyle = ACC === '#FFF6CC' ? '#FFD86A' : ACC; g.stroke(); } g.font = `900 18px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 6; g.strokeStyle = K; const nm7 = (cc.m ? '★' : '') + D.n + (cc.up ? '+' : ''); g.strokeText(nm7, 0, 1); g.fillStyle = cc.up ? '#9BF07A' : '#fff'; g.fillText(nm7, 0, 1); g.restore();
   // 說明面板
-  T.rr(g, -HW + 14, 40, 152, 72, 14); g.fillStyle = 'rgba(255,250,235,.93)'; g.fill(); T.ol(g, 3); g.stroke();
+  T.rr(g, -HW + 14, 40, 152, 72, 14); g.fillStyle = LG ? '#FBF8FF' : '#FFFBF0'; g.fill(); g.__rr = 0; g.lineWidth = 2.2; g.strokeStyle = LG ? '#5A2EA8' : '#B07A10'; g.stroke(); T.rr(g, -HW + 16.5, 42.5, 147, 67, 12); g.__rr = 0; g.lineWidth = 1; g.strokeStyle = LG ? 'rgba(122,72,208,.3)' : 'rgba(212,154,28,.35)'; g.stroke();
   const lines = CORE.describe(cc); lines.forEach((l, i) => { const parts = l.split(/(\{[^}]+\})/); let fz = 12; const wOf = () => { let w = 0; parts.forEach(p => { g.font = `${p[0] === '{' ? 900 : 700} ${fz}px ${F}`; w += g.measureText(p.replace(/[{}]/g, '')).width; }); return w; }; while (wOf() > 140 && fz > 9) fz -= 0.5; g.font = `700 ${fz}px ${F}`; let tw = 0; parts.forEach(p => { g.font = `${p[0] === '{' ? 900 : 700} ${fz}px ${F}`; tw += g.measureText(p.replace(/[{}]/g, '')).width; }); let xx = -tw / 2; parts.forEach(p => { const k = p[0] === '{'; g.font = `${k ? 900 : 700} ${fz}px ${F}`; g.fillStyle = k ? (tier === 'legend' ? '#8A55D8' : '#C24A3A') : '#4A403A'; g.textAlign = 'left'; g.textBaseline = 'middle'; const ss = p.replace(/[{}]/g, ''); g.fillText(ss, xx, 62 + i * 17 - (lines.length - 1) * 8); xx += g.measureText(ss).width; }); });
-  const pt = `${{ atk: '清除', def: '防護', skl: '技能', pow: '設備' }[D.t]}・${tier === 'legend' ? '傳說' : '稀有'}`; g.font = `900 11px ${F}`; const pw = g.measureText(pt).width + 22; T.rr(g, -pw / 2, HH - 25, pw, 19, 9.5); T.fs(g, tier === 'legend' ? '#8A55D8' : '#E2453A', 3); g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(pt, 0, HH - 15);
+  const pt = `${{ atk: '清除', def: '防護', skl: '技能', pow: '設備' }[D.t]}・${tier === 'legend' ? '傳說' : '稀有'}`; g.font = `900 11px ${F}`; const pw = g.measureText(pt).width + 22; T.rr(g, -pw / 2, HH - 25, pw, 19, 9.5); g.fillStyle = LG ? '#6A3CC0' : '#D4352A'; g.fill(); g.__rr = 0; g.lineWidth = 2; g.strokeStyle = DKC; g.stroke(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(pt, 0, HH - 15);
   g.save(); g.translate(-HW + 19, -HH + 19); { const cv = CORE.costOf(cc); CARD.costBadge(g, D.t === 'curse' ? 'curse' : D.t, cv === -2 ? '' : cv === -1 ? 'X' : cv); } g.restore();
   // 光澤
   g.save(); T.rr(g, -HW, -HH, 180, 262, 22); g.clip(); const sx = ((t * 0.4) % 1.6 - 0.3) * 400 - 200; const sh = g.createLinearGradient(sx - 40, -HH, sx + 40, HH); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(0.5, 'rgba(255,255,255,.35)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sh; g.fillRect(-HW, -HH, 180, 262); g.restore();
@@ -3022,8 +3033,8 @@ const NODEC = new Map(); for (const k of Object.keys(DART.NODE)) { const f0 = DA
 .tip12::before{content:'💡';position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:#FFD34D;border:2.5px solid var(--rim0);display:flex;align-items:center;justify-content:center;font-size:15px}
 .tip12 b{display:block;font-size:15px;color:#2A2420;margin-bottom:2px}.tip12.out{animation:t12out .4s both}
 @keyframes t12in{from{transform:translate(-50%,-20px) scale(.9);opacity:0}}@keyframes t12out{to{transform:translate(-50%,-14px);opacity:0}}
-.flipw.t-rare::before,.flipw.t-legend::before{content:"";position:absolute;left:10%;right:10%;top:-60px;bottom:-20px;background:linear-gradient(180deg,rgba(255,240,170,0),rgba(255,236,150,.55) 40%,rgba(255,240,170,0));filter:blur(6px);z-index:-1;animation:beam 1.4s calc(var(--dl) + .25s) both;pointer-events:none}
-.flipw.t-legend::before{background:linear-gradient(180deg,rgba(200,160,255,0),rgba(210,170,255,.7) 40%,rgba(255,200,240,0))}
+.flipw.t-rare::before,.flipw.t-legend::before{content:"";position:absolute;left:10%;right:10%;top:-60px;bottom:-20px;background:linear-gradient(180deg,rgba(255,220,120,0),rgba(255,206,90,.32) 45%,rgba(255,220,120,0));filter:blur(4px);z-index:-1;animation:beam 1.4s calc(var(--dl) + .25s) both;pointer-events:none}
+.flipw.t-legend::before{background:linear-gradient(180deg,rgba(150,100,255,0),rgba(150,100,255,.36) 45%,rgba(150,100,255,0))}
 @keyframes beam{0%{opacity:0;transform:scaleY(.2)}30%{opacity:1;transform:scaleY(1.1)}100%{opacity:.55;transform:scaleY(1)}}
 .ucmp .up,.ucmp .udiff b{display:inline-block;animation:numpop .9s .25s both;color:#2E8B3E}@keyframes numpop{0%{transform:scale(.4);opacity:0}55%{transform:scale(1.45)}100%{transform:scale(1);opacity:1}}
 #uc1{display:inline-block;animation:upglow 1.6s .3s ease-in-out infinite}@keyframes upglow{50%{filter:drop-shadow(0 0 10px rgba(120,220,90,.9))}}`; document.head.appendChild(st); })();
@@ -3765,7 +3776,7 @@ addEventListener('resize', () => { try { document.querySelectorAll('.tb.fl span,
 /* ── 一、場長逐步解鎖（節奏放慢） ── */
 const CHUN18 = [['pig', null, '一開始就有'], ['broiler', P => (P.runs || 0) >= 3 && bossKilled18(P), '玩滿 3 局，而且打倒過頭目'], ['layer', P => (P.wins || 0) >= 1, '第一次通關'], ['dairy', P => (P.wins || 0) >= 3, '通關 3 次'], ['duck', P => (P.wins || 0) >= 5 && Object.values(P.cw || {}).filter(n => n > 0).length >= 3, '通關 5 次，而且用 3 位不同場長通關過']];
 function bossKilled18(P) { return !!(P.bossK || P.shortWin || (P.wins || 0) > 0 || Object.values(P.reach || {}).some(a => a >= 2)); }
-function chOpen18(ch) { return !!(PROG.chUn && PROG.chUn[ch]); }
+function chOpen18(ch) { return ch === 'pig' || !!(PROG.chUn && PROG.chUn[ch]); }
 function chUnlockCheck18(announce) { PROG.chUn = PROG.chUn || {}; const fresh = []; for (const [ch, ok] of CHUN18) { if (PROG.chUn[ch]) continue; const played = (PROG.cw && PROG.cw[ch]) || (PROG.reach && PROG.reach[ch] >= 2) || (PROG.hist || []).some(h => h.ch === ch); if (!ok || ok(PROG) || (!PROG.chUn18init && played)) { PROG.chUn[ch] = 1; if (PROG.chUn18init) fresh.push(ch); } } PROG.chUn18init = 1; saveProg(); if (announce) fresh.forEach((ch, i) => setTimeout(() => chUnlockShow18(ch), 900 + i * 400)); return fresh; }
 function chUnlockShow18(ch) { const H = CORE.CHARS[ch], T = CHTHEME[ch]; modal(`<div class="card unbox chu18"><div class="ubray"></div><p class="st14t">新場長解鎖</p><h3>${esc(H.n)}</h3><div class="chu18p" id="chu18p"></div><p class="chu18t"><b>${esc(T.tag)}</b>${esc(H.d)}</p><button class="btn go" data-close>去看看</button></div>`); try { $('#chu18p').appendChild(artCanvas(150, 150, g2 => charPortrait(g2, ch, 150, 150, 'default'))); } catch (_) { try { $('#chu18p').appendChild(artCanvas(150, 150, g2 => charIcon(g2, ch, 75, 75, 5))); } catch (__) {} } sfx('win'); buzz(40); }
 setTimeout(() => { try { chUnlockCheck18(false); } catch (_) {} }, 0);
@@ -4293,7 +4304,7 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-act=
   if (t.dataset.qgo25 != null) { sfx('open'); quizStart25(); return; }
   if (t.dataset.qhome25 != null) { quizHome25(); return; }
   if (t.dataset.qa25 != null) { if (!armed19()) return; quizAns25(+t.dataset.qa25); return; }
-  if (t.dataset.qnx25 != null) { if (!armed19() || !QS25) return; QS25.i++; if (QS25.i >= QS25.list.length) quizEnd25(); else quizQ25(); } }, true);
+  if (t.dataset.qnx25 != null) { if (!armed19() || !QS26) return; QS26.i++; if (QS26.i >= QS26.items.length) quizEnd25(); else quizQ25(); } }, true);
 function quizIcon25(g2) { g2.save(); g2.translate(22, 22); g2.lineJoin = 'round'; g2.lineCap = 'round';
   g2.fillStyle = '#FFFFFF'; g2.strokeStyle = '#2A2420'; g2.lineWidth = 2.2; g2.beginPath(); g2.moveTo(-15, -9); g2.quadraticCurveTo(-7, -13, 0, -9); g2.lineTo(0, 12); g2.quadraticCurveTo(-7, 8, -15, 12); g2.closePath(); g2.fill(); g2.stroke(); g2.beginPath(); g2.moveTo(15, -9); g2.quadraticCurveTo(7, -13, 0, -9); g2.lineTo(0, 12); g2.quadraticCurveTo(7, 8, 15, 12); g2.closePath(); g2.fillStyle = '#EAF4FF'; g2.fill(); g2.stroke();
   g2.strokeStyle = 'rgba(60,90,130,.45)'; g2.lineWidth = 1.2; for (const y of [-3, 1, 5]) { g2.beginPath(); g2.moveTo(-12, y); g2.lineTo(-4, y - 1); g2.stroke(); }
@@ -4307,6 +4318,244 @@ const _rd25 = render; render = function () { const r = _rd25.apply(this, argumen
   } catch (err) { console.error(err); } return r; };
 document.addEventListener('click', e => { if (e.target.closest('[data-tab]')) setTimeout(() => { try { if (SCREEN === 'album' && (CTX.albumTab || 'ach') === 'ach') { const box = $('#album'); if (box && !box.querySelector('.qz25ach')) box.insertAdjacentHTML('afterbegin', achQuiz25HTML()); } } catch (_) {} }, 0); });
 let MD25q = 0; new MutationObserver(() => { if (MD25q) return; MD25q = 1; requestAnimationFrame(() => { MD25q = 0; if (document.querySelector('[data-md25]:empty')) fillMedals25(); }); }).observe(document.documentElement, { childList: true, subtree: true });
+/* ══════════ v26 題庫擴充：每位場長 30 題＋共通 30 題（[題目, 選項, 正解, 解說, {lv 難度, t 題型, en 敵人, cd 卡牌, ev 事件, img 圖片}]） ══════════ */
+const TF26 = ['正確', '錯誤'];
+const META26 = { /* 原本 12 題的標記（索引對應原題） */
+  pig: [{ lv: 2, en: ['asf'] }, { lv: 1, en: ['asf'] }, { lv: 1, en: ['swilltruck', 'asf'], cd: ['aiot'], ev: ['foodwaste'] }, { lv: 1, en: ['fmd'] }, { lv: 1, en: ['ped'] }, { lv: 1, en: ['ped', 'truck', 'convoy'], cd: ['wash'] }, { lv: 2 }, { lv: 2, en: ['asf'] }, { lv: 1, cd: ['shower', 'boots'] }, { lv: 2, en: ['asf'], cd: ['report'], ev: ['report', 'deadsale'] }, { lv: 2, en: ['boar', 'boars', 'asf'], cd: ['fence'] }, { lv: 2, en: ['convoy', 'truck'], cd: ['control', 'transfer'], ev: ['truck'] }],
+  broiler: [{ lv: 1, en: ['nd'] }, { lv: 1, cd: ['allinout', 'batch'] }, { lv: 1, en: ['cocci', 'oocyst'] }, { lv: 2, en: ['oocyst'], cd: ['litter', 'quicklime'] }, { lv: 2, en: ['ib'] }, { lv: 2, cd: ['chickvac'] }, { lv: 1, en: ['hpai', 'birds', 'wildduck'], cd: ['migrant'] }, { lv: 1, cd: ['clean'] }, { lv: 2, en: ['oocyst'], cd: ['litter'] }, { lv: 3, cd: ['vaccine'] }, { lv: 2, en: ['hpai'], ev: ['deadsalep', 'reportp'] }, { lv: 2, en: ['bact'] }],
+  layer: [{ lv: 2 }, { lv: 2 }, { lv: 2, en: ['ib'] }, { lv: 1, en: ['flies'], cd: ['manure'] }, { lv: 2, en: ['bact'] }, { lv: 1, cd: ['collect'] }, { lv: 2, en: ['hpai'] }, { lv: 1, en: ['sparrows', 'birds'], cd: ['birdnet', 'shednet'], ev: ['birdnet'] }, { lv: 1, cd: ['pool'] }, { lv: 2, cd: ['layervac'] }, { lv: 2, en: ['mosq'] }, { lv: 1, cd: ['newiso', 'isolate'] }],
+  dairy: [{ lv: 1, en: ['mastitis'] }, { lv: 1, en: ['mastitis'], cd: ['teatdip'] }, { lv: 1, en: ['lsd', 'mosq', 'ticks'], cd: ['lsdvac'] }, { lv: 2 }, { lv: 2, en: ['tb'], cd: ['tuberculin'] }, { lv: 1, en: ['tb'] }, { lv: 1, en: ['ticks'], cd: ['tickdip'] }, { lv: 1, en: ['fmd'] }, { lv: 1, en: ['cowdealer'], cd: ['newiso'] }, { lv: 2, en: ['mastitis'], cd: ['antibio', 'intramam'] }, { lv: 2, en: ['heatwave'], cd: ['curtain'] }, { lv: 2, en: ['mosq'] }],
+  duck: [{ lv: 1 }, { lv: 2 }, { lv: 1, en: ['hpai', 'h5var'], cd: ['silent'] }, { lv: 1, en: ['birds', 'wildduck'], cd: ['duckpond', 'wetland'] }, { lv: 2 }, { lv: 2, en: ['birds', 'wildduck'] }, { lv: 1, cd: ['duckpond'] }, { lv: 1, en: ['convoyp'], cd: ['wash'] }, { lv: 1, cd: ['report', 'mortality'] }, { lv: 2, en: ['birds', 'h5var'] }, { lv: 2, cd: ['feed'] }, { lv: 1, en: ['rats', 'ratking'], cd: ['trap', 'bait'] }],
+};
+const ADD26 = {
+  pig: [
+    ['非洲豬瘟病毒在冷凍豬肉裡可以存活很長一段時間。', TF26, 0, '非洲豬瘟病毒在冷凍、醃製的肉品中可以存活數百天，這就是為什麼禁止旅客攜帶肉品入境。', { lv: 1, t: 'tf', en: ['asf', 'smuggler'], cd: ['nofood', 'xray'], ev: ['meatbag'] }],
+    ['旅客未申報就攜帶非洲豬瘟疫區的豬肉製品入境台灣，可能會怎樣？', ['沒事，沒收就好', '可能被處以高額罰鍰，第一次就可能罰新台幣 20 萬元', '只要說是自己吃的就可以', '只會口頭警告'], 1, '台灣對攜帶疫區肉品入境的處罰很重，就是要把非洲豬瘟擋在國門外。', { lv: 1, en: ['smuggler'], cd: ['fine20', 'xray', 'beagle'], ev: ['meatbag'] }],
+    ['機場的檢疫犬主要在做什麼？', ['協助找走失旅客', '嗅出行李裡夾帶的肉品和農產品', '維持排隊秩序', '偵測危險物品'], 1, '檢疫犬能嗅出行李裡的肉品、水果等違規物品，是邊境防堵非洲豬瘟的重要幫手。', { lv: 1, en: ['smuggler'], cd: ['beagle'] }],
+    ['廚餘車為什麼是豬場防疫的高風險？', ['廚餘車很吵', '廚餘可能含有帶病毒的肉品，車輛又會在多個地點之間往來', '廚餘車太大台', '只是味道不好'], 1, '廚餘裡的肉品可能帶有非洲豬瘟等病毒，車輛往返不同地點也可能把病原帶進豬場。', { lv: 1, t: 'img', img: 'swilltruck', en: ['swilltruck'], ev: ['foodwaste'] }],
+    ['台灣本島、澎湖、馬祖在哪一年被世界動物衛生組織認定為「不施打疫苗口蹄疫非疫區」？', ['1997 年', '2010 年', '2020 年', '還沒有被認定'], 2, '台灣 1997 年爆發口蹄疫，2018 年 7 月起停打疫苗，2020 年 6 月獲世界動物衛生組織認定為不施打疫苗非疫區。', { lv: 2, en: ['fmd'], cd: ['threefree'] }],
+    ['台灣從什麼時候開始全面停止施打豬瘟疫苗？', ['2005 年', '2015 年', '2023 年 7 月', '到現在都還在打'], 2, '台灣最後一例豬瘟發生在 2005 年，2023 年 7 月起全面停打疫苗，2025 年 5 月獲認定為豬瘟非疫國。', { lv: 2, cd: ['threefree'] }],
+    ['台灣常說的「三大豬病」是指哪三種？', ['PED、PRRS、豬丹毒', '口蹄疫、豬瘟、非洲豬瘟', '流感、肺炎、下痢', '寄生蟲、黴菌、細菌'], 1, '口蹄疫、豬瘟、非洲豬瘟是影響豬隻外銷最關鍵的三種疾病，台灣是亞洲少數三種都取得非疫地位的國家。', { lv: 2, en: ['fmd', 'asf'], cd: ['threefree'] }],
+    ['依照《動物傳染病防治條例》，發現豬隻疑似罹患重大傳染病時，畜主應該怎麼做？', ['可以等幾天再說', '有義務立即向所在地動物防疫機關通報', '自己找藥治療就好', '先賣掉再通報'], 1, '動物所有人、管理人和獸醫師都有通報義務，疑似非洲豬瘟、口蹄疫、豬瘟時要第一時間通報。', { lv: 2, cd: ['report'], ev: ['report', 'reportp', 'reportc'] }],
+    ['附近 3 公里內的豬場確診非洲豬瘟，你的豬場最可能遇到什麼措施？', ['完全不受影響', '被劃入管制區，豬隻移動受管制，並接受監測採樣', '馬上可以申請補助出國', '豬價一定上漲'], 1, '疫情發生後會劃設管制區，區內豬隻移動受限並加強監測，避免疫情擴散。', { lv: 3, t: 'sit', en: ['asf'], cd: ['zone3km', 'movectl'] }],
+    ['為什麼「司機不上豬台」是重要的防疫規定？', ['司機比較辛苦', '司機和車輛會跑很多豬場，可能把其他場的病原帶進來', '豬會怕司機', '節省時間'], 1, '運豬車司機往返許多豬場，鞋子和衣服可能沾染病原，不進入場區能降低交叉污染。', { lv: 2, en: ['convoy', 'truck'], cd: ['loadout'] }],
+    ['病死的豬可以賣給收購的販子處理。', TF26, 1, '病死畜禽必須交由合法管道處理，私下販售不但違法，還會把病原散播出去，甚至流入食品。', { lv: 1, t: 'tf', en: ['dealer'], ev: ['deadsale'] }],
+    ['豬舍消毒前，最該先做什麼，效果才會好？', ['直接噴最濃的消毒劑', '先清除糞便、髒污再刷洗，然後才消毒', '先開冷氣', '不用準備'], 1, '消毒劑遇到糞便等有機物會大幅失效，所以「先清潔、再消毒」是基本原則。', { lv: 2, cd: ['scrub', 'wash', 'spray'] }],
+    ['新買進的種豬應該怎麼處理？', ['直接和原本的豬養在一起', '先在隔離舍觀察並檢驗，確認健康再合群', '先讓牠跟其他豬打招呼', '立刻配種'], 1, '新進種豬可能帶有原本場內沒有的病原，隔離觀察和檢驗是把關的重要步驟。', { lv: 1, cd: ['newiso', 'isolate'], ev: ['smuggle'] }],
+    ['豬場防鼠，哪一組做法最完整？', ['養一隻貓就好', '封堵洞口、設置捕鼠站、飼料加蓋', '晚上開燈嚇老鼠', '不用處理'], 1, '老鼠會偷吃飼料、污染環境並攜帶病原，必須從封堵、誘捕、斷糧多管齊下。', { lv: 1, t: 'img', img: 'rats', en: ['rats', 'ratking'], cd: ['seal', 'trap', 'cover'] }],
+    ['分娩舍爆發 PED，下列哪個做法比較正確？', ['讓所有豬吃抗生素', '嚴格分區管制、加強清洗消毒，並由獸醫評估免疫措施', '開放參觀讓大家學習', '把生病的仔豬移到其他豬舍'], 1, 'PED 是病毒，抗生素沒有效。控制重點是阻斷傳播和讓母豬產生免疫，具體做法要由獸醫評估。', { lv: 3, t: 'sit', en: ['ped'], cd: ['zoning', 'vetvisit'] }],
+    ['抗生素可以治療非洲豬瘟嗎？', ['可以，打越多越好', '不行，抗生素只對細菌有效，非洲豬瘟是病毒', '只有某些抗生素可以', '可以預防但不能治療'], 1, '抗生素對病毒無效，濫用還會造成抗藥性。非洲豬瘟只能靠防堵和早期發現。', { lv: 1, en: ['asf'], cd: ['antibio'] }],
+    ['蚊子、蒼蠅也可能把病原從一個豬場帶到另一個豬場。', TF26, 0, '昆蟲可以在身上機械性地攜帶病原，所以防蟲也是生物安全的一部分。', { lv: 1, t: 'tf', en: ['mosq', 'flies'], cd: ['lamp', 'sticky'] }],
+    ['台灣 2025 年 10 月出現一例非洲豬瘟後，為什麼隔年就恢復了非疫地位？', ['因為病毒自己消失了', '快速撲殺、清消、移動管制並擴大監測，之後沒有再發現病例', '因為改打疫苗', '因為停止養豬'], 1, '發現病例後迅速完成疫情控制和清消，並持續監測沒有新病例，才在 2026 年 4 月恢復自我聲明非疫地位。', { lv: 3, en: ['asf'], cd: ['stamp', 'golden'] }],
+  ],
+  broiler: [
+    ['新城病只會感染雞，其他鳥類不會。', TF26, 1, '新城病可以感染多種禽鳥，例如火雞、鴿子和野鳥，所以野鳥防治也很重要。', { lv: 1, t: 'tf', en: ['nd', 'birds'] }],
+    ['雛雞常用哪些方式接種疫苗？', ['只能打屁股', '點眼、點鼻、飲水、噴霧或注射', '塗在羽毛上', '混在墊料裡'], 1, '不同疫苗有不同的接種方式，例如點眼、飲水、噴霧或注射，要依疫苗說明使用。', { lv: 1, cd: ['eyedrop', 'chickvac'] }],
+    ['點眼疫苗的好處是什麼？', ['最便宜', '每一隻都確實接種到，還能刺激呼吸道黏膜的局部免疫', '雞比較開心', '不用抓雞'], 1, '點眼能確保每隻雞拿到足夠劑量，對呼吸道疾病的保護也比較好。', { lv: 2, cd: ['eyedrop'], en: ['nd', 'ib'] }],
+    ['肉雞舍的隧道通風有什麼作用？', ['讓雞比較安靜', '增加風速，帶走熱、濕氣和氨氣', '節省飼料', '讓光線變暗'], 1, '台灣夏天濕熱，隧道通風能降低體感溫度，減少熱緊迫和氨氣傷害。', { lv: 2, cd: ['tunnel'], en: ['heatwave'] }],
+    ['熱緊迫會讓雞的免疫力下降。', TF26, 0, '熱緊迫會讓雞採食下降、免疫力變差，更容易被疾病打倒。', { lv: 1, t: 'tf', en: ['heatwave'], cd: ['curtain', 'tunnel'] }],
+    ['抓雞車隊為什麼是防疫上的風險？', ['他們動作太快', '車隊往返許多雞場，人員、籠具和車輛都可能帶著病原', '他們會吵到雞', '沒有風險'], 1, '抓雞車隊在一天內可能跑好幾個雞場，籠具和車輛一定要清洗消毒。', { lv: 2, en: ['convoyp'], cd: ['control', 'wash'], ev: ['truckp'] }],
+    ['活禽販子為什麼是禽流感傳播的高風險？', ['他們很會殺價', '收購、運送活禽會往返多個禽場和市場', '他們只賣健康的雞', '他們不會接觸雞'], 1, '活禽在不同場所之間移動，是禽流感擴散的重要途徑。', { lv: 2, t: 'img', img: 'livetrader', en: ['livetrader', 'hpai'] }],
+    ['長期只用同一種抗球蟲藥，可能會發生什麼事？', ['雞會長更快', '球蟲產生抗藥性，藥效變差', '藥會變便宜', '沒有影響'], 1, '抗球蟲藥需要輪替或穿梭使用，避免球蟲產生抗藥性。', { lv: 2, en: ['cocci', 'oocyst'], cd: ['coccidio', 'rotation'] }],
+    ['肉雞舍翻新或更換墊料的主要目的是什麼？', ['讓雞舍比較好看', '保持乾燥，減少氨氣和球蟲卵囊', '讓雞有玩具', '增加重量'], 1, '乾燥的墊料能降低氨氣和球蟲感染，也能保護雞的腳墊。', { lv: 1, en: ['oocyst'], cd: ['litter'] }],
+    ['禽場確診高病原性禽流感，通常會怎麼處理？', ['繼續養到上市', '撲殺發生場禽隻、清消，周邊加強監測和移動管制', '打抗生素', '把雞放出去'], 1, '高病原性禽流感傳播快、致死率高，必須快速撲殺和清消，阻止病毒擴散。', { lv: 2, en: ['hpai'], cd: ['stamp', 'cull', 'movectl'] }],
+    ['雞群突然採食下降，死亡數比平常多很多，第一步應該怎麼做？', ['再觀察一個禮拜', '通報獸醫並送檢，同時暫停出雞和人員進出', '趕快出雞', '加大飼料量'], 1, '異常死亡是重大疾病的警訊，及早送檢、暫停移動，能避免把疫病帶到其他場。', { lv: 3, t: 'sit', en: ['hpai', 'nd'], cd: ['mortality', 'sample'] }],
+    ['為什麼要每天記錄雞群的死亡率？', ['應付檢查而已', '死亡數突然增加，是疫病最早的警訊之一', '計算飼料用量', '沒有用'], 1, '每天記錄才能看出異常，越早發現就越容易控制疫情。', { lv: 1, cd: ['mortality', 'early'] }],
+    ['野鴨群靠近肉雞場，主要的風險是什麼？', ['野鴨會偷吃飼料而已', '野生水禽可能帶著禽流感病毒卻沒有症狀', '野鴨會嚇到雞', '沒有風險'], 1, '野生水禽常是禽流感病毒的天然宿主，糞便污染環境就可能傳進雞舍。', { lv: 1, t: 'img', img: 'wildduck', en: ['wildduck', 'hpai'] }],
+    ['雞肉確實煮熟，就能殺死沙門氏菌和禽流感病毒。', TF26, 0, '充分加熱能殺死這些病原，所以禽肉和蛋都要煮熟再吃，處理生肉後也要洗手。', { lv: 2, t: 'tf', en: ['bact'] }],
+    ['雞舍「空舍清消」比較正確的順序是哪一個？', ['消毒→清洗→移除墊料', '移除墊料和糞便→清洗→消毒→乾燥空置', '只要噴消毒劑', '直接進下一批雞'], 1, '先把有機物清掉，消毒劑才有效，最後讓雞舍乾燥空置，降低殘存病原。', { lv: 2, cd: ['clean', 'wash'] }],
+    ['雞的傳染性支氣管炎疫苗，為什麼常要搭配不同血清型？', ['為了比較貴', '病毒變異多，不同血清型之間的交叉保護不好', '疫苗會過期', '只是習慣'], 1, 'IB 病毒容易變異，選用和當地流行株相符的疫苗，保護效果才會好。', { lv: 3, en: ['ib'], cd: ['vaccine'] }],
+    ['為什麼不建議同一個雞場同時養不同日齡的雞群？', ['雞會吵架', '大雞身上的病原容易傳給小雞，也做不到全進全出', '飼料不同很麻煩', '沒有差別'], 1, '多日齡混養會讓病原在雞群之間循環，所以肉雞場盡量同一批同日齡。', { lv: 2, cd: ['allinout', 'batch'] }],
+    ['肉雞使用藥物後，上市前要注意什麼？', ['什麼都不用注意', '遵守停藥期，確保雞肉沒有藥物殘留', '多打一劑', '加大飼料'], 1, '停藥期是讓藥物從體內代謝完的時間，沒遵守就可能有藥物殘留，影響食品安全。', { lv: 2, cd: ['antibio'] }],
+  ],
+  layer: [
+    ['洗選蛋的主要目的是什麼？', ['讓蛋變大', '清除蛋殼上的髒污，並挑出破蛋和異常蛋', '讓蛋變甜', '延長母雞壽命'], 1, '洗選能提升蛋殼衛生，也能把破裂、異常的蛋挑出來。', { lv: 1, cd: ['eggwash'] }],
+    ['洗過的蛋要冷藏保存，會比較安全。', TF26, 0, '清洗會去掉蛋殼表面的保護膜，細菌比較容易進入，所以洗選蛋要冷藏保存。', { lv: 2, t: 'tf', cd: ['eggwash'] }],
+    ['產蛋箱保持乾淨，主要是為了什麼？', ['讓母雞好看', '減少蛋殼被糞便污染', '讓母雞產更多蛋', '省電'], 1, '蛋產下來時蛋殼還有濕氣，碰到髒污就容易被細菌污染。', { lv: 1, cd: ['nest'] }],
+    ['籠舍通風不良會造成什麼問題？', ['雞比較安靜', '氨氣累積傷害呼吸道，也容易熱緊迫', '蛋變比較大', '沒有影響'], 1, '良好通風能排除氨氣、濕氣和熱，是蛋雞健康的基礎。', { lv: 1, cd: ['cagevent'], en: ['heatwave'] }],
+    ['防治雞紅蟎，哪個做法比較有效？', ['只在白天噴藥', '清潔籠具縫隙，空舍時徹底處理，並輪替用藥', '多放一些飼料', '把燈關掉'], 1, '雞紅蟎躲在縫隙裡，空舍時是徹底清除的最好時機，用藥也要輪替。', { lv: 2, cd: ['rotation', 'scrub'] }],
+    ['發生禽流感的蛋雞場，場內的蛋可以照常出貨嗎？', ['可以照常出貨', '不行，要依規定處理，不得流出', '降價就可以賣', '洗乾淨就可以'], 1, '發生場的禽隻和產品都要依規定處理，避免病毒隨著蛋和蛋盤擴散。', { lv: 2, en: ['hpai'], ev: ['eggship'] }],
+    ['野鳥的糞便可能把禽流感病毒帶進雞舍。', TF26, 0, '野鳥糞便會污染飼料、水和環境，是禽流感進入雞舍的常見途徑。', { lv: 1, t: 'tf', en: ['sparrows', 'birds'], cd: ['shednet', 'birdnet'] }],
+    ['麻雀飛進蛋雞舍，有什麼風險？', ['只是很吵', '偷吃飼料、污染環境，還可能攜帶病原', '會幫忙吃蟲', '沒有風險'], 1, '麻雀數量多、到處移動，可能在場與場之間攜帶病原，所以防鳥網要完整。', { lv: 1, t: 'img', img: 'sparrows', en: ['sparrows'], cd: ['steelnet', 'birdnet'] }],
+    ['蛋雞場為什麼要一天集蛋好幾次？', ['讓員工有事做', '減少蛋在籠舍停留的時間，降低污染和破蛋', '讓母雞產更多', '規定的'], 1, '蛋放越久越容易被污染、被踩破，勤集蛋能確保衛生和品質。', { lv: 1, cd: ['collect'] }],
+    ['蛋殼突然變薄、軟殼蛋變多，應該先懷疑什麼？', ['天氣太冷', '可能是傳染性支氣管炎、產蛋下降症等疾病，或飼料鈣不足，要請獸醫檢查', '母雞太開心', '蛋盤太舊'], 1, '蛋殼品質變差可能是疾病警訊，也可能是營養問題，需要獸醫診斷才能對症處理。', { lv: 3, t: 'sit', en: ['ib'], cd: ['vetvisit'] }],
+    ['新城病對蛋雞會造成什麼影響？', ['讓蛋變大', '產蛋量突然下降、出現畸形蛋，強毒株死亡率很高', '只讓羽毛變色', '沒有影響'], 1, '新城病會嚴重影響產蛋，所以蛋雞的疫苗計畫一定包含新城病。', { lv: 2, en: ['nd'], cd: ['layervac'] }],
+    ['雞蛋的產銷履歷有什麼意義？', ['只是包裝比較好看', '可以追溯生產來源，出問題時能快速追查', '讓蛋變好吃', '可以賣比較貴而已'], 1, '可追溯性是食品安全的重要基礎，發生問題時能迅速找到源頭。', { lv: 1, cd: ['trace', 'brandegg'] }],
+    ['雞舍裡的蒼蠅會造成什麼問題？', ['只是很煩', '傳播病原，造成衛生問題', '幫忙清理飼料', '沒有影響'], 1, '蒼蠅在糞便和飼料之間來回，會把病原帶到各處。', { lv: 1, en: ['flies'], cd: ['lamp', 'sticky', 'uvlamp'] }],
+    ['雞痘疫苗通常用什麼方式接種？', ['點眼', '翼膜刺種（在翅膀皮膜上刺種）', '飲水', '噴在飼料上'], 1, '雞痘疫苗多用翼膜刺種，接種後幾天在刺種處出現小痘痂，代表接種成功。', { lv: 2, cd: ['layervac'] }],
+    ['處理病死禽時，人員應該怎麼做？', ['空手處理比較快', '配戴手套、口罩等防護，事後清潔消毒', '直接丟到垃圾桶', '帶回家處理'], 1, '禽流感等疾病有人畜共通的風險，處理病死禽一定要做好個人防護。', { lv: 2, en: ['hpai'] }],
+    ['運蛋車和蛋盤要怎麼管理？', ['蛋盤直接重複使用', '回收的蛋盤要清洗消毒，運蛋車不進入雞舍區', '運蛋車開進雞舍比較快', '不用管理'], 1, '蛋盤和運蛋車會在多個雞場和集貨點之間流動，是病原傳播的途徑。', { lv: 2, cd: ['control', 'wash'], ev: ['eggship'] }],
+    ['為什麼蛋雞場比肉雞場更難做到全進全出？', ['蛋雞比較貴', '蛋雞飼養期很長，場內常有不同日齡的雞群同時存在', '蛋雞比較兇', '其實一樣簡單'], 1, '蛋雞要養一年以上，常常多批並存，所以更要靠分區和動線管理。', { lv: 3, cd: ['allinout', 'zoning'] }],
+    ['蛋雞熱緊迫時，蛋會出現什麼變化？', ['蛋變大', '產蛋率下降、蛋殼變薄', '蛋黃變紅', '沒有變化'], 1, '母雞熱的時候會喘氣散熱，影響體內酸鹼和鈣的利用，蛋殼就容易變薄。', { lv: 2, en: ['heatwave'], cd: ['curtain'] }],
+  ],
+  dairy: [
+    ['乳牛定期修蹄的目的是什麼？', ['讓牛比較好看', '預防蹄病和跛行', '讓牛跑比較快', '減少飼料'], 1, '蹄病會造成跛行，牛不想走動、採食下降，產乳量也跟著減少。', { lv: 1, cd: ['hoof'] }],
+    ['初乳為什麼對新生小牛特別重要？', ['比較好喝', '含有大量抗體，小牛靠它得到被動免疫', '可以讓小牛長毛', '只是營養比較多'], 1, '小牛出生時體內幾乎沒有抗體，必須靠初乳獲得免疫保護。', { lv: 1, cd: ['colostrum'] }],
+    ['小牛應該在什麼時候喝到初乳？', ['出生一週後', '出生後越早越好，最好在幾小時內', '斷奶前', '隨時都可以'], 1, '小牛腸道吸收抗體的能力在出生後很快下降，越早餵越有效。', { lv: 2, cd: ['colostrum'] }],
+    ['預防牛結節疹，最重要的兩件事是什麼？', ['多餵牧草和多曬太陽', '接種疫苗，並控制吸血昆蟲', '加大擠乳量', '減少飲水'], 1, '牛結節疹靠吸血昆蟲傳播，疫苗加上病媒控制才能有效預防。', { lv: 2, en: ['lsd'], cd: ['lsdvac', 'lamp'] }],
+    ['乳牛得了乳房炎，牛乳看起來正常，也可能已經有問題。', TF26, 0, '「潛在性乳房炎」沒有明顯症狀，要靠檢測體細胞數等方法才能發現。', { lv: 1, t: 'tf', en: ['mastitis'] }],
+    ['牛乳的體細胞數（SCC）升高，通常代表什麼？', ['牛很健康', '乳房可能有發炎，例如乳房炎', '牛乳變甜', '牛吃太多'], 1, '體細胞多半是白血球，數量升高代表乳房在對抗感染。', { lv: 2, en: ['mastitis'] }],
+    ['使用乳房注入劑治療時，要注意什麼？', ['不用消毒乳頭', '先徹底清潔消毒乳頭再注入，並遵守停藥期', '注入越多越好', '注入後馬上可以賣乳'], 1, '注入時不乾淨反而會把細菌帶進乳房，用藥後也要等停藥期過才能出售乳汁。', { lv: 2, en: ['mastitis'], cd: ['intramam'] }],
+    ['擠乳前清潔、擦乾乳頭的目的是什麼？', ['讓牛舒服', '減少乳頭表面的細菌，確保乳品衛生並預防乳房炎', '讓乳汁變多', '沒有用'], 1, '擠乳前清潔和擦乾能減少細菌進入乳房，也能降低生乳的生菌數。', { lv: 1, cd: ['milking', 'teatdip'] }],
+    ['牛群中檢出結核菌素反應陽性的牛，應該怎麼做？', ['繼續擠乳出售', '依規定通報處理，並追蹤檢測同群牛隻', '換到別的牧場養', '自己治療'], 1, '牛結核病是人畜共通傳染病，陽性牛要依規定處理，同群牛也要持續追蹤。', { lv: 3, t: 'sit', en: ['tb'], cd: ['tuberculin', 'report'] }],
+    ['為什麼要定期幫牛做藥浴驅蜱？', ['讓毛比較亮', '減少牛蜱數量，降低焦蟲等血液寄生蟲的傳播', '讓牛涼快', '沒有必要'], 1, '牛蜱會傳播焦蟲，定期驅蜱能減少貧血和發燒等問題。', { lv: 2, t: 'img', img: 'ticks', en: ['ticks'], cd: ['tickdip'] }],
+    ['牛結核病可以傳染給人。', TF26, 0, '牛結核病是人畜共通傳染病，可能經由未殺菌的生乳或密切接觸傳給人。', { lv: 1, t: 'tf', en: ['tb'] }],
+    ['病牛販子為什麼是乳牛場的大風險？', ['他們很會殺價', '可能把沒有經過檢疫的病牛賣進其他牧場', '他們只賣好牛', '沒有風險'], 1, '來源不明的牛隻可能帶有結核、布氏桿菌等疾病，引進前一定要檢疫。', { lv: 2, t: 'img', img: 'cowdealer', en: ['cowdealer'], ev: ['deadsalec'] }],
+    ['外來運牛車到牧場，比較正確的做法是什麼？', ['開進牛舍旁邊最方便', '不進入飼養區，在場界交接並清洗消毒', '讓司機進來喝茶', '不用管理'], 1, '外來車輛不進飼養區，能大幅降低病原隨車輪和人員進入的風險。', { lv: 2, en: ['convoyc'], cd: ['control', 'transfer'], ev: ['truckc'] }],
+    ['使用驅蟲藥時要注意什麼？', ['越常用越好', '依獸醫建議使用，遵守停藥期，避免寄生蟲產生抗藥性', '混在飲水裡隨便用', '只用一次就好'], 1, '過度或不當使用驅蟲藥會讓寄生蟲產生抗藥性，還可能造成乳品殘留。', { lv: 2, cd: ['dewormer'] }],
+    ['乳牛場常用哪些設備來降低熱緊迫？', ['暖氣', '風扇搭配噴霧或水簾', '關緊門窗', '減少飲水'], 1, '風扇和噴霧能幫助牛散熱，是台灣夏季乳牛場的必備設施。', { lv: 1, en: ['heatwave'], cd: ['curtain'] }],
+    ['基因選育在防疫上有什麼幫助？', ['讓牛變顏色', '選留抗病力、乳房健康等性狀較好的牛', '讓牛不用打疫苗', '沒有幫助'], 1, '長期選留健康性狀較好的牛，能讓整個牛群的抗病力慢慢提升。', { lv: 2, cd: ['genomic'] }],
+    ['乳牛場為什麼要定期做布氏桿菌病檢測？', ['只是形式', '及早找出帶原牛，保護牛群也保護人的健康', '為了賣比較貴', '沒有原因'], 1, '布氏桿菌會造成流產，也是人畜共通病，定期檢測能及早發現並處理。', { lv: 2, cd: ['sample'] }],
+    ['牛舍環境潮濕髒亂，會讓哪些問題變多？', ['牛比較快樂', '環境性乳房炎和蹄病', '產乳量增加', '沒有影響'], 1, '潮濕的牛床和走道會滋生細菌，乳頭和蹄部都容易受到感染。', { lv: 1, en: ['bact', 'mastitis'], cd: ['tidy', 'scrub'] }],
+  ],
+  duck: [
+    ['鴨場池塘管理的重點是什麼？', ['水越髒越營養', '定期換水、清淤，並避免和野鳥共用', '池塘越大越好', '不用管理'], 1, '池塘是鴨子生活的重心，也是病原累積的地方，水質管理和防野鳥一樣重要。', { lv: 1, cd: ['duckpond'], en: ['birds', 'wildduck'] }],
+    ['水禽篩檢的主要目的是什麼？', ['看鴨子長多大', '找出外表健康但帶有病毒的帶原鴨群', '挑選漂亮的鴨', '計算數量'], 1, '鴨子感染禽流感常常沒有症狀，只有靠篩檢才能找出隱性帶原。', { lv: 2, cd: ['duckscreen', 'silent'], en: ['h5var'] }],
+    ['在鴨場和野鳥棲地之間設置「隔離帶」，目的是什麼？', ['讓風景比較好', '拉開和野鳥的距離，減少接觸和污染', '讓鴨子散步', '方便停車'], 1, '和野鳥棲地保持距離，能降低禽流感從野鳥傳進鴨場的機會。', { lv: 2, cd: ['wetland'], en: ['birds'] }],
+    ['鴨子感染禽流感時，一定會出現明顯症狀。', TF26, 1, '鴨子常常是隱性感染，看起來健康卻在排出病毒，這是鴨場防疫最難的地方。', { lv: 1, t: 'tf', en: ['h5var', 'hpai'], cd: ['silent'] }],
+    ['鴨隻的疫苗計畫通常包含哪些疾病？', ['只有狂犬病', '鴨病毒性肝炎、鴨瘟、傳染性漿膜炎等', '只有感冒', '不需要疫苗'], 1, '依飼養地區和流行情況，由獸醫規劃適合的疫苗計畫。', { lv: 2, cd: ['duckvac'] }],
+    ['鴨毛、羽絨要拿來利用之前，需要什麼處理？', ['直接用就好', '清洗、消毒等處理，去除病原和髒污', '曬一下就好', '不用處理'], 1, '羽毛可能沾染病原，必須經過處理才能安全利用。', { lv: 2, cd: ['down', 'feather'] }],
+    ['鵝在農場上，傳統上常被當成什麼？', ['寵物', '警戒的「看門鵝」，遇到陌生人或動物會大聲鳴叫', '捕鼠高手', '搬運工具'], 1, '鵝對陌生的人和動物很警覺，鳴叫聲很大，所以常被用來看守農場。', { lv: 1, cd: ['gooseguard'] }],
+    ['候鳥遷徙預警，主要在做什麼？', ['帶候鳥回家', '監測候鳥動態和野鳥檢體，提前加強防疫', '餵食候鳥', '拍候鳥照片'], 1, '掌握候鳥來的時間和野鳥的病毒監測結果，就能提早做好防護。', { lv: 2, cd: ['flyway', 'migrant'], en: ['birds'] }],
+    ['鴨場附近的野鳥驗出 H5 禽流感，你應該優先做什麼？', ['照常放養', '停止放養、加強防鳥和消毒，並注意鴨群異常', '把鴨子賣掉', '什麼都不做'], 1, '附近已經有病毒，要立刻減少鴨群和野鳥接觸，並加強監測。', { lv: 3, t: 'sit', en: ['birds', 'h5var'], cd: ['shednet', 'migrant'] }],
+    ['預防幼鴨的鴨病毒性肝炎，常見的做法是什麼？', ['不用預防', '種鴨免疫讓幼鴨獲得母源抗體，必要時幼鴨也接種疫苗', '讓幼鴨多游泳', '只餵維生素'], 1, '母源抗體能保護剛孵出的幼鴨，再搭配幼鴨疫苗，降低死亡率。', { lv: 2, cd: ['duckvac'] }],
+    ['鴨瘟也會感染鵝。', TF26, 0, '鴨瘟可以感染鴨、鵝和其他水禽，水禽混養的場要特別注意。', { lv: 2, t: 'tf' }],
+    ['把放養鴨改成圈養，在防疫上有什麼好處？', ['鴨子比較會游泳', '減少鴨群接觸野鳥和污染水域的機會', '可以養更少', '沒有好處'], 1, '圈養能用防鳥網和門禁做好隔離，降低禽流感風險。', { lv: 2, cd: ['shednet'], en: ['birds'] }],
+    ['鴨舍墊料長期潮濕，會造成什麼問題？', ['鴨子比較乾淨', '腳部疾病，以及細菌、黴菌孳生', '鴨子比較會長', '沒有影響'], 1, '鴨子玩水容易把墊料弄濕，要勤換墊料、保持乾燥。', { lv: 1, cd: ['litter'] }],
+    ['怎麼找出「隱性帶原」的鴨群？', ['看鴨子有沒有精神', '定期採樣，用血清或拭子檢驗', '聽叫聲', '量體重'], 1, '外表看不出來，只能靠採樣檢驗找出帶原群。', { lv: 2, cd: ['silent', 'sample', 'pcr'] }],
+    ['實驗室 PCR 檢測有什麼優點？', ['不用採樣', '直接偵測病原的基因，快速又靈敏', '最便宜', '可以治療疾病'], 1, 'PCR 能在病原數量很少時就偵測出來，是確診的重要工具。', { lv: 2, cd: ['pcr', 'rapid'] }],
+    ['運鴨車和籠具，使用後要怎麼處理？', ['直接給下一個場用', '清洗消毒後才可以再使用', '曬太陽就好', '不用處理'], 1, '籠具會接觸不同場的鴨子，沒有清消就可能把病原一路帶下去。', { lv: 1, en: ['convoyp'], cd: ['wash', 'control'] }],
+    ['為什麼禽流感的高風險期常在冬季？', ['冬天鴨子比較胖', '候鳥南下，而且病毒在低溫下存活比較久', '冬天比較少人', '沒有原因'], 1, '候鳥帶來病毒加上低溫，讓冬季成為禽流感最需要警戒的季節。', { lv: 2, en: ['birds', 'hpai'], cd: ['migrant'] }],
+    ['鴨場人員如果要去其他禽場，應該怎麼做？', ['直接過去', '盡量避免；必要時淋浴、換衣鞋，並間隔一段時間', '換頂帽子就好', '帶一隻鴨過去'], 1, '人員是場與場之間傳播病原的重要途徑，跨場前後都要做好清潔隔離。', { lv: 2, cd: ['shower', 'boots'], en: ['visitor'] }],
+  ],
+  all: [
+    ['什麼是「人畜共通傳染病」？', ['只會傳染動物的病', '可以在動物和人之間互相傳播的疾病', '只有寵物才有的病', '不會傳染的病'], 1, '例如禽流感、結核病、布氏桿菌病、鉤端螺旋體病都是人畜共通傳染病。', { lv: 1, en: ['tb', 'lepto'] }],
+    ['牧場「生物安全」的核心目的是什麼？', ['讓牧場比較漂亮', '阻止病原進入牧場、在場內擴散、再傳出場外', '節省飼料', '增加產量而已'], 1, '生物安全就是一整套把病原擋在外面、關在裡面的管理方法。', { lv: 1, cd: ['biosec'] }],
+    ['消毒劑濃度越高越好，可以隨意加量。', TF26, 1, '消毒劑要依標示稀釋，太濃可能傷害動物和設備，也是浪費；太淡則沒有效果。', { lv: 1, t: 'tf', cd: ['broadis', 'acidis', 'spray'] }],
+    ['為什麼牧場常會輪替使用不同種類的消毒劑？', ['為了好看', '不同消毒劑對不同病原的效果不同，輪替能涵蓋更多病原', '比較便宜', '沒有原因'], 1, '例如有些病原對特定消毒劑比較有抵抗力，輪替或搭配使用能提高效果。', { lv: 2, cd: ['rotation', 'broadis', 'acidis'] }],
+    ['在牧場出入口撒生石灰，主要作用是什麼？', ['防滑', '形成強鹼性的消毒帶，殺滅鞋底和車輪上的病原', '讓地面變白比較好看', '吸引鳥類'], 1, '生石灰遇水形成強鹼，能殺滅很多病原，但要保持乾燥、定期更新才有效。', { lv: 2, cd: ['quicklime', 'lime'] }],
+    ['牧場要求訪客登記，主要原因是什麼？', ['收門票', '掌握人員來源，確認是否符合隔離時間，出事時也能追蹤', '統計人氣', '沒有原因'], 1, '登記能確認訪客最近有沒有去過其他牧場或疫區，萬一發生疫情也能追查。', { lv: 1, t: 'img', img: 'visitor', en: ['visitor'], cd: ['visitlog'], ev: ['tour'] }],
+    ['「場外轉運台」的作用是什麼？', ['讓車子停比較整齊', '外來車輛在場界交接，不必開進牧場', '給司機休息', '放雜物'], 1, '在場界交接動物或物資，能避免外來車輛把病原帶進牧場內部。', { lv: 2, cd: ['transfer'], en: ['truck', 'convoy'] }],
+    ['生物安全的「動線分區」，人員和物品應該怎麼移動？', ['隨意走', '從乾淨區往髒污區單向移動，不走回頭路', '從髒污區走回乾淨區', '只要白天走就好'], 1, '單向動線能避免把髒污區的病原帶回乾淨的飼養區。', { lv: 2, cd: ['zoning'] }],
+    ['為什麼要穿「場內專用雨鞋」？', ['比較好看', '避免把外面的病原用鞋底帶進飼養區', '比較舒服', '規定的'], 1, '鞋底是最容易夾帶病原的地方，場內外鞋子分開是最簡單有效的防護。', { lv: 1, cd: ['boots', 'pool'] }],
+    ['什麼是抗生素的「停藥期」？', ['藥物的保存期限', '停藥後要等一段時間，動物產品才能上市，避免藥物殘留', '藥物多久要吃一次', '藥物的價格'], 1, '遵守停藥期是保障食品安全的重要規定。', { lv: 2, cd: ['antibio'] }],
+    ['抗藥性細菌主要是怎麼產生的？', ['天氣太熱', '不當或過度使用抗生素', '吃太多青菜', '動物運動太少'], 1, '亂用抗生素會讓有抗藥性的細菌存活下來，未來更難治療。', { lv: 2, cd: ['antibio', 'sensi'] }],
+    ['「藥敏試驗」的用途是什麼？', ['測量動物體重', '找出對這株病原真正有效的藥物', '檢查飼料', '測試疫苗'], 1, '先做藥敏再用藥，才能對症下藥、減少抗生素濫用。', { lv: 2, cd: ['sensi'] }],
+    ['快篩和實驗室檢驗的關係，哪個說法正確？', ['快篩陰性就一定沒事', '快篩速度快，但重要疫病仍需要實驗室檢驗確認', '實驗室檢驗沒有用', '兩者完全一樣'], 1, '快篩適合現場初步判斷，確診仍要靠 PCR 等實驗室方法。', { lv: 2, cd: ['rapid', 'pcr', 'sample'] }],
+    ['發生疑似疫情時，為什麼越早通報越好？', ['可以早點下班', '越早介入，疫情擴散範圍越小、損失越少', '可以拿獎金', '沒有差別'], 1, '疫情控制和時間賽跑，延遲通報往往讓小問題變成大災難。', { lv: 1, cd: ['report', 'golden'], ev: ['report', 'reportp', 'reportc'] }],
+    ['依《動物傳染病防治條例》，誰有通報動物疫病的義務？', ['只有政府人員', '動物所有人、管理人和獸醫師', '只有獸醫師', '沒有人有義務'], 1, '發現動物罹患或疑似罹患動物傳染病時，所有人、管理人和獸醫師都有義務通報。', { lv: 3, cd: ['report'] }],
+    ['政府設計撲殺補償制度，最重要的目的是什麼？', ['讓畜主賺錢', '鼓勵畜主主動通報，減少隱匿疫情', '減少動物數量', '增加稅收'], 1, '有合理的補償，畜主才願意第一時間通報，疫情才能被快速控制。', { lv: 2, cd: ['stamp', 'cull'], ev: ['spreadnews', 'audit'] }],
+    ['隱匿疫情短期可能省錢，但可能讓疫情擴大，自己也會受罰。', TF26, 0, '隱匿疫情可能害鄰近牧場一起受害，自己也可能失去補償並被處罰。', { lv: 1, t: 'tf', ev: ['spreadnews', 'audit', 'report'] }],
+    ['防疫上常說的「黃金 72 小時」是什麼意思？', ['動物的保存期限', '疫情發生初期是控制擴散的關鍵時間', '疫苗的有效時間', '補償申請期限'], 1, '越早完成通報、隔離、採樣和管制，疫情就越不容易擴大。', { lv: 2, cd: ['golden'] }],
+    ['颱風淹水退去之後，牧場應該優先做什麼？', ['馬上恢復正常', '清除污泥積水、全面消毒，並注意鉤端螺旋體等疾病', '等它自己乾', '把門關起來'], 1, '淹水會把污染物帶進牧場，鉤端螺旋體等病原也特別容易在這時爆發。', { lv: 2, en: ['typhoon', 'lepto'], cd: ['drain', 'wash'], ev: ['typhoon'] }],
+    ['牧場周圍的積水為什麼要清除？', ['看起來比較乾淨而已', '積水會孳生蚊子，也讓病原長時間存活', '方便停車', '沒有原因'], 1, '清除積水是病媒蚊防治最根本的方法。', { lv: 1, en: ['mosq', 'lepto'], cd: ['drain'] }],
+    ['黏蠅板和捕蠅燈在牧場的用途是什麼？', ['裝飾', '減少蒼蠅數量，也能監測蒼蠅多寡', '照明', '吸引顧客'], 1, '從黏到的數量可以判斷蒼蠅是否變多，及早加強環境整理。', { lv: 1, en: ['flies'], cd: ['sticky', 'lamp', 'uvlamp'] }],
+    ['智慧畜舍的感測監控，在防疫上有什麼幫助？', ['讓動物看電視', '即時發現溫濕度、採食等異常，及早處理', '取代獸醫', '沒有幫助'], 1, '很多疾病的早期徵兆是採食、飲水或環境的變化，即時監控能更早發現。', { lv: 2, cd: ['aiot', 'smart', 'thermo'] }],
+    ['邊境車輛消毒的目的是什麼？', ['洗車服務', '防止境外的病原隨著車輛進入', '檢查超速', '收費'], 1, '車輛輪胎和車體可能夾帶泥土和病原，邊境消毒是第一道防線。', { lv: 2, cd: ['borderdis'] }],
+    ['剛從國外回來的人，短期內不應該進入畜牧場。', TF26, 0, '國外可能有台灣沒有的疫病，回國後應間隔一段時間再進入牧場。', { lv: 1, t: 'tf', en: ['visitor', 'smuggler'] }],
+    ['電子圍籬在牧場防疫上的作用是什麼？', ['用電擊動物', '監控並警示人員、車輛或動物的異常出入', '裝飾', '圍住飼料'], 1, '電子圍籬能即時掌握出入狀況，搭配實體圍籬加強門禁管理。', { lv: 2, cd: ['efence', 'gatelock'] }],
+    ['你早上剛參觀完別的牧場，下午要回自己的牧場，比較正確的做法是？', ['直接回去', '淋浴、換衣鞋，並依規定間隔一段時間再進場', '洗個手就好', '帶伴手禮回去'], 1, '人員是傳播病原的重要途徑，跨場時一定要做好清潔並間隔時間。', { lv: 3, t: 'sit', cd: ['shower', 'boots'], en: ['visitor'] }],
+    ['疫苗的主要作用是什麼？', ['治療已經生病的動物', '預防感染或減輕發病的嚴重程度', '讓動物長大', '取代消毒'], 1, '疫苗是預防，不是治療，也不能取代生物安全措施。', { lv: 1, cd: ['vaccine', 'allvac'] }],
+    ['為什麼「全場免疫」比只打少數動物更有效？', ['比較便宜', '夠多動物有免疫力，病原才難以在群體中傳播', '少打幾隻比較快', '沒有差別'], 1, '群體中有足夠比例的動物具有免疫力，才能真正阻斷傳播。', { lv: 2, cd: ['allvac', 'vaccine'] }],
+    ['鉤端螺旋體主要怎麼傳播？', ['空氣', '經由帶菌動物（尤其是老鼠）尿液污染的水和土壤', '吃太甜', '蚊子叮咬'], 1, '颱風淹水、積水環境容易讓鉤端螺旋體擴散，豬、牛和人都可能感染。', { lv: 2, t: 'img', img: 'lepto', en: ['lepto', 'rats'], cd: ['drain', 'trap'] }],
+    ['禽流感病毒容易變異，這代表什麼？', ['病毒會變弱消失', '可能出現新的變異株，防疫和監測不能鬆懈', '不用再防疫', '只會影響野鳥'], 1, '流感病毒變異快，持續監測和生物安全才是長久之計。', { lv: 2, t: 'img', img: 'h5var', en: ['h5var', 'hpai'] }],
+  ],
+};
+for (const ch in ADD26) { if (ch !== 'all') QZ25[ch].forEach((q, i) => { q[4] = META26[ch][i] || { lv: 1 }; }); }
+for (const ch in ADD26) { QZ25[ch] = (QZ25[ch] || []).concat(ADD26[ch]); }
+/* ══════════ v26：知識挑戰 2.0（180 題、三級難度、題型、錯題本）＋與主遊戲的 8 項連結 ══════════ */
+const QB26 = ['pig', 'broiler', 'layer', 'dairy', 'duck', 'all'];
+const LVN26 = { 1: '基礎', 2: '進階', 3: '專業' }, TPN26 = { tf: '是非題', sit: '情境題', img: '看圖題' };
+QT25.splice(0, 4, { n: 8, k: '銅級', c: '#C98A5A', pts: 20 }, { n: 16, k: '銀級', c: '#9AA8B8', pts: 30 }, { n: 24, k: '金級', c: '#E0A82A', pts: 50 }, { n: 30, k: '防疫大師', c: '#8A55D8', pts: 100 });
+qOpen25 = function (ch) { return ch === 'pig' || ch === 'all' || (typeof chOpen18 === 'function' ? chOpen18(ch) : true); };
+qz25 = function (ch) { PROG.quiz25 = PROG.quiz25 || {}; const Q = (PROG.quiz25[ch] = PROG.quiz25[ch] || { ok: [], tries: 0 }); if (!Q.wrong) Q.wrong = []; if (Q.mt == null) { const n = Q.ok.length; Q.mt = n >= 12 ? 3 : n >= 9 ? 2 : n >= 6 ? 1 : n >= 3 ? 0 : -1; } return Q; };
+qTier25 = function (ch) { const Q = qz25(ch), n = Q.ok.length; let t = -1; QT25.forEach((T, i) => { if (n >= T.n) t = i; }); if (t > Q.mt) Q.mt = t; return Math.max(t, Q.mt); };
+const BN26 = b => (b === 'all' ? '共通' : CORE.CHARS[b].n.replace('場長', ''));
+const BNF26 = b => (b === 'all' ? '共通防疫知識' : CORE.CHARS[b].n);
+function qm26(b, i) { return QZ25[b][i][4] || { lv: 1 }; }
+function shuf26(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pickNew26(b, n) { const Q = qz25(b), L = QZ25[b].map((q, i) => i).filter(i => !Q.ok.includes(i)); const byLv = {}; L.forEach(i => (byLv[qm26(b, i).lv] = byLv[qm26(b, i).lv] || []).push(i)); const out = []; for (const lv of [1, 2, 3]) { if (out.length >= n) break; for (const i of shuf26(byLv[lv] || [])) { if (out.length >= n) break; out.push({ b, i }); } } return out; }
+function allItems26(fn) { const out = []; for (const b of QB26) { if (!qOpen25(b)) continue; QZ25[b].forEach((q, i) => { if (fn(qm26(b, i), b, i)) out.push({ b, i }); }); } return out; }
+function topic26(fn, n = 3) { const all = allItems26(fn), un = shuf26(all.filter(x => !qz25(x.b).ok.includes(x.i))), dn = shuf26(all.filter(x => qz25(x.b).ok.includes(x.i))); return { all, list: un.concat(dn).slice(0, n), left: un.length }; }
+function research26(id) { const all = allItems26(m => (m.en || []).includes(id)); return { n: all.length, ok: all.filter(x => qz25(x.b).ok.includes(x.i)).length }; }
+function researched26(id) { const r = research26(id); return r.n > 0 && r.ok >= r.n; }
+let QS26 = null;
+function qStart26(items, opt = {}) { if (!items.length) { toast('目前沒有可以出的題目'); return; } QS26 = Object.assign({ items, i: 0, right: 0, t0: Object.fromEntries(QB26.map(b => [b, qTier25(b)])) }, opt); qQ26(); }
+
+/* ── 挑戰首頁 ── */
+quizHome25 = function (ch) { ch = ch || CTX.qch25 || (RUN && RUN.ch) || 'pig'; if (!qOpen25(ch)) ch = 'pig'; CTX.qch25 = ch; const Q = qz25(ch), t = qTier25(ch), n = Q.ok.length, tot = QZ25[ch].length, nx = QT25.find((T, i) => i > t && n < T.n), left = tot - n, lvCnt = [1, 2, 3].map(lv => { const all = QZ25[ch].map((q, i) => i).filter(i => qm26(ch, i).lv === lv); return [lv, all.filter(i => Q.ok.includes(i)).length, all.length]; }), wrong = QB26.filter(qOpen25).reduce((s, b) => s + qz25(b).wrong.filter(i => !qz25(b).ok.includes(i)).length, 0);
+  modal(`<div class="card wide qz25"><h3>防疫知識挑戰</h3><p class="sub">選一位場長回答他最熟悉的題目，或挑戰「共通」題庫。答對的題目不再出現，答對越多，成就從銅級一路升到防疫大師，還能解鎖對應的牧場加成。</p>
+    <div class="qz25t">${QB26.map(k => { const op = qOpen25(k); return `<button class="qz25c ${k === ch ? 'on' : ''}" ${op ? `data-qch25="${k}"` : 'disabled'}>${qBadge25(op ? qTier25(k) : -1, 40, k)}<span>${op ? BN26(k) : '未解鎖'}</span></button>`; }).join('')}</div>
+    <div class="qz25s"><div class="qz25h">${qBadge25(t, 72, ch)}<div><b>${BNF26(ch)}・${t >= 0 ? QT25[t].k : '尚未取得'}</b><small>已答對 ${n} / ${tot} 題${nx ? `，再答對 ${nx.n - n} 題升到「${nx.k}」` : '，全部答對！'}</small></div></div>
+      <div class="qz25bar">${QT25.map((T, i) => `<span class="${t >= i ? 'ok' : ''}" style="--c:${T.c}"><em>${T.k}</em></span>`).join('')}</div>
+      <div class="lv26">${lvCnt.map(([lv, a, b]) => `<span class="l${lv}"><b>${LVN26[lv]}</b>${a}/${b}</span>`).join('')}</div>
+      ${ch !== 'all' ? `<p class="bn26">${BONUS26.map((B, i) => `<span class="${t >= i ? 'on' : ''}"><i>${QT25[i].k}</i>${B.d}</span>`).join('')}</p>` : ''}</div>
+    ${left ? `<button class="btn go" data-qgo25>開始答題（${Math.min(3, left)} 題）</button>` : `<p class="qz25done">這個題庫已經全部答對，是「防疫大師」了！換其他題庫挑戰看看。</p>`}
+    <div class="qz26b"><button class="btn" data-qwrong26 ${wrong ? '' : 'disabled'}>錯題本（${wrong}）</button><button class="btn" data-close>關閉</button></div></div>`); };
+quizStart25 = function () { const ch = CTX.qch25; qStart26(pickNew26(ch, 3), { home: 1 }); };
+
+/* ── 出題、作答、結算 ── */
+function qQ26() { const S = QS26, it = S.items[S.i], [q, opts] = QZ25[it.b][it.i], m = qm26(it.b, it.i), order = m.t === 'tf' ? [0, 1] : shuf26(opts.map((o, i) => i)); S.order = order; S.ans = null;
+  ARM19 = performance.now(); modal(`<div class="card wide qz25"><div class="qz25p">${S.items.map((_, i) => `<i class="${i < S.i ? 'd' : i === S.i ? 'on' : ''}"></i>`).join('')}<span>${S.title ? esc(S.title) + '・' : ''}第 ${S.i + 1} / ${S.items.length} 題</span></div>
+    <div class="qtag26"><span class="l${m.lv}">${LVN26[m.lv]}</span>${m.t ? `<span class="tp">${TPN26[m.t]}</span>` : ''}<span class="bk">${BN26(it.b)}</span></div>
+    ${m.img && DART.ENEMY[(CORE.ENEMIES[m.img] || {}).art || m.img] ? `<div class="qimg26" data-qimg="${(CORE.ENEMIES[m.img] || {}).art || m.img}"><em>${esc(CORE.ENEMIES[m.img] ? CORE.ENEMIES[m.img].n : '')}</em></div>` : ''}
+    <h3 class="qz25q">${esc(q)}</h3><div class="qz25o ${m.t === 'tf' ? 'tf26' : ''}">${order.map((oi, k) => `<button class="qz25a" data-qa25="${oi}">${m.t === 'tf' ? `<b>${oi === 0 ? '○' : '✕'}</b>` : `<b>${'ABCD'[k]}</b>`}<span>${esc(opts[oi])}</span></button>`).join('')}</div></div>`);
+  const im = document.querySelector('[data-qimg]'); if (im) { const id = im.dataset.qimg, H = (DART.EH[id] || 150) + 40; im.prepend(artCanvas(300, 150, g2 => { const s = Math.min(1, 140 / H); g2.save(); try { DART.ENEMY[id](g2, 150, 140, s, 1); } catch (_) {} g2.restore(); })); } }
+quizQ25 = qQ26;
+quizAns25 = function (oi) { const S = QS26; if (!S || S.ans != null) return; const it = S.items[S.i], [, opts, a, ex] = QZ25[it.b][it.i], ok = oi === a; S.ans = oi; const Q = qz25(it.b); Q.tries++;
+  if (ok) { S.right++; if (!Q.ok.includes(it.i)) { Q.ok.push(it.i); S.newOk = (S.newOk || 0) + 1; } Q.wrong = Q.wrong.filter(x => x !== it.i); sfx('coin'); buzz(12); try { qAdd('quiz3'); } catch (_) {} }
+  else { if (!Q.ok.includes(it.i) && !Q.wrong.includes(it.i)) Q.wrong.push(it.i); sfx('hurt'); buzz([20, 40, 20]); }
+  saveProg(); document.querySelectorAll('[data-qa25]').forEach(b => { const v = +b.dataset.qa25; b.disabled = true; if (v === a) b.classList.add('right'); else if (v === oi) b.classList.add('wrong'); });
+  const last = S.i >= S.items.length - 1, m = qm26(it.b, it.i); let rel = ''; (m.en || []).slice(0, 1).forEach(id => { if (researched26(id) && ok && S.newOk) rel = `<p class="rs26">「${esc(CORE.ENEMIES[id] ? CORE.ENEMIES[id].n : id)}」研究完成！之後遇到牠會直接確診。</p>`; });
+  $('#modal .qz25').insertAdjacentHTML('beforeend', `<div class="qz25e ${ok ? 'ok' : 'ng'}"><b>${ok ? '答對了！' : '答錯了，正確答案是「' + esc(opts[a]) + '」'}</b><p>${esc(ex)}</p>${rel}</div><button class="btn go" data-qnx25>${last ? '看結果' : '下一題'}</button>`); ARM19 = performance.now(); const e = $('#modal .card'); if (e) setTimeout(() => e.scrollTo({ top: e.scrollHeight, behavior: 'smooth' }), 60); };
+quizEnd25 = function () { const S = QS26; QS26 = null; if (S.onEnd) { S.onEnd(S.right, S); return; } let up = '', pts = 0, ups = [];
+  for (const b of QB26) { const t1 = qTier25(b); if (t1 > S.t0[b]) { for (let t = S.t0[b] + 1; t <= t1; t++) pts += QT25[t].pts; ups.push([b, t1]); } }
+  if (ups.length) { PROG.pts += pts; saveProg(); const [b, t1] = ups[ups.length - 1]; up = `<div class="qz25up">${qBadge25(t1, 110, b)}<b>成就升級：${BNF26(b)}・${QT25[t1].k}</b><small>防疫積分 +${pts}${b !== 'all' && BONUS26[t1] ? `・解鎖「${BONUS26[t1].d}」` : ''}</small></div>`; sfx('win'); buzz([30, 50, 30]); }
+  const Q = S.items[0] ? qz25(S.items[0].b) : null; modal(`<div class="card wide qz25"><h3>答題結果</h3>${up}<p class="qz25r">這次答對 <b>${S.right}</b> / ${S.items.length} 題</p><p class="sub">答錯的題目會收進錯題本，答對之後才會移出。</p>
+    ${S.home && Q && Q.ok.length < QZ25[S.items[0].b].length ? `<button class="btn go" data-qgo25>再挑戰（${Math.min(3, QZ25[S.items[0].b].length - Q.ok.length)} 題）</button>` : ''}<button class="btn" data-qhome25>回到挑戰首頁</button><button class="btn" data-close>關閉</button></div>`, S.after || null); if (SCREEN === 'home' || SCREEN === 'album') render(); };
+
+/* ── 場長知識加成（依該場長的成就等級，開局套用；每日／每週挑戰不套用，保持公平） ── */
+const BONUS26 = [{ d: '開局基金 +10' }, { d: '起始牌組升級 1 張' }, { d: '每場戰鬥第一回合多抽 1 張' }, { d: '專屬卡背「防疫大師」' }];
+const _nr26 = CORE.newRun; CORE.newRun = function (seed, o) { const R = _nr26.apply(this, arguments); try { if (typeof PROG === 'undefined' || !R || R.daily || R.code || (o && (o.daily || o.code || o.weekly))) return R; const t = qTier25(R.ch); if (t >= 0) { R.gold += 10; } if (t >= 1) { const c = R.deck.find(c => !c.up && CORE.CARDS[c.id] && CORE.CARDS[c.id].r !== 'curse'); if (c) c.up = 1; } R.kb26 = t; } catch (_) {} return R; };
+const _sb26 = startBattle; startBattle = function (ids, kind) { const r = _sb26.apply(this, arguments); try { if (!CB) return r; if (RUN && RUN.kb26 >= 2 && !CB.kb26) { CB.kb26 = 1; CORE.draw && CORE.draw(CB, 1); }
+    const rv = CB.enemies.filter(e => e.hid && researched26(e.id)); if (rv.length) { rv.forEach(e => { e.hid = 0; e.was = 1; }); setTimeout(() => toast(`已研究：${rv.map(e => e.n).join('、')} 直接確診`), 900); } } catch (_) {} return r; };
+
+/* ── 整頓點「防疫講習」：答 2 題，答對 1 題升級 1 張牌，2 題全對再回 6 健康 ── */
+function drill26() { const b = RUN.ch, items = pickNew26(b, 2); if (items.length < 2) items.push(...pickNew26('all', 2 - items.length)); if (items.length < 2) { const pool = shuf26(QZ25[b].map((q, i) => ({ b, i }))); items.push(...pool.slice(0, 2 - items.length)); }
+  qStart26(items, { title: '防疫講習', onEnd: right => { const leave = () => { SCREEN = 'map'; saveRun(); render(); };
+      if (!right) { modal(`<div class="card qz25"><h3>講習結束</h3><p class="qz25r">這次答對 <b>0</b> / 2 題</p><p class="sub">這次沒有拿到獎勵，答錯的題目已經收進錯題本。</p><button class="btn go" data-close>回到地圖</button></div>`, leave); return; }
+      modal(`<div class="card qz25"><h3>講習結束</h3><p class="qz25r">這次答對 <b>${right}</b> / 2 題</p><p class="sub">${right >= 2 ? '全部答對：升級 1 張牌，並回復 6 健康。' : '答對 1 題：升級 1 張牌。'}</p><button class="btn go" data-dr26ok="${right}">選一張牌升級</button></div>`); } }); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-act="drill26"],[data-dr26ok]'); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  if (b.dataset.act === 'drill26') { sfx('open'); drill26(); return; }
+  const right = +b.dataset.dr26ok; closeModal(); deckView('upgrade', i => { RUN.deck[i].up = 1; let msg = `升級「${CORE.CARDS[RUN.deck[i].id].n}」`; if (right >= 2) { const h = Math.min(6, RUN.maxHp - RUN.hp); RUN.hp += h; msg += `，回復 ${h} 健康`; } toast(msg); SCREEN = 'map'; saveRun(); render(); }); }, true);
+
+/* ── 錯題本、主題出題（病原、卡牌、事件、戰後複習） ── */
+document.addEventListener('click', e => { const b = e.target.closest('[data-qwrong26],[data-qfoe26],[data-qcard26],[data-qev26],[data-qrev26]'); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); sfx('open');
+  if (b.dataset.qwrong26 != null) { const items = []; QB26.filter(qOpen25).forEach(k => qz25(k).wrong.filter(i => !qz25(k).ok.includes(i)).forEach(i => items.push({ b: k, i }))); qStart26(shuf26(items).slice(0, 3), { title: '錯題本' }); return; }
+  if (b.dataset.qfoe26) { const id = b.dataset.qfoe26, T = topic26(m => (m.en || []).includes(id)); qStart26(T.list, { title: '病原研究', after: () => { try { foeInfo(id); } catch (_) {} } }); return; }
+  if (b.dataset.qcard26) { $('#zoom').hidden = true; const id = b.dataset.qcard26, T = topic26(m => (m.cd || []).includes(id)); qStart26(T.list, { title: '相關知識' }); return; }
+  if (b.dataset.qev26) { const id = b.dataset.qev26, rest = EDU26 || [], T = topic26(m => (m.ev || []).includes(id)); EDU26 = null; qStart26(T.list, { title: '相關題目', after: () => { if (rest.length) showEdu(rest); } }); return; }
+  if (b.dataset.qrev26) { const id = b.dataset.qrev26, T = topic26(m => (m.en || []).includes(id)); qStart26(T.list, { title: '戰後複習' }); return; } }, true);
+let EDU26 = null;
+const _se26 = showEdu; showEdu = function (list) { const id = list && list[0]; _se26(list); try { EDU26 = list; if (!id) return; const T = topic26(m => (m.ev || []).includes(id)); if (!T.all.length) return; const btn = document.querySelector('#modal .edu-card .btn.go'); if (btn && !document.querySelector('[data-qev26]')) btn.insertAdjacentHTML('beforebegin', `<button class="btn qrel26" data-qev26="${id}">相關題目（${T.all.length - T.left} / ${T.all.length} 已答對）</button>`); } catch (_) {} };
+const _zc26 = zoomCard; zoomCard = function (c, extra = '') { let add = ''; try { const T = topic26(m => (m.cd || []).includes(c.id)); if (T.all.length) add = `<button class="btn qrel26" data-qcard26="${c.id}">相關知識（${T.all.length - T.left} / ${T.all.length} 已答對）</button>`; } catch (_) {} return _zc26(c, extra + add); };
+const _fi26 = foeInfo; foeInfo = function (id) { _fi26(id); try { const R = research26(id); if (!R.n) return; const c = $('#modal .card'); if (!c || c.querySelector('.rs26b')) return; const done = R.ok >= R.n; const btn = c.querySelector('[data-close]'); (btn || c.lastElementChild).insertAdjacentHTML('beforebegin', `<div class="rs26b ${done ? 'on' : ''}"><b>${done ? '已研究' : '病原研究'}</b><span>相關題目已答對 ${R.ok} / ${R.n}${done ? '・戰鬥中遇到會直接確診' : '・全部答對後，遇到牠會直接確診'}</span></div><button class="btn qrel26" data-qfoe26="${id}">${done ? '複習相關題目' : '挑戰相關題目'}</button>`); } catch (_) {} };
+const _s20h26 = sum20HTML; sum20HTML = function () { let h = _s20h26(); try { const S = CTX.sum20; if (S && S.hs) { const id = Object.keys(CORE.ENEMIES).find(k => CORE.ENEMIES[k].n === S.hs[0]); if (id) { const T = topic26(m => (m.en || []).includes(id)); if (T.left) h += `<button class="btn qrel26 rv26" data-qrev26="${id}">被「${esc(S.hs[0])}」打得最痛？複習相關題目（${T.left} 題未答對）</button>`; } } } catch (_) {} return h; };
+
+/* ── 每日任務：答對 3 題防疫知識 ── */
+QPOOL.quiz3 = { n: '答對 3 題防疫知識', g: 3, r: 25 };
+
+/* ── 防疫大師卡背 ── */
+queueMicrotask(() => { try { CARDBACKS.master25 = ['防疫大師', () => QB26.some(b => b !== 'all' && qTier25(b) >= 3), ['#E6D6FF', '#6A3CC0']]; CB_LOCK.master25 = '任一場長的知識挑戰達到「防疫大師」'; } catch (_) {} });
+
+/* ── 畫面整合：整頓點加入講習、圖鑑標示已研究、共通題庫徽章 ── */
+const _rd26 = render; render = function () { const r = _rd26.apply(this, arguments); try {
+    if (SCREEN === 'rest' && !document.querySelector('[data-act="drill26"]')) { const th = document.querySelector('.page .three'); if (th) th.insertAdjacentHTML('beforeend', `<button class="big drill26" data-act="drill26"><b>防疫講習</b><small>答 2 題：答對升級牌，全對再回 6 健康</small></button>`); }
+    if (SCREEN === 'album') document.querySelectorAll('[data-foe]').forEach(b => { if (!b.querySelector('.rs26t') && researched26(b.dataset.foe)) b.insertAdjacentHTML('beforeend', '<i class="rs26t">已研究</i>'); });
+  } catch (err) { console.error(err); } return r; };
+const _md25 = medal25; medal25 = function (g2, ch, t, S) { if (ch !== 'all') return _md25(g2, ch, t, S); const orig = charPortrait; charPortrait = (g3, k, W, H) => { g3.save(); g3.translate(W / 2, H * 0.47); const s = W / 120; g3.scale(s, s); g3.fillStyle = '#DDEEFF'; g3.fillRect(-80, -80, 160, 160); g3.beginPath(); g3.moveTo(0, -40); g3.lineTo(32, -28); g3.lineTo(28, 10); g3.quadraticCurveTo(20, 34, 0, 44); g3.quadraticCurveTo(-20, 34, -28, 10); g3.lineTo(-32, -28); g3.closePath(); const L = g3.createLinearGradient(0, -40, 0, 44); L.addColorStop(0, '#6FD08A'); L.addColorStop(1, '#2E9A52'); g3.fillStyle = L; g3.fill(); g3.lineWidth = 4; g3.strokeStyle = '#1E5A32'; g3.stroke(); g3.fillStyle = '#fff'; g3.fillRect(-6, -20, 12, 40); g3.fillRect(-20, -6, 40, 12); g3.restore(); }; try { _md25(g2, ch, t, S); } finally { charPortrait = orig; } };
+QCH25.push('all');
+achQuiz25HTML = function () { return `<div class="qz25ach"><h3 class="sec">防疫知識成就</h3><div class="qz25al">${QB26.map(k => { const op = qOpen25(k), t = op ? qTier25(k) : -1, n = qz25(k).ok.length; return `<div class="qz25ai ${t >= 0 ? 'on' : ''}">${qBadge25(t, 58, k)}<div><b>${op ? BNF26(k) : '未解鎖場長'}</b><small>${op ? `${t >= 0 ? QT25[t].k : '尚未取得'}・答對 ${n} / ${QZ25[k].length}` : '解鎖後可以挑戰'}</small></div></div>`; }).join('')}</div></div>`; };
 
 /* 防疫牌局 v2 — 畫面與操作（卡通風1） */
 const $ = s => document.querySelector(s);
