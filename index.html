@@ -375,6 +375,20 @@ html body #modal .card h3.sec{font-size:15px}
 .rs26t{position:absolute;top:2px;right:2px;font-style:normal;font-size:9.5px;font-weight:900;color:#fff;background:#6A3CC0;border-radius:7px;padding:0 5px}[data-foe]{position:relative}
 .three:has(>.drill26){grid-template-columns:1fr 1fr!important}
 .big.drill26{background:linear-gradient(180deg,#8EDCF2,#3C9FD0)}
+
+.minirow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mode.mini{min-height:0!important;padding:9px 10px!important;grid-template-columns:40px 1fr!important;gap:0 8px!important;border-radius:20px!important}.mode.mini .mi{width:40px!important;height:40px!important;flex:none}.mode.mini .mi canvas{width:40px!important;height:40px!important}.mode.mini b{font-size:17px!important;display:block}.mode.mini small{font-size:11.5px!important;display:block;white-space:normal;line-height:1.25}
+.qz25>.btn.go{margin:14px 0 16px!important}.qz25 .qz25s{margin-bottom:4px}.qz26b{margin-top:0}
+
+#modal .card>.btn+.btn,#modal .card>.btn+.qz26b,#modal .card>.qz26b+.btn{margin-top:14px!important}
+
+/* v29b 垂直間距：按鈕底部立體邊之後至少留 8px */
+.qz25o,.chars,.tals,.ascs,.foes,.three{row-gap:12px!important}
+.tabs{row-gap:11px!important}
+.setc>.btn.go,.setc .sbtns+.btn{margin-top:14px!important}
+section.page>.btn+.btn,section.page>.btn+.retry15,section.page.end>.btn+.btn{margin-top:12px!important}
+#u18back,.up18g+.btn{margin-top:14px!important}
+.brel{margin-bottom:14px!important}
 </style>
 </head>
 <body>
@@ -1781,7 +1795,7 @@ drawBattle = function (dt) {
   AM.off = PROG.set.anim ? Math.sin(CLK * 0.35) * 9 : 0; AM.light = CB.kind === 'boss' ? 'boss' : CORE.seasonOf(RUN).k === 'spring' ? 'rain' : null;
   const k = SC * DPR, o = AM.off;
   // 合成背景：遠景位移最少，中景中等
-  const b = BG.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); b.save(); b.beginPath(); b.rect(0, 0, BG.width, PANEL * k); b.clip(); b.clearRect(0, 0, BG.width, PANEL * k); b.drawImage(AML.fc, (-30 + o * 0.25) * k, 0); b.drawImage(AML.mc, (-30 + o * 0.6) * k, 0); b.restore();
+  if (window.BGK29 && BGK29.bg === BG && BGK29.cb === CB && BGK29.w === BG.width && BGK29.f === AML.fc && Math.abs(BGK29.o - o) * 0.6 * k < 1) {} else { window.BGK29 = { bg: BG, cb: CB, w: BG.width, f: AML.fc, o }; const b = BG.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); b.save(); b.beginPath(); b.rect(0, 0, BG.width, PANEL * k); b.clip(); b.clearRect(0, 0, BG.width, PANEL * k); b.drawImage(AML.fc, (-30 + o * 0.25) * k, 0); b.drawImage(AML.mc, (-30 + o * 0.6) * k, 0); b.restore(); }
   _drawBattle(dt);
   g.save(); g.setTransform(k, 0, 0, k, 0, 0); g.drawImage(AML.nc, -30 + o * 1.3, 0, CW + 60, CH);
   const L = AM.light;
@@ -3407,7 +3421,7 @@ document.addEventListener('click', e => { const t = e.target.closest && e.target
   if (t.dataset.act === 'weekly') { sfx('open'); weeklyModal(); return; }
   if (t.dataset.wk) { closeModal(); const W = weekRule(), wk = weekNo(); RUN = CORE.newRun(wk * 7919 + 13, { ch: t.dataset.wk, asc: 1, mods: W.mods, weekly: wk, wrule: W.k }); CTX.mapBg = null; saveRun(); SCREEN = 'map'; render(); } });
 function weeklyModal() { const W = weekRule(), wk = weekNo(), B = (PROG.weekBest || {})[wk]; modal(`<div class="card wk14"><p class="st14t">每週挑戰・本週規則</p><h3>${esc(W.n)}</h3><p class="wk14d">${esc(W.d)}</p><p class="sub">固定進階 1，每週一換規則。分數紀錄只跟自己比。${B ? `<br>本週最佳 <b>${B.best}</b> 分（挑戰 ${B.tries} 次）` : ''}</p><p class="sub"><b>選擇場長</b></p><div class="wk14c">${CORE.CH_ORDER.map(ch => `<button class="btn sm" data-wk="${ch}">${esc(CORE.CHARS[ch].n)}</button>`).join('')}</div><button class="btn" data-close>返回</button></div>`); }
-const _render14 = render; render = function () { _render14(); try { if (SCREEN === 'home') { const d = document.querySelector('[data-act="dailyinfo"]'); if (d && !document.querySelector('[data-act="weekly"]')) { const W = weekRule(), B = (PROG.weekBest || {})[weekNo()]; d.insertAdjacentHTML('afterend', `<button class="mode wk" data-act="weekly"><span class="mi wk14i">週</span><b>每週挑戰：${esc(W.n)}</b><small>${esc(W.d)}${B ? `・本週最佳 ${B.best}` : ''}</small></button>`); } }
+const _render14 = render; render = function () { _render14(); try { if (false && SCREEN === 'home') { const d = document.querySelector('[data-act="dailyinfo"]'); if (d && !document.querySelector('[data-act="weekly"]')) { const W = weekRule(), B = (PROG.weekBest || {})[weekNo()]; d.insertAdjacentHTML('afterend', `<button class="mode wk" data-act="weekly"><span class="mi wk14i">週</span><b>每週挑戰：${esc(W.n)}</b><small>${esc(W.d)}${B ? `・本週最佳 ${B.best}` : ''}</small></button>`); } }
   if (SCREEN === 'album') { const a = document.querySelector('.achs'); if (a && !document.querySelector('.tt14')) { a.insertAdjacentHTML('beforebegin', titlesHTML()); a.insertAdjacentHTML('afterend', storiesHTML()); } } } catch (err) { console.error(err); } };
 (() => { const st = document.createElement('style'); st.textContent = `.st14{text-align:center}.st14t{display:inline-block;margin:0 0 4px;font-size:12px;font-weight:900;color:#fff;background:#E8668A;border:2.5px solid var(--rim0);border-radius:999px;padding:2px 12px}
 .st14p figure{margin:10px 0;animation:st14in .5s both}.st14p canvas{width:100%!important;height:auto!important;border-radius:12px;display:block}.st14p figcaption{margin-top:6px;font-size:14px;font-weight:800;line-height:1.5;color:#3A2E2A;text-align:left}
@@ -3620,7 +3634,7 @@ function unlockModal16() { const S = unlockSteps16(), n = S.filter(x => x[0]).le
 /* 共用：畫面掛勾 */
 const _rd16 = render; render = function () { const r = _rd16.apply(this, arguments); try {
     if (SCREEN === 'map') { const mh = document.querySelector('.mh'); if (mh && !document.querySelector('.ctc16')) { const c = contractChip16(); if (c) mh.insertAdjacentHTML('afterend', c); } if (!introNote16()) contractOffer16(); }
-    if (SCREEN === 'home') { const w = document.querySelector('[data-act="weekly"]') || document.querySelector('[data-act="dailyinfo"]'); if (w && !document.querySelector('[data-unl16]')) { const S = unlockSteps16(), n = S.filter(x => x[0]).length, nx = S.find(x => !x[0]); w.insertAdjacentHTML('afterend', `<button class="mode ul16b" data-unl16><span class="mi ul16i">鑰</span><b>解鎖之路 ${n}/${S.length}</b><small>${nx ? `下一個：${esc(nx[1])} → ${esc(nx[2].split('；')[0])}` : '全部解鎖了！'}</small></button>`); } }
+    if (false && SCREEN === 'home') { const w = document.querySelector('[data-act="weekly"]') || document.querySelector('[data-act="dailyinfo"]'); if (w && !document.querySelector('[data-unl16]')) { const S = unlockSteps16(), n = S.filter(x => x[0]).length, nx = S.find(x => !x[0]); w.insertAdjacentHTML('afterend', `<button class="mode ul16b" data-unl16><span class="mi ul16i">鑰</span><b>解鎖之路 ${n}/${S.length}</b><small>${nx ? `下一個：${esc(nx[1])} → ${esc(nx[2].split('；')[0])}` : '全部解鎖了！'}</small></button>`); } }
     if (SCREEN === 'album') { const a = document.querySelector('.st14list') || document.querySelector('.achs'); if (a && !document.querySelector('.cb16')) a.insertAdjacentHTML('afterend', combosHTML16()); }
     if (SCREEN === 'reward') document.querySelectorAll('[data-ric]').forEach(s => { if (!s.firstChild) try { s.appendChild(relicCanvas(s.dataset.ric, 44)); } catch (_) {} });
   } catch (err) { console.error(err); } return r; };
@@ -4313,7 +4327,7 @@ function quizIcon25(g2) { g2.save(); g2.translate(22, 22); g2.lineJoin = 'round'
 function quizMode25HTML() { const ch = CTX.qch25 || (RUN && RUN.ch) || 'pig', cnt = QCH25.filter(qOpen25).reduce((s, k) => s + qz25(k).ok.length, 0), tot = QCH25.filter(qOpen25).reduce((s, k) => s + QZ25[k].length, 0); return `<button class="mode quiz25" data-act="quiz25"><span class="mi qz25mi"></span><b>防疫知識挑戰</b><small>依場長出題・已答對 ${cnt} / ${tot}・答對升級成就</small></button>`; }
 function achQuiz25HTML() { return `<div class="qz25ach"><h3 class="sec">防疫知識成就</h3><div class="qz25al">${QCH25.map(k => { const op = qOpen25(k), t = op ? qTier25(k) : -1, n = qz25(k).ok.length; return `<div class="qz25ai ${t >= 0 ? 'on' : ''}">${qBadge25(t, 58, k)}<div><b>${op ? CORE.CHARS[k].n : '未解鎖場長'}</b><small>${op ? `${t >= 0 ? QT25[t].k : '尚未取得'}・答對 ${n} / ${QZ25[k].length}` : '解鎖後可以挑戰'}</small></div></div>`; }).join('')}</div></div>`; }
 const _rd25 = render; render = function () { const r = _rd25.apply(this, arguments); try {
-    if (SCREEN === 'home' && !document.querySelector('.mode.quiz25')) { const cx = document.querySelector('.mode[data-act=codex]'); if (cx) { cx.insertAdjacentHTML('beforebegin', quizMode25HTML()); const mi = document.querySelector('.qz25mi'); if (mi) mi.appendChild(artCanvas(44, 44, quizIcon25)); } }
+    if (SCREEN === 'home' && !document.querySelector('.mode.quiz25')) { const cx = document.querySelector('.mode[data-act=album]'); if (cx) { cx.insertAdjacentHTML('afterend', quizMode25HTML()); const mi = document.querySelector('.qz25mi'); if (mi) mi.appendChild(artCanvas(44, 44, quizIcon25)); } }
     if (SCREEN === 'album' && (CTX.albumTab || 'ach') === 'ach') { const box = $('#album'); if (box && !box.querySelector('.qz25ach')) box.insertAdjacentHTML('afterbegin', achQuiz25HTML()); }
   } catch (err) { console.error(err); } return r; };
 document.addEventListener('click', e => { if (e.target.closest('[data-tab]')) setTimeout(() => { try { if (SCREEN === 'album' && (CTX.albumTab || 'ach') === 'ach') { const box = $('#album'); if (box && !box.querySelector('.qz25ach')) box.insertAdjacentHTML('afterbegin', achQuiz25HTML()); } } catch (_) {} }, 0); });
@@ -4467,7 +4481,7 @@ for (const ch in ADD26) { QZ25[ch] = (QZ25[ch] || []).concat(ADD26[ch]); }
 const QB26 = ['pig', 'broiler', 'layer', 'dairy', 'duck', 'all'];
 const LVN26 = { 1: '基礎', 2: '進階', 3: '專業' }, TPN26 = { tf: '是非題', sit: '情境題', img: '看圖題' };
 QT25.splice(0, 4, { n: 8, k: '銅級', c: '#C98A5A', pts: 20 }, { n: 16, k: '銀級', c: '#9AA8B8', pts: 30 }, { n: 24, k: '金級', c: '#E0A82A', pts: 50 }, { n: 30, k: '防疫大師', c: '#8A55D8', pts: 100 });
-qOpen25 = function (ch) { return ch === 'pig' || ch === 'all' || (typeof chOpen18 === 'function' ? chOpen18(ch) : true); };
+qOpen25 = function () { return true; };
 qz25 = function (ch) { PROG.quiz25 = PROG.quiz25 || {}; const Q = (PROG.quiz25[ch] = PROG.quiz25[ch] || { ok: [], tries: 0 }); if (!Q.wrong) Q.wrong = []; if (Q.mt == null) { const n = Q.ok.length; Q.mt = n >= 12 ? 3 : n >= 9 ? 2 : n >= 6 ? 1 : n >= 3 ? 0 : -1; } return Q; };
 qTier25 = function (ch) { const Q = qz25(ch), n = Q.ok.length; let t = -1; QT25.forEach((T, i) => { if (n >= T.n) t = i; }); if (t > Q.mt) Q.mt = t; return Math.max(t, Q.mt); };
 const BN26 = b => (b === 'all' ? '共通' : CORE.CHARS[b].n.replace('場長', ''));
@@ -4484,9 +4498,9 @@ function qStart26(items, opt = {}) { if (!items.length) { toast('目前沒有可
 
 /* ── 挑戰首頁 ── */
 quizHome25 = function (ch) { ch = ch || CTX.qch25 || (RUN && RUN.ch) || 'pig'; if (!qOpen25(ch)) ch = 'pig'; CTX.qch25 = ch; const Q = qz25(ch), t = qTier25(ch), n = Q.ok.length, tot = QZ25[ch].length, nx = QT25.find((T, i) => i > t && n < T.n), left = tot - n, lvCnt = [1, 2, 3].map(lv => { const all = QZ25[ch].map((q, i) => i).filter(i => qm26(ch, i).lv === lv); return [lv, all.filter(i => Q.ok.includes(i)).length, all.length]; }), wrong = QB26.filter(qOpen25).reduce((s, b) => s + qz25(b).wrong.filter(i => !qz25(b).ok.includes(i)).length, 0);
-  modal(`<div class="card wide qz25"><h3>防疫知識挑戰</h3><p class="sub">選一位場長回答他最熟悉的題目，或挑戰「共通」題庫。答對的題目不再出現，答對越多，成就從銅級一路升到防疫大師，還能解鎖對應的牧場加成。</p>
+  modal(`<div class="card wide qz25"><h3>防疫知識挑戰</h3><p class="sub">每位場長各有 30 題，另有「共通」題庫。答對的題目不再出現，答對越多，成就從銅級升到防疫大師，還能解鎖該場長的牧場加成。</p>
     <div class="qz25t">${QB26.map(k => { const op = qOpen25(k); return `<button class="qz25c ${k === ch ? 'on' : ''}" ${op ? `data-qch25="${k}"` : 'disabled'}>${qBadge25(op ? qTier25(k) : -1, 40, k)}<span>${op ? BN26(k) : '未解鎖'}</span></button>`; }).join('')}</div>
-    <div class="qz25s"><div class="qz25h">${qBadge25(t, 72, ch)}<div><b>${BNF26(ch)}・${t >= 0 ? QT25[t].k : '尚未取得'}</b><small>已答對 ${n} / ${tot} 題${nx ? `，再答對 ${nx.n - n} 題升到「${nx.k}」` : '，全部答對！'}</small></div></div>
+    <div class="qz25s"><div class="qz25h">${qBadge25(t, 72, ch)}<div><b>${BNF26(ch)}・${t >= 0 ? QT25[t].k : '尚未取得'}</b><small>已答對 ${n} / ${tot} 題${nx ? `，再答對 ${nx.n - n} 題升到「${nx.k}」` : n < tot ? `，還有 ${tot - n} 題可以挑戰` : '，全部答對！'}</small></div></div>
       <div class="qz25bar">${QT25.map((T, i) => `<span class="${t >= i ? 'ok' : ''}" style="--c:${T.c}"><em>${T.k}</em></span>`).join('')}</div>
       <div class="lv26">${lvCnt.map(([lv, a, b]) => `<span class="l${lv}"><b>${LVN26[lv]}</b>${a}/${b}</span>`).join('')}</div>
       ${ch !== 'all' ? `<p class="bn26">${BONUS26.map((B, i) => `<span class="${t >= i ? 'on' : ''}"><i>${QT25[i].k}</i>${B.d}</span>`).join('')}</p>` : ''}</div>
@@ -4512,7 +4526,7 @@ quizEnd25 = function () { const S = QS26; QS26 = null; if (S.onEnd) { S.onEnd(S.
   for (const b of QB26) { const t1 = qTier25(b); if (t1 > S.t0[b]) { for (let t = S.t0[b] + 1; t <= t1; t++) pts += QT25[t].pts; ups.push([b, t1]); } }
   if (ups.length) { PROG.pts += pts; saveProg(); const [b, t1] = ups[ups.length - 1]; up = `<div class="qz25up">${qBadge25(t1, 110, b)}<b>成就升級：${BNF26(b)}・${QT25[t1].k}</b><small>防疫積分 +${pts}${b !== 'all' && BONUS26[t1] ? `・解鎖「${BONUS26[t1].d}」` : ''}</small></div>`; sfx('win'); buzz([30, 50, 30]); }
   const Q = S.items[0] ? qz25(S.items[0].b) : null; modal(`<div class="card wide qz25"><h3>答題結果</h3>${up}<p class="qz25r">這次答對 <b>${S.right}</b> / ${S.items.length} 題</p><p class="sub">答錯的題目會收進錯題本，答對之後才會移出。</p>
-    ${S.home && Q && Q.ok.length < QZ25[S.items[0].b].length ? `<button class="btn go" data-qgo25>再挑戰（${Math.min(3, QZ25[S.items[0].b].length - Q.ok.length)} 題）</button>` : ''}<button class="btn" data-qhome25>回到挑戰首頁</button><button class="btn" data-close>關閉</button></div>`, S.after || null); if (SCREEN === 'home' || SCREEN === 'album') render(); };
+    ${S.home && Q && Q.ok.length < QZ25[S.items[0].b].length ? `<button class="btn go" data-qgo25>再挑戰（${Math.min(3, QZ25[S.items[0].b].length - Q.ok.length)} 題）</button>` : ''}<div class="qz26b"><button class="btn" data-qhome25>回到挑戰首頁</button><button class="btn" data-close>關閉</button></div></div>`, S.after || null); if (SCREEN === 'home' || SCREEN === 'album') render(); };
 
 /* ── 場長知識加成（依該場長的成就等級，開局套用；每日／每週挑戰不套用，保持公平） ── */
 const BONUS26 = [{ d: '開局基金 +10' }, { d: '起始牌組升級 1 張' }, { d: '每場戰鬥第一回合多抽 1 張' }, { d: '專屬卡背「防疫大師」' }];
@@ -4584,7 +4598,6 @@ function cdStr() { const n = new Date(), m = Math.max(1, Math.ceil((new Date(n.g
 setInterval(() => document.querySelectorAll('[data-cd]').forEach(el => { el.textContent = cdStr(); }), 20000);
 const dayStr = n => `${Math.floor(n / 100) % 100}/${n % 100}`;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2000); }
-
 /* ── 成就與主題 ── */
 const THEMES = { default: { n: '牧場晴天' }, sunset: { n: '夕陽牧場', sky: '#FFD7B0', hill: '#C9C46B', gr: '#B6B25E' }, meadow: { n: '翠綠草原', sky: '#D5F2E3', hill: '#7FCB72', gr: '#6CBB5E' }, night: { n: '星空', sky: '#3C4A7A', hill: '#5D7F5A', gr: '#4E6E4B', stars: 1 }, sakura: { n: '櫻花季', sky: '#FCE3EC', hill: '#B9D98B', gr: '#A8CC7C', petals: 1 }, gold: { n: '黃金牧場', sky: '#FFF0B8', hill: '#E8C95A', gr: '#D9B84A', stars: 1 } };
 const BOSSES = ['ped', 'fmd', 'asf', 'cocci', 'nd', 'hpai', 'mastitis', 'lsd', 'tb'];
@@ -4605,7 +4618,6 @@ const ACH_P = { asc3: () => [Math.min(3, PROG.ascWin || 0), 3], asc5: () => [Mat
 function checkAch() { const nw = ACH.filter(a => !PROG.ach[a.k] && a.ok()); nw.forEach(a => { PROG.ach[a.k] = 1; }); if (nw.length) { saveProg(); let i = 0; const show = () => { if (i >= nw.length) return; const a = nw[i++]; toast(`成就達成：${a.n}${a.th ? `（解鎖戰場主題「${THEMES[a.th].n}」）` : ''}`); setTimeout(show, 2100); }; show(); } }
 const talentOpen = (ch, i) => i === 0 || (i === 1 && (PROG.reach[ch] || 1) >= 2) || (i === 2 && (PROG.cw[ch] || 0) >= 1) || (i === 3 && (PROG.cw[ch] || 0) >= 3);
 const talentLock = i => ['', '打到第 2 幕解鎖', '過關一次解鎖', '用這位場長通關 3 次解鎖'][i];
-
 /* ── 音效 ── */
 let AC = null;
 function sfx(k) { if (!PROG.snd) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
@@ -4613,8 +4625,6 @@ function sfx(k) { if (!PROG.snd) return; try { AC = AC || new (window.AudioConte
   if (!S) return; let t0 = AC.currentTime; for (const [f, d, ty] of S) { const o = AC.createOscillator(), g = AC.createGain(); o.type = ty; o.frequency.value = f; g.gain.setValueAtTime(0.0002 + 0.14 * (PROG.set.vol ?? 1), t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + d); o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + d + 0.02); t0 += d * 0.85; } } catch (_) {} }
 let HAP = null;
 const buzz = ms => { if (!PROG.set.vib) return; try { if (navigator.vibrate) { navigator.vibrate(ms); return; } if (!HAP) { HAP = document.createElement('label'); HAP.setAttribute('aria-hidden', 'true'); HAP.style.cssText = 'position:fixed;left:-200px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none'; HAP.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(HAP); } HAP.click(); } catch (_) {} };
-
-
 /* ── 立體糖果繪圖 ── */
 const CANDY = { y: ['#FFE57A', '#F2B632'], g: ['#9BE57A', '#3FAF4A'], b: ['#9CD5F5', '#3F8FCC'], p: ['#D9C2FF', '#8A55D8'], r: ['#FF9A8A', '#E2453A'], o: ['#FFB98A', '#F2783A'], w: ['#FFFFFF', '#E9EEF4'], gray: ['#E2DDD5', '#B4ACA0'], cream: ['#FFF9EA', '#FFE6B0'] };
 function cbox(g, x, y, w, h, r, col, lip = 4, lw = 3) { const [c1, c2] = Array.isArray(col) ? col : CANDY[col], rim = T.shade(c2, -52); T.rr(g, x, y + lip + 2.5, w, h, r); g.fillStyle = 'rgba(16,40,72,.16)'; g.fill(); T.rr(g, x, y + lip, w, h, r); g.fillStyle = T.shade(c2, -34); g.fill(); T.rr(g, x, y, w, h, r); const L = g.createLinearGradient(0, y, 0, y + h); L.addColorStop(0, c1); L.addColorStop(1, c2); g.fillStyle = L; g.fill(); g.lineWidth = Math.max(1.6, lw * 0.7); g.strokeStyle = rim; g.stroke(); T.rr(g, x + 1.6, y + 1.6, w - 3.2, h - 3.2, Math.max(1, r - 1.6)); g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,255,255,.55)'; g.stroke(); g.save(); T.rr(g, x + 3, y + 2.5, w - 6, Math.max(4, h * 0.4), Math.max(2, r * 0.8)); g.fillStyle = 'rgba(255,255,255,.42)'; g.fill(); g.restore(); }
@@ -4638,7 +4648,6 @@ function avatar(g, ch, x, y, s, o = {}) { const sk = o.skin || PROG.skin[ch] || 
 function avatar0(g, ch, x, y, s, o = {}) { if (ch === 'dairy') { T.cow(g, x, y, s * 0.92, { ...o, flip: !o.flip }); return; } if (ch === 'broiler') T.broiler(g, x, y, s * 1.1, o); else if (ch === 'layer') T.hen(g, x, y, s * 1.05, { ...LAYER_COL, ...o }); else T.pig(g, x, y, s, o); }
 function charIcon(g, ch, x, y, s) { if (ch === 'duck') { g.save(); g.translate(x, y + 1); g.scale(s, s); T.circ(g, 0, 0, 9); T.fs(g, '#FFFFFF', 2); g.beginPath(); g.moveTo(5, 0); g.quadraticCurveTo(15, -1, 13, 4); g.quadraticCurveTo(8, 6, 5, 3); g.closePath(); T.fs(g, '#FF9E3D', 1.5); T.eye(g, 2, -3, 1.8); g.restore(); return; } if (ch === 'pig') { T.pigFace(g, x, y + 1, 0.19 * s); return; } if (ch === 'dairy') { T.cowFace(g, x, y + 2, 0.17 * s); return; } g.save(); g.translate(x, y + 1); g.scale(s, s); const B = ch === 'layer' ? '#C9743F' : '#FFFFFF';
   g.beginPath(); g.moveTo(-6, -7); g.bezierCurveTo(-8, -14, -1, -15, -1, -9); g.bezierCurveTo(1, -15, 8, -13, 5, -7); g.closePath(); T.fs(g, '#F2604F', 1.8); T.circ(g, 0, 1, 9); T.fs(g, B, 2); g.beginPath(); g.moveTo(8, -1); g.lineTo(13, 1.5); g.lineTo(8, 4); g.closePath(); T.fs(g, '#FFB547', 1.5); T.ell(g, 8, 6.5, 2, 3); T.fs(g, '#F2604F', 1.2); T.eye(g, 3, -1, 1.8); g.restore(); }
-
 /* ── 卡牌圖 ── */
 const IMG = new Map(), LIVE = new Set();
 function cardOpts(c) { const D = CORE.CARDS[c.id], cost = CORE.costOf(c), runR = SCREEN !== 'codex' && SCREEN !== 'album' ? RUN : null; return { tier: D.r === 'curse' ? 'curse' : D.r, kind: D.t, up: c.up, cost: cost === -2 ? '' : cost === -1 ? 'X' : cost, name: (c.m ? '★' : '') + D.n + (c.up ? '+' : ''), news: !!D.news, merged: !!c.m, type: TY[D.t], desc: CORE.describe(c, runR), art: (g, x, y, w, h, t) => { g.save(); g.translate(x, y); (DART.ART[c.id] || (() => {}))(g, w, h, t); g.restore(); } }; }
@@ -4660,7 +4669,6 @@ function sceneBg(g, w, h, o = {}) { // 卡通背景：天空＋泡泡雲＋地�
   g.fillStyle = o.sky || '#CFEAF7'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.55)'; for (const [x, y, r] of [[w * 0.18, h * 0.22, h * 0.12], [w * 0.28, h * 0.2, h * 0.09], [w * 0.75, h * 0.16, h * 0.1], [w * 0.84, h * 0.18, h * 0.07]]) { T.circ(g, x, y, r); g.fill(); }
   const gy = o.gy || h * 0.68; g.beginPath(); g.moveTo(0, gy); g.quadraticCurveTo(w * 0.3, gy - h * 0.1, w * 0.6, gy - h * 0.02); g.quadraticCurveTo(w * 0.85, gy + h * 0.04, w, gy - h * 0.05); g.lineTo(w, h); g.lineTo(0, h); g.closePath(); g.fillStyle = o.hill || '#A6D86B'; g.fill(); T.ol(g, 3); g.stroke();
   g.fillStyle = o.ground || '#8FCB5A'; g.fillRect(0, gy + h * 0.08, w, h); g.beginPath(); g.moveTo(0, gy + h * 0.08); g.lineTo(w, gy + h * 0.08); T.ol(g, 3); g.stroke(); }
-
 /* ── 頂部狀態列 ── */
 function topbar() {
   if (!RUN) return ''; const H = CORE.CHARS[RUN.ch];
@@ -4668,7 +4676,6 @@ function topbar() {
 }
 function fillTop() { if (!RUN) return; const LT0 = CTX.lastTop || { hp: RUN.hp, gold: RUN.gold }; CTX.lastTop = { hp: RUN.hp, gold: RUN.gold }; if (PROG.set.anim) for (const [sel, a, b2] of [['.hpb b', LT0.hp, Math.max(0, RUN.hp)], ['.gold b', LT0.gold, RUN.gold]]) { const el = document.querySelector(sel); if (!el || a === b2) continue; const t0 = performance.now(); el.classList.add('roll'); const st = () => { const q = Math.min(1, (performance.now() - t0) / 600); el.textContent = Math.round(a + (b2 - a) * q); if (q < 1) requestAnimationFrame(st); else el.classList.remove('roll'); }; st(); } const r = $('#relics'); if (r) { r.innerHTML = ''; RUN.relics.forEach(k => { const b = document.createElement('button'); b.className = 'rel'; b.dataset.relic = k; b.appendChild(relicCanvas(k, 34)); r.appendChild(b); }); }
   for (const [sel, fn] of [['.ico-ch', g => charIcon(g, RUN.ch, 12, 12, 1)], ['.ico-coin', g => T.coin(g, 11, 11, 8)], ['.ico-deck', g => { for (let i = 0; i < 3; i++) { T.rr(g, 3 + i * 3, 3 + i * 2, 12, 15, 3); T.fs(g, ['#FFFFFF', '#CBE6F8', '#FFE07A'][i], 1.8); } }]]) document.querySelectorAll(sel).forEach(el => { el.innerHTML = ''; el.appendChild(artCanvas(24, 24, fn)); }); }
-
 /* ── 首頁 ── */
 function homeHTML() {
   const sv = loadRun(), d = today(), dv = PROG.daily[d];
@@ -4676,13 +4683,10 @@ function homeHTML() {
     <div class="modes">${sv ? `<button class="mode main" data-act="resume"><span class="mi" data-mi="resume"></span><b>${sv.cbSnap ? '繼續戰鬥' : '繼續這一局'}</b><small>${CORE.CHARS[sv.ch].n}・第 ${sv.act} 幕・健康 ${sv.hp}/${sv.maxHp}${sv.easy ? '・輕鬆' : ''}${sv.daily ? '・每日挑戰' : sv.asc ? `・進階 ${sv.asc}` : ''}</small></button>` : ''}
       <button class="mode ${sv ? '' : 'main'}" data-act="chars"><span class="mi" data-mi="chars"></span><b>開始新的一局</b><small>養豬・肉雞・蛋雞・乳牛・肉鴨五位場長</small></button>
       ${(() => { const qb = questBadge(); return `<button class="mode quest" data-act="quests"><span class="mi" data-mi="quests"></span><b>每日任務 ${qb.dn} / 3${qb.n ? `<i class="qdot">${qb.n}</i>` : ''}</b><small>完成任務領防疫積分・每週還有大任務</small></button>`; })()}
-      <button class="mode" data-act="story"><span class="mi" data-mi="story"></span><b>劇情章節</b><small>台灣真實疫情改編・已通關 ${Object.keys(PROG.story).length} / ${Object.keys(CORE.STORY).length}</small></button>
       <button class="mode" data-act="farm"><span class="mi" data-mi="farm"></span><b>我的牧場</b><small>防疫積分 ${PROG.pts}・蓋設施、培養助手</small></button>
       <button class="mode daily" data-act="dailyinfo"><span class="mi" data-mi="dailyinfo"></span><b>每日挑戰</b><small>${dv ? `今日最佳 ${dv.best} 分・` : ''}<span data-cd>${cdStr()}</span></small></button>
-      <button class="mode" data-act="duel"><span class="mi" data-mi="duel"></span><b>挑戰碼對決</b><small>輸入朋友的挑戰碼，打同一張地圖比分數</small></button>
       <button class="mode" data-act="album"><span class="mi" data-mi="album"></span><b>收藏冊與成就</b><small>成就 ${Object.keys(PROG.ach).length} / ${ACH.length}・卡牌 ${Object.keys(PROG.got).length} 種・敵人圖鑑 ${Object.keys(PROG.killed).length} 種</small></button>
-      <button class="mode" data-act="codex"><span class="mi" data-mi="codex"></span><b>卡牌圖鑑</b><small>所有卡牌、稀有度與特效</small></button>
-      <button class="mode" data-act="how"><span class="mi" data-mi="how"></span><b>怎麼玩</b><small>規則與小技巧</small></button></div>
+      </div><div class="minirow"><button class="mode mini" data-act="story"><span class="mi" data-mi="story"></span><b>劇情章節</b><small>已通關 ${Object.keys(PROG.story).length} / ${Object.keys(CORE.STORY).length}</small></button><button class="mode mini" data-act="how"><span class="mi" data-mi="how"></span><b>怎麼玩</b><small>規則與小技巧</small></button></div>
     <p class="stat">過關 ${PROG.wins} 次・挑戰 ${PROG.runs} 次${PROG.endlessBest ? `・無盡最佳 ${PROG.endlessBest} 週` : ''}${PROG.ascMax ? `・已解鎖進階 ${PROG.ascMax}` : ''}</p></section>`;
 }
 function drawCover1(g, w, h) { g.save(); g.scale(w / 1200, h / 675); const W = 1200, H = 675, LAY = LAYER_COL;
@@ -4715,7 +4719,6 @@ function howHTML() { return `<section class="page"><h2>怎麼玩</h2><div class=
   <p><b>時事卡</b>：貼著「時事」標籤的卡牌取材自真實新聞，放大就能看到出處事件。</p>
   <p><b>進階難度</b>：打贏一局就解鎖下一級，最高進階 5。<b>每日挑戰</b>每天固定角色與條件，比分數。</p></div><button class="btn go" data-act="home">回首頁</button></section>`; }
 function codexHTML() { return `<section class="page"><h2>卡牌圖鑑</h2><p class="sub">普通 → 進階 → 稀有 → 傳說，最後是紅線詛咒。</p><div class="tylg">${['atk', 'def', 'skl', 'pow', 'curse'].map(k => `<span data-tyl="${k}"></span>`).join('')}</div><div id="codex"></div><button class="btn go" data-act="home" style="margin-top:12px">回首頁</button></section>`; }
-
 /* ── 選角 ── */
 function charsHTML() { const asc = Math.min(CTX.pickAsc, PROG.ascMax);
   const T3 = CORE.TALENTS[CTX.pickCh], ti = CTX.pickTi != null && talentOpen(CTX.pickCh, CTX.pickTi) ? CTX.pickTi : 0; CTX.pickTi = ti;
@@ -4741,7 +4744,6 @@ function dailyHTML() { const d = today(), o = CORE.dailyOpts(d), dv = PROG.daily
   return `<section class="page"><h2>每日挑戰</h2><p class="cdbig" data-cd>${cdStr()}</p><div class="hero2" id="dailyart"></div><p class="sub">今天所有人都是同一張地圖、同一位場長與同樣的條件。每日挑戰比一般難：固定進階難度，加上 1 個好條件、2 個壞條件。</p>
   <div class="dbox"><p><b>今日場長</b>${H.n}</p><p class="bad"><b>難度</b>進階 ${o.asc}：${CORE.ASC.slice(1, o.asc + 1).join('；')}</p>${o.mods.map(k => `<p class="${CORE.MODS[k].good ? 'good' : 'bad'}"><b>${esc(CORE.MODS[k].n)}</b>${esc(CORE.MODS[k].d)}</p>`).join('')}<p><b>計分</b>每前進一層 10 分、擊退 2 分、剩餘健康、過關再 +300</p>${dv ? `<p><b>今日最佳</b>${dv.best} 分（${dv.tries} 次）</p>` : ''}</div>
   <button class="btn go" data-act="startdaily">開始挑戰</button><button class="btn" data-act="home" style="margin-top:8px">返回</button></section>`; }
-
 /* ── 地圖 ── */
 const NODE_N = { battle: '疫情戰鬥', elite: '重大疫病', shop: '資材行', rest: '場務整頓', event: '場長抉擇', treasure: '設備寶箱', outbreak: '鄰場爆發', vet: '獸醫所', market: '拍賣市場', quarantine: '檢疫站', help: '鄰場求援', boss: '頭目' };
 const NODE_C = { battle: '#FFFFFF', elite: '#FFE0DA', shop: '#FFF3DE', rest: '#E2F3D6', event: '#FFF6CC', treasure: '#FFF0C8', outbreak: '#FFD3CC', vet: '#E2F0FF', market: '#FFF0D8', quarantine: '#E6F6F2', help: '#FFE6EE' };
@@ -4777,7 +4779,6 @@ function drawMap(t = 0) {
 function buildIcon(g, k, x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); if (k === 'center') { T.basin(g, 0, -4, 36, 12, '#7FD3F2'); T.sprayBottle(g, 8, -20, 0.45, -0.3); } else if (k === 'iso') T.barn(g, 0, 0, 0.17, '#5B8FD1'); else if (k === 'cold') { T.rr(g, -12, -34, 24, 34, 5); T.fs(g, '#E9EEF4', 2.5); g.fillStyle = '#5BB0E8'; g.fillRect(-8, -28, 16, 3); T.rr(g, 6, -22, 3, 10, 1.5); g.fillStyle = K; g.fill(); } else { T.magnifier(g, 0, -16, 0.6); } g.restore(); }
 function helperIcon(g, k, x, y, s) { if (k === 'vetaide') { T.person(g, x, y, 0.36 * s, { shirt: '#FFFFFF' }); return; } T.dog(g, x, y - 6 * s, 0.42 * s, k === 'sheepdog' ? { col: '#3A3532' } : {}); }
 function legendIcons() { document.querySelectorAll('[data-leg]').forEach(el => { el.appendChild(artCanvas(28, 28, g => { T.circ(g, 14, 14, 12); T.fs(g, NODE_C[el.dataset.leg], 2.2); DART.NODE[el.dataset.leg](g, 14, 14, 0.48, 0); })); }); }
-
 /* ── 進入節點 ── */
 function enterNode(k) { CTX.mapSel = null;
   RUN.pos = k; RUN.visited.push(k); RUN.floor++; const t = k === 'boss' ? 'boss' : RUN.map.nodes[k].k; sfx('tap'); if (CORE.obCheck(RUN)) setTimeout(() => toast('鄰場疫情擴散了！這一幕的敵人變強'), 900);
@@ -4791,7 +4792,6 @@ function enterNode(k) { CTX.mapSel = null;
   if (t === 'event') { CTX.ev = CORE.nextEvent(RUN); CTX.evRes = null; SCREEN = 'event'; render(); return; }
   if (t === 'treasure') { const pool = Object.keys(CORE.RELICS).filter(x => !CORE.RELICS[x].boss && !CORE.RELICS[x].start && !RUN.relics.includes(x)); CTX.relic = pool[Math.floor(Math.random() * pool.length)]; CTX.opened = false; SCREEN = 'treasure'; render(); return; }
 }
-
 /* ── 戰鬥畫面 ── */
 const CW = 390; let CH = 780, PANEL = 532, EY = 282, CTRL = 564, HANDY = 684;
 let cv = null, g = null, SC = 1, DPR = 1, BG = null, FX = [], SHAKE = 0, BUSY = false, HAND = [], ENPOS = {}, lastT = 0, CLK = 0, PP = { x: 195, y: 436 }, RELHIT = [];
@@ -5093,7 +5093,6 @@ function typeBlock(tags, id) { const t = typeOf(tags); if (!t) return ''; const 
   return `<div class="vt"><p><b>類型</b><span class="vtc" style="background:${c}">${a}・${b}</span></p>${good.length ? `<p><b>對症</b>${good.join('、')}</p>` : ''}${bad ? `<p><b>效果不佳</b>${bad} <em class="g5">×½</em></p>` : ''}${L ? `<p><b>傳播</b>${L}</p>` : ''}<p class="real">現實中：${REAL[t]}</p></div>`; }
 function enemyInfo(e) { const sts = Object.entries(e.st).filter(([k, v]) => v > 0 && ST_N[k]); if (e.hid) { modal(`<div class="card"><h3>？未知病原</h3><p class="sub">健康 ${e.hp} / ${e.max}</p>${intentText(e)}<div class="vt"><p>還沒送檢，看不出類型和弱點。對它的傷害只有 75%，也不會觸發對症。</p><p>打「採樣送檢」「快篩試劑」這類診斷牌可以揭露它，或等 ${e.hid} 次行動後檢驗報告出爐。</p><p class="real">現實中：發現異常要先採樣送檢，確診後才能對症處置。</p></div><button class="btn go" data-close>知道了</button></div>`); return; }
   const M = CORE.MECH[e.id]; modal(`<div class="card"><h3>${esc(e.n)}</h3><p class="sub">健康 ${e.hp} / ${e.max}${e.block ? `・防護 ${e.block}` : ''}・${e.tags.map(t => TAG_N[t] || t).join('、')}</p>${intentText(e)}${e.affix ? `<p class="it mech"><b>突變：${CORE.AFFIX[e.affix].n}</b><br>${CORE.AFFIX[e.affix].d}</p>` : ''}${e.note ? `<p class="it mech"><b>隱患爆發</b><br>${esc(e.note)}，它變得更強了。</p>` : ''}${typeBlock(e.tags, e.id)}${M ? `<p class="it mech"><b>頭目特性</b><br>${esc(M.d)}<br><b>弱點</b><br>${esc(M.w)}</p>` : ''}${e.stun ? '<p class="it">下一次行動會<b>暫停</b>。</p>' : ''}<p class="sub">${LOCK === e.uid ? '已鎖定：指定敵人的牌會自動打它。' : '輕點敵人可以鎖定，指定敵人的牌會自動打它。'}</p>${sts.length ? `<div class="sts">${sts.map(([k, v]) => `<p><b style="background:${ST_C[k]}">${ST_N[k]} ${v}</b>${ST_D[k]}</p>`).join('')}</div>` : ''}<button class="btn go" data-close>知道了</button></div>`); }
-
 /* ── 其他畫面 ── */
 function withHints(el, id) { const hs = pickHints(id); const box = document.createElement('div'); box.className = 'pcol'; box.appendChild(el); if (hs.length) box.insertAdjacentHTML('beforeend', `<div class="phint">${hs.map(([c, t]) => `<span class="ph-${c}">${esc(t)}</span>`).join('')}</div>`); return box; }
 function rewardHTML() { const R = CTX.reward; return `${topbar()}<section class="page"><h2>${CTX.kind === 'boss' ? '打倒頭目！' : CTX.kind === 'elite' ? '擊退重大疫病！' : '疫情控制住了'}</h2>
@@ -5132,7 +5131,7 @@ function endHTML() { const win = RUN.done === 'win', reds = RUN.redSeen.map(id =
   ${acts.length ? `<h3 class="sec">每幕受到的傷害</h3><div class="bars">${acts.map(a => `<div class="bar"><small>${a > 3 ? `第${a - 3}週` : `第 ${a} 幕`}</small><i><u style="width:${Math.round(tk[a] / mx * 100)}%"></u></i><b>${tk[a]}</b></div>`).join('')}</div>` : ''}
   ${CTX.unlock ? `<p class="unlock">解鎖「進階 ${CTX.unlock}」：${esc(CORE.ASC[CTX.unlock])}</p>` : ''}
   ${RUN.daily ? `<p class="unlock">每日挑戰 ${dayStr(RUN.daily)}：<b>${CTX.score}</b> 分${CTX.newBest ? '（今日新紀錄）' : `（今日最佳 ${PROG.daily[RUN.daily].best}）`}</p>` : ''}
-  ${!RUN.daily ? (() => { const code = RUN.code || CORE.makeCode({ seed: RUN.seed, ch: RUN.ch, asc: RUN.asc, ti: RUN.ti }), msg = `我在《防疫牌局》用挑戰碼 ${code}（${CORE.CHARS[RUN.ch].n}）拿到 ${CTX.score} 分，你能打贏我嗎？`; return `<div class="codebox"><small>這一局的挑戰碼</small><b>${code}</b><small>分數 ${CTX.score}</small><button class="btn" data-share="${esc(msg)}">分享給朋友對決</button></div>`; })() : ''}
+  
   <div class="sc"><div><small>清除傷害</small><b>${RUN.stats.dmg}</b></div><div><small>擊退</small><b>${RUN.stats.kills}</b></div><div><small>打出卡牌</small><b>${RUN.stats.cards}</b></div></div>
   ${reds.length ? `<h3 class="sec">這一局的紅線教訓</h3>${reds.map(R => `<div class="lr"><b>${esc(R.edu.t)}</b><small>${esc(R.edu.b)}</small></div>`).join('')}` : `<p class="sub">這一局沒有踩到任何紅線，防疫觀念滿分。</p>`}
   <button class="btn go" data-act="${RUN.daily ? 'dailyinfo' : 'chars'}">再來一局</button><button class="btn" data-act="home" style="margin-top:8px">回首頁</button></section>`; }
@@ -5146,7 +5145,6 @@ function deckView(mode, cb) { // mode: view / upgrade / remove
 function zoomCard(c, extra = '') { const sm = $('#zoom'); sm.innerHTML = `<div class="zin"><div id="zc"></div><div class="zd">${extra}</div><button class="btn" data-zclose>關閉</button></div>`; sm.hidden = false; const pad = { legend: 0.3, rare: 0.16 }[tierOf(c)] || 0.04, k = 1 + pad * 2, sc = Math.min(1.05, (innerWidth - 40) / (200 * k), (innerHeight - 230) / (290 * k)); $('#zc').appendChild(cardEl(c, sc, '', true)); }
 function modal(html, onClose) { const m = $('#modal'); m.innerHTML = html; m.hidden = false; CTX.modalClose = onClose || null; }
 function closeModal() { const m = $('#modal'); m.hidden = true; m.innerHTML = ''; const f = CTX.modalClose; CTX.modalClose = null; if (f) f(); }
-
 /* ── 敵人圖鑑 ── */
 const FOE_GROUPS = [['共通威脅', ['rats', 'ratking', 'sparrows', 'birds', 'visitor', 'truck', 'mosq', 'flies', 'typhoon', 'heatwave']], ['豬場', ['boar', 'boars', 'swilltruck', 'smuggler', 'dealer', 'convoy', 'mini', 'ped', 'fmd', 'asf']], ['禽場', ['wildduck', 'livetrader', 'convoyp', 'ib', 'oocyst', 'cocci', 'nd', 'hpai']], ['牛場', ['ticks', 'bact', 'cowdealer', 'convoyc', 'mastitis', 'lsd', 'tb']]];
 const FOE_INFO = {
@@ -5196,7 +5194,7 @@ function fillAlbum() { const box = $('#album'), tab = CTX.albumTab || 'ach';
   if (tab === 'theme') { const open = k => k === 'default' || ACH.some(a => a.th === k && PROG.ach[a.k]); box.innerHTML = `<h3 class="sec">卡背</h3><div class="ths">${Object.entries(CARDBACKS).map(([k, c]) => `<button class="th ${PROG.cardback === k ? 'on' : ''}" data-cback="${k}" ${c[1]() ? '' : 'disabled'}><span data-cbart="${k}"></span><b>${c[0]}</b><small>${c[1]() ? (PROG.cardback === k ? '使用中' : '點一下使用') : CB_LOCK[k]}</small></button>`).join('')}</div><h3 class="sec">戰鬥背景主題</h3><div class="ths">${Object.entries(THEMES).map(([k, t]) => `<button class="th ${PROG.theme === k ? 'on' : ''}" data-theme="${k}" ${open(k) ? '' : 'disabled'}><span data-thart="${k}"></span><b>${t.n}</b><small>${open(k) ? (PROG.theme === k ? '使用中' : '點一下使用') : '尚未解鎖'}</small></button>`).join('')}</div>`;
     document.querySelectorAll('[data-cbart]').forEach(el => el.appendChild(artCanvas(60, 84, g2 => drawCardBack(g2, 60, 84, el.dataset.cbart))));
     document.querySelectorAll('[data-thart]').forEach(el => { const th = THEMES[el.dataset.thart]; el.appendChild(artCanvas(120, 70, g2 => { sceneBg(g2, 120, 70, { sky: th.sky || '#CFEAF7', hill: th.hill || '#A6D86B', ground: th.gr || '#8FCB5A', gy: 44 }); if (th.stars) for (let i = 0; i < 8; i++) T.star(g2, 10 + i * 14, 8 + (i % 3) * 8, 3, '#FFF6C0', 1.2); if (th.petals) for (let i = 0; i < 8; i++) { g2.fillStyle = '#F7A6C2'; T.ell(g2, 8 + i * 15, 10 + (i % 3) * 9, 3, 2, i); g2.fill(); } })); }); return; }
-  if (tab === 'cards') { const ids = allCardIds(), n = ids.filter(k => PROG.got[k]).length; box.innerHTML = `${collBar('卡牌收集', n, ids.length)}<p class="sub">加入過牌組就算收集</p><div class="grid" id="agrid"></div>`; const gr = $('#agrid'); ids.forEach(id => { const el = cardEl({ id, up: 0 }, 0.42, PROG.got[id] ? { zoom: id } : ''); if (!PROG.got[id]) el.classList.add('locked'); gr.appendChild(el); }); return; }
+  if (tab === 'cards') { const ids = allCardIds(), n = ids.filter(k => PROG.got[k]).length; box.innerHTML = `${collBar('卡牌收集', n, ids.length)}<p class="sub">加入過牌組就算收集</p><div class="grid" id="agrid"></div>`; const gr = $('#agrid'), mk = id => { const el = cardEl({ id, up: 0 }, 0.42, PROG.got[id] ? { zoom: id } : ''); if (!PROG.got[id]) el.classList.add('locked'); gr.appendChild(el); }; let i = 0; const step = () => { if (!gr.isConnected) return; const t0 = performance.now(); while (i < ids.length && (performance.now() - t0 < 12 || i < 6)) mk(ids[i++]); if (i < ids.length) requestAnimationFrame(step); }; step(); return; }
   const foes = Object.keys(CORE.ENEMIES); box.innerHTML = `${collBar('敵人圖鑑', foes.filter(k => PROG.killed[k]).length, foes.length)}<p class="sub">點一下看介紹</p><div id="foes"></div>`; const fb = $('#foes');
   for (const [lab, ids] of FOE_GROUPS) { const h = document.createElement('h3'); h.className = 'sec'; h.textContent = lab; fb.appendChild(h); const gr = document.createElement('div'); gr.className = 'foes'; fb.appendChild(gr);
     ids.forEach(k => { const E = CORE.ENEMIES[k], d = document.createElement('button'); d.className = 'foe' + (PROG.killed[k] ? '' : ' locked') + (E.boss ? ' boss' : E.elite ? ' elite' : ''); d.dataset.foe = k; d.appendChild(artCanvas(80, 80, g2 => { g2.save(); if (!PROG.killed[k]) g2.filter = 'brightness(0) opacity(.25)'; const eh = DART.EH[E.art] || 120; DART.ENEMY[E.art](g2, 40, 74, Math.min(0.5, 64 / eh), 0.5); g2.restore(); })); const b = document.createElement('b'); b.textContent = PROG.killed[k] ? E.n : '？？？'; d.appendChild(b); gr.appendChild(d); }); } }
@@ -5238,7 +5236,6 @@ function render() {
   document.querySelectorAll('[data-ric]').forEach(el => el.appendChild(relicCanvas(el.dataset.ric, 42)));
   document.querySelectorAll('[data-fxi]').forEach(el => el.appendChild(artCanvas(20, 20, g2 => fxIcon(g2, el.dataset.fxi))));
 }
-
 /* ── 設定 ── */
 function applySet() { document.documentElement.style.setProperty('--fs', PROG.set.fs); document.body.classList.toggle('noanim', !PROG.set.anim); document.body.classList.toggle('hc', !!PROG.set.hc); }
 function settingsHTML() { const S = PROG.set, seg = (k, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${S[k] === v ? 'on' : ''}" data-set="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
@@ -5260,13 +5257,11 @@ function settingsHTML() { const S = PROG.set, seg = (k, opts) => `<div class="se
 function openSettings() { modal(settingsHTML()); }
 document.addEventListener('input', e => { if (e.target.id === 'vol') { PROG.set.vol = +e.target.value; PROG.snd = PROG.set.vol > 0 ? 1 : 0; saveProg(); } });
 document.addEventListener('change', e => { if (e.target.id === 'vol') sfx('tap'); });
-
 /* ── 主迴圈 ── */
 let LT = 0;
 function loop(ts) { requestAnimationFrame(loop); const dt = Math.min(0.05, (ts - (lastT || ts)) / 1000); lastT = ts; MAPT += dt; LT += dt;
   if (SCREEN === 'battle') drawBattle(dt); else if (SCREEN === 'map') drawMap(MAPT);
   if (LIVE.size) for (const L of LIVE) { if (!L.cv.isConnected) { LIVE.delete(L); continue; } drawLive(L, LT); } }
-
 /* ── 操作：戰鬥 ── */
 const bpt = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / SC, (e.clientY - b.top) / SC]; };
 const inB = (x, y, B) => x >= B.x && x <= B.x + B.w && y >= B.y && y <= B.y + B.h;
@@ -5304,7 +5299,6 @@ document.addEventListener('pointerup', e => { if (PRESS && SCREEN === 'battle') 
   if (y < PANEL - 20) { const c = CB.hand.find(q => q.k === d.k); if (!c) return; const why = previewReason(c); if (why) { toast(why); return; }
     if (needTarget(d.k)) { const al = CORE.allE(CB), en = enemyAt(x, y) || lockAlive() || (al.length === 1 ? al[0] : null); if (en) playCard(d.k, en.uid); else { TGT = d.k; } } else playCard(d.k, null); } });
 document.addEventListener('pointercancel', () => { DRAG = null; PRESS = null; });
-
 /* ── 操作：按鈕 ── */
 document.addEventListener('click', e => {
   const q = s => e.target.closest(s); let b;
@@ -5380,7 +5374,6 @@ $('#sndBtn').addEventListener('click', () => { sfx('tap'); openSettings(); });
 addEventListener('resize', () => { if (SCREEN === 'battle') setupBattle(); });
 applySet(); render(); requestAnimationFrame(loop);
 (() => { const sp = document.createElement('div'); sp.id = 'splash'; const w = Math.min(560, innerWidth - 24), h = Math.round(w * 0.5625); sp.appendChild(artCanvas(w, h, g2 => drawCover1(g2, w, h))); const p = document.createElement('p'); p.textContent = '點一下開始'; sp.appendChild(p); document.body.appendChild(sp); const go = () => { if (sp.classList.contains('out')) return; sp.classList.add('out'); setTimeout(() => sp.remove(), 500); }; sp.addEventListener('pointerdown', go); setTimeout(go, PROG.set.anim ? 1400 : 600); })();
-
 </script>
 <script>if('serviceWorker' in navigator && location.protocol==='https:' && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body>
