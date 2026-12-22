@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+  畜牧防線：防疫牌局
+  © 2026 畜牧防線工作室. All rights reserved. 保留所有權利。
+  本遊戲之程式碼、美術、文字與題庫均受著作權法保護。
+  未經書面同意，不得複製、修改、重新發布或用於商業用途。
+-->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -389,6 +395,10 @@ html body #modal .card h3.sec{font-size:15px}
 section.page>.btn+.btn,section.page>.btn+.retry15,section.page.end>.btn+.btn{margin-top:12px!important}
 #u18back,.up18g+.btn{margin-top:14px!important}
 .brel{margin-bottom:14px!important}
+
+#modal .card p.copyr,.copyr{text-align:center!important;color:var(--ink-soft,#8792a6);font-size:11px;margin:12px 0 2px;letter-spacing:.3px}
+
+html body .btn.danger{color:#fff!important;text-shadow:0 2.5px 0 var(--ts),1.6px 0 0 var(--ts),-1.6px 0 0 var(--ts),0 1.6px 0 var(--ts),0 -1.6px 0 var(--ts),1.2px 1.2px 0 var(--ts),-1.2px 1.2px 0 var(--ts),1.2px -1.2px 0 var(--ts),-1.2px -1.2px 0 var(--ts)!important}
 </style>
 </head>
 <body>
@@ -1244,7 +1254,7 @@ const CORE = (() => {
     if (CD && DISF.includes(C.cur) && C.p.pw.rot && !C.p.rotUsed) d += C.p.pw.rot; if (CD && C.p.cleaned && DISF.includes(C.cur)) d = Math.floor(d * 1.5); if (CD && C.p.dxAtk && CD.t === 'atk') d = Math.floor(d * 1.3); if (C.p.dbl) { d *= 2; C.p.dbl = 0; } if (C.p.st.weak > 0) d = Math.floor(d * 0.75); if (e.st.vuln > 0) d = Math.floor(d * 1.5);
     const M = MECH[e.id]; if (M && M.mul && C.cur && M.mul.includes(C.cur)) d = Math.floor(d * 1.5);
     if (e.id === 'hpai' && allE(C).some(x => x.tags.includes('bird'))) d = Math.floor(d / 2); if (e.id === 'tb' && !(e.st.vuln > 0)) d = Math.floor(d * 0.7);
-    const ab = Math.min(e.block, d); e.block -= ab; d -= ab; e.hp -= d; C.run.stats.dmg += d; if (C.cur) { const bc = C.run.stats.byCard = C.run.stats.byCard || {}; bc[C.cur] = (bc[C.cur] || 0) + d; } push(C, { k: 'hit', who: e.uid, n: d, b: ab });
+    const ab = Math.min(e.block, d); e.block -= ab; d -= ab; e.hp -= d; C.run.stats.dmg += d; if (C.cur) { const bc = C.run.stats.byCard = C.run.stats.byCard || {}; bc[C.cur] = (bc[C.cur] || 0) + d; } push(C, { k: 'hit', who: e.uid, n: d, b: ab, eff: em > 1 ? 1 : 0, em });
     if (e.hp <= 0) { e.hp = 0; C.run.stats.kills++; push(C, { k: 'die', who: e.uid }); cutCheck(C, e); }
     else if (ENEMIES[e.id].boss && !e.phase && e.hp <= e.max / 2) phase2(C, e);
     checkOver(C);
@@ -1797,7 +1807,9 @@ drawBattle = function (dt) {
   // 合成背景：遠景位移最少，中景中等
   if (window.BGK29 && BGK29.bg === BG && BGK29.cb === CB && BGK29.w === BG.width && BGK29.f === AML.fc && Math.abs(BGK29.o - o) * 0.6 * k < 1) {} else { window.BGK29 = { bg: BG, cb: CB, w: BG.width, f: AML.fc, o }; const b = BG.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); b.save(); b.beginPath(); b.rect(0, 0, BG.width, PANEL * k); b.clip(); b.clearRect(0, 0, BG.width, PANEL * k); b.drawImage(AML.fc, (-30 + o * 0.25) * k, 0); b.drawImage(AML.mc, (-30 + o * 0.6) * k, 0); b.restore(); }
   _drawBattle(dt);
-  g.save(); g.setTransform(k, 0, 0, k, 0, 0); g.drawImage(AML.nc, -30 + o * 1.3, 0, CW + 60, CH);
+  g.save(); { const nc = AML.nc; if (!nc._b29) { let y0 = 0, y1 = nc.height - 1; try { const d = nc.getContext('2d').getImageData(0, 0, nc.width, nc.height).data, W = nc.width, row = y => { for (let x = 0; x < W; x += 4) if (d[(y * W + x) * 4 + 3] > 2) return true; return false; }; while (y0 < nc.height && !row(y0)) y0++; while (y1 > y0 && !row(y1)) y1--; } catch (e) { y0 = 0; y1 = nc.height - 1; } nc._b29 = [y0, y1]; }
+    const [y0, y1] = nc._b29; if (y1 >= y0) { if (Math.abs(nc.width - (CW + 60) * k) < 2 && Math.abs(nc.height - CH * k) < 2) { g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(nc, 0, y0, nc.width, y1 - y0 + 1, Math.round((-30 + o * 1.3) * k), y0, nc.width, y1 - y0 + 1); } else { g.setTransform(k, 0, 0, k, 0, 0); const sy = CH / nc.height; g.drawImage(nc, 0, y0, nc.width, y1 - y0 + 1, -30 + o * 1.3, y0 * sy, CW + 60, (y1 - y0 + 1) * sy); } } }
+  g.setTransform(k, 0, 0, k, 0, 0);
   const L = AM.light;
   if (L === 'boss') { g.save(); g.beginPath(); g.rect(0, 0, CW, PANEL); g.clip(); const R = g.createRadialGradient(205, EY - 60, 60, 205, EY - 60, 300); R.addColorStop(0, 'rgba(20,10,40,0)'); R.addColorStop(1, 'rgba(20,10,40,.5)'); g.fillStyle = R; g.fillRect(0, 0, CW, PANEL); g.globalCompositeOperation = 'lighter'; const S = g.createLinearGradient(0, 0, 0, EY + 20); S.addColorStop(0, 'rgba(255,240,200,.35)'); S.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = S; g.beginPath(); g.moveTo(170, 0); g.lineTo(240, 0); g.lineTo(310, EY + 20); g.lineTo(100, EY + 20); g.closePath(); g.fill(); g.globalCompositeOperation = 'source-over'; g.fillStyle = 'rgba(255,240,200,.22)'; T.ell(g, 205, EY + 10, 120, 22); g.fill(); g.restore(); }
   if (L === 'rain') { g.save(); g.beginPath(); g.rect(0, EY, CW, PANEL - EY); g.clip(); for (let i = 0; i < 6; i++) { const PZ = [[26, PANEL - 34], [CW - 24, PANEL - 40]][i % 2], x = PZ[0] + ((i * 13) % 20) - 10, y = PZ[1], q = (CLK * 0.8 + i * 0.3) % 1; g.strokeStyle = `rgba(255,255,255,${0.7 * (1 - q)})`; g.lineWidth = 2; T.ell(g, x, y, 4 + q * 14, (4 + q * 14) * 0.3); g.stroke(); } g.globalAlpha = 0.25; g.scale(1, -0.35); g.restore(); }
@@ -2158,9 +2170,9 @@ function lossHTML() { if (RUN.done === 'win' || RUN.endless) return ''; const T3
 function aimArrow(d) { const D = CORE.CARDS[d.c.id], k = D.t === 'atk' ? 'atk' : D.t === 'def' ? 'def' : D.t === 'pow' ? 'pow' : 'skl', col = CARD.TCOL[k] || CARD.TCOL.skl;
   const en = enemyAt(DRAG.x, DRAG.y), P = en && ENPOS[en.uid]; const x0 = d.x, y0 = d.y - 30 - 70, x1 = P ? P.x : DRAG.x, y1 = P ? P.y - (DART.EH[CORE.ENEMIES[en.id].art] || 120) * P.s * 0.45 : DRAG.y;
   const cx = (x0 + x1) / 2 + (x1 - x0) * 0.1, cy = Math.min(y0, y1) - 70; const bez = t => ({ x: (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, y: (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1 });
-  g.save(); const N = 14, ph = (CLK * 2) % 1; for (let i = 0; i < N; i++) { const t = Math.min(0.94, (i + ph) / N), p = bez(t), r = 3.5 + t * 4; g.beginPath(); g.arc(p.x, p.y, r + 2, 0, Math.PI * 2); g.fillStyle = '#2A2420'; g.fill(); g.beginPath(); g.arc(p.x, p.y, r, 0, Math.PI * 2); const G = g.createLinearGradient(0, p.y - r, 0, p.y + r); G.addColorStop(0, col[0]); G.addColorStop(1, col[1]); g.fillStyle = G; g.fill(); }
+  g.save(); const N = 14, ph = (CLK * 2) % 1; const PL9 = (window.PLATES || []); for (let i = 0; i < N; i++) { const t = Math.min(0.94, (i + ph) / N), p = bez(t), r = 3.5 + t * 4; if (PL9.some(q => p.x > q.x - 4 && p.x < q.x + q.w + 4 && p.y > q.y - 4 && p.y < q.y + q.h + 4) || (p.x > PP.x - 86 && p.x < PP.x + 86 && p.y > PP.y - 96 && p.y < PP.y + 64)) continue; g.beginPath(); g.arc(p.x, p.y, r + 2, 0, Math.PI * 2); g.fillStyle = '#2A2420'; g.fill(); g.beginPath(); g.arc(p.x, p.y, r, 0, Math.PI * 2); const G = g.createLinearGradient(0, p.y - r, 0, p.y + r); G.addColorStop(0, col[0]); G.addColorStop(1, col[1]); g.fillStyle = G; g.fill(); }
   const a = bez(0.94), b = bez(1), ang = Math.atan2(b.y - a.y, b.x - a.x); g.translate(x1, y1); g.rotate(ang); g.beginPath(); g.moveTo(10, 0); g.lineTo(-14, -13); g.lineTo(-8, 0); g.lineTo(-14, 13); g.closePath(); g.fillStyle = col[1]; g.fill(); g.lineWidth = 3.5; g.strokeStyle = '#2A2420'; g.lineJoin = 'round'; g.stroke(); g.restore();
-  if (P) { g.save(); g.translate(P.x, y1); const pulse = 1 + Math.sin(CLK * 8) * 0.06; g.scale(pulse, pulse); g.lineWidth = 3.5; g.strokeStyle = col[1]; g.setLineDash([8, 6]); g.lineDashOffset = -CLK * 30; g.beginPath(); g.ellipse(0, 0, 46 * P.s / 0.62, 40 * P.s / 0.62, 0, 0, Math.PI * 2); g.stroke(); g.restore(); } }
+  if (P) { g.save(); { const PLc = window.PLATES || []; if (PLc.length) { g.beginPath(); g.rect(-50, -50, CW + 100, CH + 100); for (const q of PLc) g.rect(q.x - 3, q.y - 3, q.w + 6, q.h + 6); try { for (const e of CB.enemies) { const b = intentBox14(e); if (b) g.rect(b.x0 - 3, b.y0 - 3, b.x1 - b.x0 + 6, b.y1 - b.y0 + 6); } } catch (_) {} g.clip('evenodd'); } } g.translate(P.x, y1); const pulse = 1 + Math.sin(CLK * 8) * 0.06; g.scale(pulse, pulse); g.lineWidth = 3.5; g.strokeStyle = col[1]; g.setLineDash([8, 6]); g.lineDashOffset = -CLK * 30; g.beginPath(); g.ellipse(0, 0, 46 * P.s / 0.62, 40 * P.s / 0.62, 0, 0, Math.PI * 2); g.stroke(); g.restore(); } }
 // ── 2. 回合橫幅（糖果緞帶、滑入滑出） ──
 function drawBanner8(f, p) { const enemy = /敵/.test(f.txt), col = enemy ? ['#FF9A8A', '#E2453A'] : ['#9CD5F5', '#2F7FCC']; const slide = p < 0.18 ? 1 - p / 0.18 : p > 0.82 ? -(p - 0.82) / 0.18 : 0, ease = s => Math.sign(s) * s * s;
   const by = Math.round(PANEL * 0.42), bh = 58, x = CW / 2 + ease(slide) * CW; g.save(); g.globalAlpha = 1 - Math.abs(slide) * 0.6; g.fillStyle = `rgba(20,30,60,${0.18 * (1 - Math.abs(slide))})`; g.fillRect(0, 0, CW, PANEL);
@@ -2232,7 +2244,7 @@ let HITSTOP = 0, LASTTYPE = null; const FLASHE = {}, DUST = [];
 const _consume10 = consumeFx;
 consumeFx = function () { const evs = CB ? CB.fx.slice() : []; for (const f of evs) { if (f.k === 'hit' && f.who !== 'p' && f.n > 0) { HITSTOP = Math.max(HITSTOP, f.n >= 15 ? 0.11 : 0.06); FLASHE[f.who] = 0.14; QEV('hit', f); }
     if (f.k === 'die') { const P = ENPOS[f.who]; if (P && PROG.set.anim) for (let i = 0; i < 22; i++) { const a = Math.random() * Math.PI * 2, v = 40 + Math.random() * 90; DUST.push({ x: P.x + (Math.random() - 0.5) * 50, y: P.y - 30 - Math.random() * 50, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, t: 0, d: 0.7 + Math.random() * 0.4, r: 3 + Math.random() * 4, c: ['#FFFFFF', '#FFE57A', '#C9E8FF', '#D9C2FF'][i % 4] }); } }
-    if (f.k === 'reveal') QEV('reveal'); if (f.k === 'cut') QEV('cut'); if (f.k === 'block') QEV('block', f); } return _consume10(); };
+    if (f.k === 'reveal') QEV('reveal'); if (f.k === 'cut') QEV('cut'); if (f.k === 'block') QEV('block', f); } const n0 = FX.length, r = _consume10(); try { const fresh = FX.slice(n0).filter(x => x.k === 'num' && x.t === 0), G = []; for (const x of fresh) { const grp = G.find(q => Math.abs(q.x - x.x) < 40 && Math.abs(q.y - x.y) < 40); if (grp) { grp.n++; x.y = grp.pow ? grp.y + 54 * grp.n : grp.y - 34 * grp.n; } else G.push({ x: x.x, y: x.y, n: 0, pow: !!x.pow }); } } catch (_) {} return r; };
 const _play10 = playCard;
 playCard = function (k, tgt) { const h = HAND.find(x => x.c.k === k), c = CB && CB.hand.find(x => x.k === k); if (c) LASTTYPE = CORE.CARDS[c.id].t; const ok = _play10(k, tgt); LASTTYPE = null;
   if (ok && c && h && PROG.set.anim) { const en = tgt != null && CB.enemies.find(e => e.uid === tgt), P = en && ENPOS[en.uid]; const x1 = P ? P.x : PP.x, y1 = P ? P.y - 50 : PP.y - 30; FX.push({ k: 'fly', c, x0: h.x, y0: h.y - 40, x1, y1, t: 0, d: 0.3 }); }
@@ -2301,7 +2313,7 @@ const weekKey = () => { const d = new Date(); const j = new Date(d.getFullYear()
 function questState() { const Q = PROG.q = PROG.q || {}; const d = today(); if (Q.d !== d) { const keys = Object.keys(QPOOL); let s = [...String(d)].reduce((a, c) => (Math.imul(a, 31) + c.charCodeAt(0)) >>> 0, 7); const pool = keys.slice(), pick = []; while (pick.length < 3 && pool.length) { s = (Math.imul(s, 1103515245) + 12345) >>> 0; pick.push(pool.splice((s >>> 8) % pool.length, 1)[0]); } Q.d = d; Q.list = pick.map(k => ({ k, p: 0, c: 0 })); }
   const w = weekKey(); if (Q.w !== w) { const ks = Object.keys(WPOOL); Q.w = w; Q.wk = { k: ks[(parseInt(w.slice(-2)) || 0) % ks.length], p: 0, c: 0 }; } return Q; }
 function qAdd(k, n = 1) { const Q = questState(); let hit = 0; for (const q of Q.list) if (q.k === k && q.p < QPOOL[k].g) { q.p = Math.min(QPOOL[k].g, q.p + n); hit = 1; if (q.p >= QPOOL[k].g) toast(`每日任務完成：${QPOOL[k].n}！`); } if (Q.wk && Q.wk.k === k && Q.wk.p < WPOOL[k].g) { Q.wk.p = Math.min(WPOOL[k].g, Q.wk.p + n); hit = 1; if (Q.wk.p >= WPOOL[k].g) toast(`每週任務完成：${WPOOL[k].n}！`); } if (hit) saveProg(); }
-function QEV(k, f) { try { if (RUN && (RUN.daily || RUN.code) && k !== 'play') {} if (k === 'hit' && CB && CB.cur && f && !f.st) { const en = CB.enemies.find(e => e.uid === f.who); if (en && CORE.effMul(CB.cur, en) > 1) qAdd('eff60', f.n); } else if (k === 'play') qAdd('play40'); else if (k === 'reveal') qAdd('reveal2'); else if (k === 'cut') qAdd('cut1'); else if (k === 'block' && f && f.n) qAdd('block120', f.n); else if (k === 'runwin') qAdd('runwin'); } catch (_) {} }
+function QEV(k, f) { try { if (RUN && (RUN.daily || RUN.code) && k !== 'play') {} if (k === 'hit') { if (f && !f.st && f.eff && f.n > 0) qAdd('eff60', f.n); } else if (k === 'play') qAdd('play40'); else if (k === 'reveal') qAdd('reveal2'); else if (k === 'cut') qAdd('cut1'); else if (k === 'block' && f && f.n) qAdd('block120', f.n); else if (k === 'runwin') qAdd('runwin'); } catch (_) {} }
 function questBattle(C) { qAdd('win3'); qAdd('win15'); if (!C.p.tookHit) qAdd('flaw1'); if (C.kind === 'elite') qAdd('elite1'); if (C.kind === 'boss') qAdd('boss3'); }
 function questsHTML() { const Q = questState(), row = (q, P, wk) => { const D = P[q.k], done = q.p >= D.g; return `<div class="qrow ${done ? 'done' : ''} ${q.c ? 'got' : ''}"><div class="qi"><b>${D.n}</b><div class="qb"><i style="width:${Math.round(q.p / D.g * 100)}%"></i><span>${q.p} / ${D.g}</span></div></div><button class="btn ${done && !q.c ? 'go' : ''}" data-qclaim="${wk ? 'w' : q.k}" ${done && !q.c ? '' : 'disabled'}>${q.c ? '已領取' : `+${D.r}`}</button></div>`; };
   return `<div class="card wide qcard"><h3>每日任務</h3><p class="sub">每天午夜換一批，完成後領防疫積分（可到「我的牧場」使用）。</p>${Q.list.map(q => row(q, QPOOL)).join('')}<h3 class="sec">每週任務</h3>${row(Q.wk, WPOOL, 1)}<button class="btn" data-close>關閉</button></div>`; }
@@ -3333,7 +3345,7 @@ function drawUltBtn0() { const v = Math.min(100, CB.p.ult || 0), full = v >= 100
   T.circ(g, x, y, r); T.ol(g, 3.2); g.stroke(); g.save(); g.globalAlpha = 0.55; g.beginPath(); g.arc(x - 6, y - 8, r * 0.55, Math.PI * 1.1, Math.PI * 1.6); g.strokeStyle = '#fff'; g.lineWidth = 3.5; g.lineCap = 'round'; g.stroke(); g.restore();
   const lab = full ? '終極技！' : `${v}%`, w = full ? 58 : 44; cbox(g, x - w / 2, y + r - 4, w, 18, 9, full ? 'o' : 'w', 2, 2.4); if (full) stext(g, lab, x, y + r + 5, 11, '#fff', 3.5); else { g.font = `900 11px ${F}`; g.fillStyle = K; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(lab, x, y + r + 5.5); }
   g.restore(); }
-function drawCancelZone() { if (!DRAG || !DRAG.on) return; const inZ = DRAG.y >= PANEL - 20, a = inZ ? 1 : 0.55; g.save(); g.globalAlpha = a; const w = 150, x = CW / 2 - w / 2, y = PANEL - 6; cbox(g, x, y, w, 32, 16, inZ ? 'r' : 'w', 3, 2.6); if (inZ) stext(g, '放開＝取消', CW / 2, y + 15, 14, '#fff', 4.5); else { g.font = `900 13px ${F}`; g.fillStyle = K; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('拖回這裡取消', CW / 2, y + 16); } g.restore(); }
+function drawCancelZone() { if (!DRAG || !DRAG.on) return; const inZ = DRAG.y >= PANEL - 20, nearZ = DRAG.y >= PANEL - 130; if (!nearZ) return; g.save(); g.save(); g.globalAlpha = inZ ? 0.95 : 0.85; T.rr(g, 6, PANEL - 2, CW - 12, 64, 18); g.fillStyle = inZ ? '#FFE3DC' : '#FFF6E2'; g.fill(); g.lineWidth = 2.5; g.setLineDash([8, 6]); g.strokeStyle = inZ ? '#E2453A' : 'rgba(150,120,80,.55)'; g.stroke(); g.restore(); const t = inZ ? '放開＝取消' : '拖到這裡取消'; g.font = `900 13px ${F}`; const w = g.measureText(t).width + 30, cx = DRAG.x > CW / 2 ? 14 + w / 2 : CW - 14 - w / 2, y = PANEL + 14; cbox(g, cx - w / 2, y, w, 30, 15, inZ ? 'r' : 'w', 3, 2.6); if (inZ) stext(g, t, cx, y + 14, 13, '#fff', 4.5); else { g.fillStyle = K; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, cx, y + 15); } g.restore(); }
 function drawStar11(dt) { for (const f of SFX11) { f.t += dt; const p = Math.min(1, f.t / f.d); g.save();
     if (f.k === 'phase') { const a = p < 0.12 ? p / 0.12 : p > 0.8 ? (1 - p) / 0.2 : 1; g.globalAlpha = a * 0.62; g.fillStyle = '#2A0A12'; g.fillRect(0, 0, CW, CH); if (p < 0.2) { g.globalAlpha = (0.2 - p) * 3; g.fillStyle = '#FF3B2E'; g.fillRect(0, 0, CW, CH); }
       g.globalAlpha = a; const cy = CH * 0.36, s = p < 0.15 ? 0.6 + p / 0.15 * 0.4 + Math.sin(p / 0.15 * Math.PI) * 0.15 : 1; g.translate(CW / 2, cy); g.rotate(-0.05);
@@ -4571,6 +4583,47 @@ const _md25 = medal25; medal25 = function (g2, ch, t, S) { if (ch !== 'all') ret
 QCH25.push('all');
 achQuiz25HTML = function () { return `<div class="qz25ach"><h3 class="sec">防疫知識成就</h3><div class="qz25al">${QB26.map(k => { const op = qOpen25(k), t = op ? qTier25(k) : -1, n = qz25(k).ok.length; return `<div class="qz25ai ${t >= 0 ? 'on' : ''}">${qBadge25(t, 58, k)}<div><b>${op ? BNF26(k) : '未解鎖場長'}</b><small>${op ? `${t >= 0 ? QT25[t].k : '尚未取得'}・答對 ${n} / ${QZ25[k].length}` : '解鎖後可以挑戰'}</small></div></div>`; }).join('')}</div></div>`; };
 
+/* ── v29d：地圖閒置時預先畫好牌組卡圖，進戰鬥第一幀不卡 ── */
+const PW29 = { q: [], on: 0 };
+function prewarm29() { if (!RUN || !RUN.deck || SCREEN !== 'map') return; const seen = new Set(); PW29.q = []; for (const c of RUN.deck) { const k = c.id + (c.up ? '+' : '') + (c.br || '') + (c.m ? '*' : ''); if (!seen.has(k)) { seen.add(k); PW29.q.push(c); } } if (!PW29.on) { PW29.on = 1; const ric = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 120 }) : setTimeout(() => f(null), 60); const step = dl => { const t0 = performance.now(); while (PW29.q.length && SCREEN === 'map' && performance.now() - t0 < 12) { const c = PW29.q.shift(); try { cardCanvas(c, 0.78); } catch (_) {} } if (PW29.q.length && SCREEN === 'map') ric(step); else PW29.on = 0; }; ric(step); } }
+{ const _r29 = render; render = function (...a) { const r = _r29.apply(this, a); try { if (SCREEN === 'map') prewarm29(); } catch (_) {} return r; }; }
+
+/* ── v29e：敵人周圍標籤統一排版，不再疊在一起 ──
+   特性列（狂暴／擴散型…）放在血條上方一列，瞄準資訊（對症、−6 → 31、擊倒）合成一顆放在上一列；
+   全部標籤互相避讓，也避開意圖泡泡。拖曳提示移到戰場最上方。 */
+const LB29 = { pred: [], eff: [], aim: [] };
+predTag = function (x, y, pr) { LB29.pred.push({ x, y, pr }); };
+effChip = function (x, y, good) { LB29.eff.push({ x, y: y + 28, good }); };
+drawPreview14 = function () { const A = aimInfo(); if (!A) return; const list = A.all ? CORE.allE(CB) : [A.e]; for (const e of list) { const p = ENPOS[e.uid]; if (!p || e.hp <= 0) continue; const d = predDmg(A.c, e); if (d == null) continue; LB29.aim.push({ uid: e.uid, d, left: Math.max(0, e.hp - d) }); } };
+drawVar16 = function () {};
+drawEnrTags = function () {};
+function chip29(x, y, t, col, txtCol, size = 11.5) { g.font = `900 ${size}px ${F}`; const w = g.measureText(t).width + 18, h = size + 9; cbox(g, x - w / 2, y - h / 2, w, h, h / 2, col, 2, 2.2); if (txtCol) { g.fillStyle = txtCol; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, x, y + 0.5); } else stext(g, t, x, y, size, '#fff', 3.2); return w; }
+function cw29(t, size = 11.5) { g.font = `900 ${size}px ${F}`; return g.measureText(t).width + 18; }
+function flush29() {
+  const L = { pred: LB29.pred, eff: LB29.eff, aim: LB29.aim }; LB29.pred = []; LB29.eff = []; LB29.aim = [];
+  if (!CB || SCREEN !== 'battle' || !g) return;
+  const k = SC * DPR, occ = [], hit = (a, b) => a.x0 < b.x1 + 4 && a.x1 > b.x0 - 4 && a.y0 < b.y1 + 2 && a.y1 > b.y0 - 2;
+  for (const e of CB.enemies) { try { const b = intentBox14(e); if (b) occ.push(b); } catch (_) {} }
+  const alive = CB.enemies.filter(e => e.hp > 0 && ENPOS[e.uid]);
+  const near = x => alive.slice().sort((a, b) => Math.abs(ENPOS[a.uid].x - x) - Math.abs(ENPOS[b.uid].x - x))[0];
+  const rows = [];
+  for (const e of alive) {
+    const P = ENPOS[e.uid], pl = (window.PLATES || []).slice().sort((a, b) => Math.abs(a.x + a.w / 2 - P.x) - Math.abs(b.x + b.w / 2 - P.x))[0], top = pl ? pl.y : P.y + 5, cx = pl ? pl.x + pl.w / 2 : P.x;
+    const traits = []; if (e.phase === 2) traits.push(['狂暴', 'r']); if (e.bvar && CORE.BVAR[e.bvar]) traits.push([CORE.BVAR[e.bvar].n, { rage: 'r', guard: 'b', plague: 'g' }[e.bvar] || 'p']);
+    const pr = L.pred.find(q => near(q.x) === e), ef = L.eff.find(q => near(q.x) === e), am = L.aim.find(q => q.uid === e.uid);
+    let aim = null; const d = am ? am.d : pr && pr.pr.d > 0 ? pr.pr.d : null;
+    if (d != null || ef) { const left = am ? am.left : d != null ? Math.max(0, e.hp - d) : e.hp, kill = d != null && left <= 0; const pre = ef ? (ef.good ? '對症 ' : '效果減半 ') : '';
+      const t = kill ? pre + '擊倒！' : d != null ? `${pre}−${d} → ${left}` : pre.trim(); aim = { t, col: kill ? 'r' : ef ? (ef.good ? (PROG.set.hc ? ['#7FB8FF', '#1E6FD6'] : 'g') : (PROG.set.hc ? ['#FFB866', '#D96A00'] : ['#C9CFD8', '#8E97A6'])) : 'w', txt: kill || ef ? null : '#C8342A', pop: kill }; }
+    rows.push({ e, cx, top, traits, aim });
+  }
+  g.save(); g.setTransform(k, 0, 0, k, 0, 0);
+  const place = (cx, y, w, h) => { const cands = [0, -24, -48, 24, -72]; let best = null; for (const dy of cands) { for (const dx of [0, -30, 30, -60, 60]) { const b = { x0: Math.max(4, Math.min(CW - 4 - w, cx - w / 2 + dx)), y0: y - h / 2 + dy }; b.x1 = b.x0 + w; b.y1 = b.y0 + h; if (!occ.some(o => hit(b, o))) { best = b; break; } } if (best) break; } if (!best) { best = { x0: cx - w / 2, y0: y - h / 2 }; best.x1 = best.x0 + w; best.y1 = best.y0 + h; } occ.push(best); return best; };
+  for (const r of rows) { if (!r.traits.length) continue; const ws = r.traits.map(([t]) => cw29(t, 10.5)), tw = ws.reduce((a, b) => a + b, 0) + 6 * (ws.length - 1); const b = place(r.cx, r.top - 12, tw, 22); let x = b.x0; r.traits.forEach(([t, col], i) => { chip29(x + ws[i] / 2, b.y0 + 10, t, col, null, 10.5); x += ws[i] + 6; }); r.ty = b.y0; }
+  for (const r of rows) { if (!r.aim) continue; const size = 12.5, w = cw29(r.aim.t, size), h = size + 12; const b = place(r.cx, (r.ty != null ? r.ty : r.top) - 15, w, h); const cx = (b.x0 + b.x1) / 2, cy = b.y0 + (size + 9) / 2; g.save(); if (r.aim.pop) { const s = 1 + Math.sin(CLK * 8) * 0.06; g.translate(cx, cy); g.scale(s, s); g.translate(-cx, -cy); } chip29(cx, cy, r.aim.t, r.aim.col, r.aim.txt, size); g.restore(); }
+  g.restore();
+}
+{ const _db29e = drawBattle; drawBattle = function (dt) { _db29e(dt); try { flush29(); } catch (err) { LB29.pred = []; LB29.eff = []; LB29.aim = []; } try { if (DRAG && DRAG.on && CB && SCREEN === 'battle' && DRAG.y >= PANEL - 130) { const d = HAND.find(h => h.c.k === DRAG.k); if (d) { const k = SC * DPR; g.save(); g.setTransform(k, 0, 0, k, 0, 0); drawCardAt(d.c, d.x, d.y - (DRAG.y < PANEL ? 30 : 0), DRAG.y < PANEL ? (d.aim ? 0.52 : 0.46) : d.s, 0, CLK, false); g.restore(); } } } catch (_) {} }; }
+
 /* 防疫牌局 v2 — 畫面與操作（卡通風1） */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -4885,8 +4938,13 @@ let BACKC = null;
 const GLOWC = new Map();
 function glowSprite(w, hh) { const k = Math.round(w) + 'x' + Math.round(hh) + '@' + DPR; if (GLOWC.has(k)) return GLOWC.get(k); const pad = 22, W = w + pad * 2, H = hh + pad * 2, c = document.createElement('canvas'); c.width = Math.ceil(W * DPR); c.height = Math.ceil(H * DPR); const b = c.getContext('2d'); b.scale(DPR, DPR); b.translate(W / 2, H / 2); T.rr(b, -w / 2, -hh / 2, w, hh, 13); b.shadowColor = '#FFE14D'; b.shadowBlur = 14; b.strokeStyle = '#FFE14D'; b.lineWidth = 3.5; b.stroke(); b.stroke(); const o = { c, w: W, h: H }; if (GLOWC.size > 24) GLOWC.clear(); GLOWC.set(k, o); return o; }
 function backCanvas() { const key = PROG.cardback; if (BACKC && BACKC.k === key) return BACKC.c; const d = Math.min(3, devicePixelRatio || 1), c = document.createElement('canvas'); c.width = 156 * d; c.height = 226 * d; const b = c.getContext('2d'); b.scale(d, d); drawCardBack(b, 156, 226, key); BACKC = { k: key, c }; return c; }
+const CFIT29 = new Map();
+const FOEQ29 = [];
+function drainFoe29() { if (drainFoe29.on) return; drainFoe29.on = 1; const step = () => { const t0 = performance.now(); while (FOEQ29.length && performance.now() - t0 < 10) { const [ph, fn] = FOEQ29.shift(); if (!ph.isConnected) continue; try { ph.replaceWith(artCanvas(80, 80, fn)); } catch (_) {} } if (FOEQ29.length) requestAnimationFrame(step); else drainFoe29.on = 0; }; requestAnimationFrame(step); }
+function cardFit29(img, w, h) { const tr = g.getTransform(), sc = Math.hypot(tr.a, tr.b), dw = Math.max(8, Math.round(w * sc / 4) * 4), dh = Math.round(dw * img.height / img.width); if (dw >= img.width * 0.8) return img; let m = CFIT29.get(img); if (!m) { m = new Map(); CFIT29.set(img, m); } let c = m.get(dw); if (c) { m.delete(dw); m.set(dw, c); return c; }
+  const fr = typeof CLK === 'number' ? CLK : 0; if (cardFit29.fr === fr && cardFit29.n >= 1) return img; if (cardFit29.fr !== fr) { cardFit29.fr = fr; cardFit29.n = 0; } cardFit29.n++; c = document.createElement('canvas'); c.width = dw; c.height = dh; const b = c.getContext('2d'); b.imageSmoothingQuality = 'high'; b.drawImage(img, 0, 0, dw, dh); m.set(dw, c); if (m.size > 12) m.delete(m.keys().next().value); if (CFIT29.size > 60) CFIT29.delete(CFIT29.keys().next().value); return c; }
 function drawCardAt(c, x, y, s, rot, t, dim) { const img = cardCanvas(c, 0.78), w = 200 * s, h = 290 * s, tier = tierOf(c); g.save(); g.translate(x, y); g.rotate(rot); if (dim) g.globalAlpha = 0.62;
-  g.save(); g.scale(s * 0.78 / 0.78, s); g.restore(); const ks = s / 1; g.save(); g.scale(ks, ks); if (!dim && !LOWFX) CARD.fxBack(g, tier, t, 0.6); g.restore(); g.drawImage(img, -w / 2, -h / 2, w, h); if (dim) { T.rr(g, -w / 2 + 3, -h / 2 + 3, w - 6, h - 6, 16 * s); g.fillStyle = 'rgba(70,74,90,.32)'; g.fill(); } g.save(); g.scale(ks, ks); if (!dim && !LOWFX) CARD.fxFront(g, tier, t); g.restore(); g.restore(); }
+  g.save(); g.scale(s * 0.78 / 0.78, s); g.restore(); const ks = s / 1; g.save(); g.scale(ks, ks); if (!dim && !LOWFX) CARD.fxBack(g, tier, t, 0.6); g.restore(); g.drawImage(cardFit29(img, w, h), -w / 2, -h / 2, w, h); if (dim) { T.rr(g, -w / 2 + 3, -h / 2 + 3, w - 6, h - 6, 16 * s); g.fillStyle = 'rgba(70,74,90,.32)'; g.fill(); } g.save(); g.scale(ks, ks); if (!dim && !LOWFX) CARD.fxFront(g, tier, t); g.restore(); g.restore(); }
 function drawBattle(dt) {
   if (!g || !CB) return; const k = SC * DPR; CLK += dt;
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(BG, 0, 0); g.setTransform(k, 0, 0, k, 0, 0);
@@ -4928,7 +4986,7 @@ function drawBattle(dt) {
   g.save(); g.translate(40, CTRL - 2); cball(g, 0, 0, 26, 'y', 4, 4); stext(g, `${pg.energy}`, 0, 1, 25, '#fff', 7); cbox(g, -21, 27, 42, 15, 7.5, 'w', 2, 2.2); g.font = `900 9px ${F}`; g.fillStyle = K; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('預算', 0, 35); g.restore();
   const pill = (x, lab, n, col) => { cbox(g, x, CTRL - 19, 62, 34, 14, col, 4, 3); stext(g, lab, x + 20, CTRL - 1, 11, '#fff', 3.5); stext(g, `${n}`, x + 47, CTRL - 1, 17, '#fff', 5); };
   pill(74, '抽牌', CB.draw.length, 'b'); pill(142, '棄牌', CB.discard.length, 'gray'); if (CB.wdq.length) { cbox(g, 210, CTRL - 15, 46, 26, 12, 'o', 3, 2.5); stext(g, `停藥${CB.wdq.length}`, 233, CTRL - 2, 11, '#fff', 3.5); }
-  if (CB.obj) { const ok = objLive(); const O = CORE.OBJ[CB.obj], tx = `目標：${O.d}`; g.save(); g.font = `900 11px ${F}`; const w = g.measureText(tx).width + 22; cbox(g, CW - w - 8, 7, w, 22, 11, ok === true ? 'g' : ok === false ? 'gray' : 'w', 3, 2.5); if (ok === true || ok === false) stext(g, tx, CW - w / 2 - 8, 17.5, 11, '#fff', 3.5); else { g.fillStyle = K; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(tx, CW - w / 2 - 8, 18.5); } g.restore(); }
+  if (CB.obj && !(DRAG && DRAG.on)) { const ok = objLive(); const O = CORE.OBJ[CB.obj], tx = `目標：${O.d}`; g.save(); g.font = `900 11px ${F}`; const w = g.measureText(tx).width + 22; cbox(g, CW - w - 8, 7, w, 22, 11, ok === true ? 'g' : ok === false ? 'gray' : 'w', 3, 2.5); if (ok === true || ok === false) stext(g, tx, CW - w / 2 - 8, 17.5, 11, '#fff', 3.5); else { g.fillStyle = K; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(tx, CW - w / 2 - 8, 18.5); } g.restore(); }
   const canEnd = CB.phase !== 'enemy' && !CB.over, armed = ENDARM && CLK - ENDARM < 2.5; g.save(); g.translate(321 + (armed ? Math.sin((CLK - ENDARM) * 46) * 4 * Math.max(0, 1 - (CLK - ENDARM) * 2.5) : 0), CTRL); cbox(g, -59, -25, 118, 44, 18, !canEnd ? 'gray' : armed ? 'o' : 'g', 5, 3.5);
   if (armed) { stext(g, `還有 ${CB.p.energy} 點預算`, 0, -11, 12, '#fff', 4); stext(g, '再按一次結束', 0, 6, 12, '#fff', 4); } else stext(g, CB.phase === 'enemy' ? '敵人行動中' : '結束回合', 0, -3, 17, '#fff', 5.5); g.restore();
   // 手牌
@@ -4941,8 +4999,8 @@ function drawBattle(dt) {
   { const f = HAND.find(h => h.focus); if (f) { const ok = CORE.canPlay(CB, f.c) && CB.phase !== 'enemy'; g.save(); g.fillStyle = 'rgba(255,216,77,.35)'; T.circ(g, f.x, CTRL - 40, 96); g.fill(); g.restore(); drawCardAt(f.c, Math.max(92, Math.min(CW - 92, f.x)), CTRL - 40, 0.9, 0, CLK + f.i * 0.7, !ok); }
     if (DRAG && DRAG.on) { const d = HAND.find(h => h.c.k === DRAG.k); if (d) { if (d.aim) aimArrow(d); drawCardAt(d.c, d.x, d.y - (DRAG.y < PANEL ? 30 : 0), DRAG.y < PANEL ? (d.aim ? 0.52 : 0.46) : d.s, 0, CLK, false); } } }
   for (const [tx, ty, pr, ef] of PTAGS) { if (pr.d > 0 || ef) predTag(tx, ty, pr); if (ef) effChip(tx, ty - 28, ef === 'good'); }
-  { const done = new Set(); for (const [, pu] of CHN) { if (done.has(pu)) continue; done.add(pu); const e = CB.enemies.find(x => x.uid === pu), pb = ENPOS[pu]; if (!e || !pb) continue; const my = Math.max(70, pb.y - (DART.EH[CORE.ENEMIES[e.id].art] || 120) * pb.s - 18) - 36, mx = Math.max(96, Math.min(CW - 96, pb.x)); g.save(); g.font = `900 12px ${F}`; const t = '傳播中：每次行動 +1 感染', w = g.measureText(t).width + 24; cbox(g, mx - w / 2, my - 13, w, 26, 13, 'r', 3, 2.5); stext(g, t, mx, my - 1, 12, '#fff', 4); g.restore(); } }
-  if (DRAG && DRAG.on && DRAG.y < PANEL) { g.save(); g.font = `900 13px ${F}`; g.textAlign = 'center'; const t = needTarget(DRAG.k) && CORE.allE(CB).length > 1 ? (enemyAt(DRAG.x, DRAG.y) ? '放開就打出' : '拖到要對付的敵人身上') : '放開就打出'; T.rr(g, CW / 2 - 90, 70, 180, 28, 14); T.fs(g, '#FFFFFF', 3); g.fillStyle = K; g.fillText(t, CW / 2, 89); g.restore(); }
+  { const done = new Set(); for (const [, pu] of CHN) { if (DRAG && DRAG.on) break; if (done.has(pu)) continue; done.add(pu); const e = CB.enemies.find(x => x.uid === pu), pb = ENPOS[pu]; if (!e || !pb) continue; const my = Math.max(70, pb.y - (DART.EH[CORE.ENEMIES[e.id].art] || 120) * pb.s - 18) - 36, mx = Math.max(96, Math.min(CW - 96, pb.x)); g.save(); g.font = `900 12px ${F}`; const t = '傳播中：每次行動 +1 感染', w = g.measureText(t).width + 24; cbox(g, mx - w / 2, my - 13, w, 26, 13, 'r', 3, 2.5); stext(g, t, mx, my - 1, 12, '#fff', 4); g.restore(); } }
+  if (DRAG && DRAG.on && DRAG.y < PANEL) { g.save(); g.font = `900 13px ${F}`; g.textAlign = 'center'; const t = (needTarget(DRAG.k) && CORE.allE(CB).length > 1 ? (enemyAt(DRAG.x, DRAG.y) ? '放開就打出' : '拖到要對付的敵人身上') : '放開就打出') + '・拖回下方取消'; g.font = `900 12.5px ${F}`; const hw = Math.max(150, g.measureText(t).width + 32); T.rr(g, CW / 2 - hw / 2, 8, hw, 26, 13); T.fs(g, 'rgba(255,255,255,.96)', 3); g.fillStyle = K; g.textBaseline = 'middle'; g.fillText(t, CW / 2, 21.5); g.restore(); }
   // 選目標模式
   if (TGT) { const c = CB.hand.find(x => x.k === TGT); if (!c) TGT = null; else { g.save(); T.rr(g, 14, 58, CW - 28, 50, 20); T.fs(g, '#FFFFFF', 4); g.drawImage(cardCanvas(c, 0.78), 22, 62, 30, 43.5); g.fillStyle = K; g.font = `900 15px ${F}`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(`「${CORE.CARDS[c.id].n}」要對付誰？`, 60, 76); g.font = `700 12px ${F}`; g.fillStyle = '#6B6058'; g.fillText('點一個發亮的敵人', 60, 94);
     T.rr(g, CW - 92, 68, 66, 30, 15); T.fs(g, '#E6E1D8', 3); g.fillStyle = K; g.font = `900 13px ${F}`; g.textAlign = 'center'; g.fillText('取消', CW - 59, 84); g.restore(); } }
@@ -5011,7 +5069,7 @@ const needTarget = k => { const c = CB && CB.hand.find(x => x.k === k); return !
 function posOf(who) { if (who === 'p') return { x: PP.x, y: PP.y - 10 }; const p = ENPOS[who]; if (!p) return { x: 260, y: 220 }; const e = CB.enemies.find(x => x.uid === who), eh = e ? (DART.EH[CORE.ENEMIES[e.id].art] || 120) : 120; return { x: p.x, y: p.y - eh * p.s * 0.5 }; }
 function consumeFx() {
   for (const f of CB.fx) {
-    if (f.k === 'hit') { const p = posOf(f.who); if (f.n > 0) { const en = CB && CB.enemies.find(e => e.uid === f.who), mul = en && CB.cur && !f.st ? CORE.effMul(CB.cur, en) : 1; FX.push({ k: 'num', pow: !f.st, tag: mul > 1 ? `對症 ×${mul}` : mul < 1 ? '效果減半' : '', txt: `-${f.n}${f.n >= 15 ? '!' : ''}`, x: p.x + (Math.random() - 0.5) * 20, y: p.y, col: f.st === 'infect' ? '#B7E38A' : f.n >= 15 ? '#FFE14D' : '#FF7A6B', t: 0, d: 1.0, big: f.n >= 15 }); FX.push({ k: 'burst', x: p.x, y: p.y, col: f.st === 'infect' ? '#9AD86A' : '#FFC93A', t: 0, d: 0.4 }); } else if (f.b) FX.push({ k: 'num', txt: '擋下', x: p.x, y: p.y, col: '#9CD5F5', t: 0, d: 0.7 });
+    if (f.k === 'hit') { const p = posOf(f.who); if (f.n > 0) { const en = CB && CB.enemies.find(e => e.uid === f.who), mul = !f.st && f.em ? f.em : 1; FX.push({ k: 'num', pow: !f.st, tag: mul > 1 ? `對症 ×${mul}` : mul < 1 ? '效果減半' : '', txt: `-${f.n}${f.n >= 15 ? '!' : ''}`, x: p.x + (Math.random() - 0.5) * 20, y: p.y, col: f.st === 'infect' ? '#B7E38A' : f.n >= 15 ? '#FFE14D' : '#FF7A6B', t: 0, d: 1.0, big: f.n >= 15 }); FX.push({ k: 'burst', x: p.x, y: p.y, col: f.st === 'infect' ? '#9AD86A' : '#FFC93A', t: 0, d: 0.4 }); } else if (f.b) FX.push({ k: 'num', txt: '擋下', x: p.x, y: p.y, col: '#9CD5F5', t: 0, d: 0.7 });
       if (f.who === 'p') { if (f.n > 0) { PP.hit = 1; PP.emo = { k: 'hurt', t: CLK }; SHAKE = Math.min(1, f.n / 12); sfx('hurt'); buzz(40); } else sfx('block'); } else { const e = ENPOS[f.who]; if (e) e.hit = 1; sfx('hit'); const en = CB.enemies.find(x => x.uid === f.who); if (en && en.hp <= 0 && !en.kfx) { en.kfx = 1; PP.emo = { k: 'happy', t: CLK }; FX.push({ k: 'confetti', x: p.x, y: p.y, t: 0, d: 1.2, seed: Math.random() * 6 }); buzz(25); } } }
     else if (f.k === 'hurt') { FX.push({ k: 'num', txt: `-${f.n}`, x: PP.x, y: PP.y - 20, col: f.st === 'infect' ? '#B7E38A' : '#FF7A6B', t: 0, d: 0.9 }); if (PROG.set.anim) FX.push({ k: 'rflash', t: 0, d: 0.5, inf: f.st === 'infect' }); PP.hit = 1; sfx('hurt'); }
     else if (f.k === 'block' && f.who === 'p') { FX.push({ k: 'ring', x: PP.x - 72, y: PP.y + 62, col: '#5BB0E8', t: 0, d: 0.5 }); FX.push({ k: 'num', txt: `+${f.n}`, x: PP.x - 72, y: PP.y + 44, col: '#9CD5F5', t: 0, d: 0.8 }); sfx('block'); }
@@ -5195,9 +5253,9 @@ function fillAlbum() { const box = $('#album'), tab = CTX.albumTab || 'ach';
     document.querySelectorAll('[data-cbart]').forEach(el => el.appendChild(artCanvas(60, 84, g2 => drawCardBack(g2, 60, 84, el.dataset.cbart))));
     document.querySelectorAll('[data-thart]').forEach(el => { const th = THEMES[el.dataset.thart]; el.appendChild(artCanvas(120, 70, g2 => { sceneBg(g2, 120, 70, { sky: th.sky || '#CFEAF7', hill: th.hill || '#A6D86B', ground: th.gr || '#8FCB5A', gy: 44 }); if (th.stars) for (let i = 0; i < 8; i++) T.star(g2, 10 + i * 14, 8 + (i % 3) * 8, 3, '#FFF6C0', 1.2); if (th.petals) for (let i = 0; i < 8; i++) { g2.fillStyle = '#F7A6C2'; T.ell(g2, 8 + i * 15, 10 + (i % 3) * 9, 3, 2, i); g2.fill(); } })); }); return; }
   if (tab === 'cards') { const ids = allCardIds(), n = ids.filter(k => PROG.got[k]).length; box.innerHTML = `${collBar('卡牌收集', n, ids.length)}<p class="sub">加入過牌組就算收集</p><div class="grid" id="agrid"></div>`; const gr = $('#agrid'), mk = id => { const el = cardEl({ id, up: 0 }, 0.42, PROG.got[id] ? { zoom: id } : ''); if (!PROG.got[id]) el.classList.add('locked'); gr.appendChild(el); }; let i = 0; const step = () => { if (!gr.isConnected) return; const t0 = performance.now(); while (i < ids.length && (performance.now() - t0 < 12 || i < 6)) mk(ids[i++]); if (i < ids.length) requestAnimationFrame(step); }; step(); return; }
-  const foes = Object.keys(CORE.ENEMIES); box.innerHTML = `${collBar('敵人圖鑑', foes.filter(k => PROG.killed[k]).length, foes.length)}<p class="sub">點一下看介紹</p><div id="foes"></div>`; const fb = $('#foes');
+  FOEQ29.length = 0; const foes = Object.keys(CORE.ENEMIES); box.innerHTML = `${collBar('敵人圖鑑', foes.filter(k => PROG.killed[k]).length, foes.length)}<p class="sub">點一下看介紹</p><div id="foes"></div>`; const fb = $('#foes');
   for (const [lab, ids] of FOE_GROUPS) { const h = document.createElement('h3'); h.className = 'sec'; h.textContent = lab; fb.appendChild(h); const gr = document.createElement('div'); gr.className = 'foes'; fb.appendChild(gr);
-    ids.forEach(k => { const E = CORE.ENEMIES[k], d = document.createElement('button'); d.className = 'foe' + (PROG.killed[k] ? '' : ' locked') + (E.boss ? ' boss' : E.elite ? ' elite' : ''); d.dataset.foe = k; d.appendChild(artCanvas(80, 80, g2 => { g2.save(); if (!PROG.killed[k]) g2.filter = 'brightness(0) opacity(.25)'; const eh = DART.EH[E.art] || 120; DART.ENEMY[E.art](g2, 40, 74, Math.min(0.5, 64 / eh), 0.5); g2.restore(); })); const b = document.createElement('b'); b.textContent = PROG.killed[k] ? E.n : '？？？'; d.appendChild(b); gr.appendChild(d); }); } }
+    ids.forEach(k => { const E = CORE.ENEMIES[k], d = document.createElement('button'); d.className = 'foe' + (PROG.killed[k] ? '' : ' locked') + (E.boss ? ' boss' : E.elite ? ' elite' : ''); d.dataset.foe = k; { const fn = g2 => { g2.save(); if (!PROG.killed[k]) g2.filter = 'brightness(0) opacity(.25)'; const eh = DART.EH[E.art] || 120; DART.ENEMY[E.art](g2, 40, 74, Math.min(0.5, 64 / eh), 0.5); g2.restore(); }, ph = artCanvas(80, 80, () => {}); d.appendChild(ph); FOEQ29.push([ph, fn]); } const b = document.createElement('b'); b.textContent = PROG.killed[k] ? E.n : '？？？'; d.appendChild(b); gr.appendChild(d); }); } drainFoe29(); }
 /* ── 繪製 DOM ── */
 function render() {
   const m = $('#main'); $('#title').textContent = SCREEN === 'home' ? '畜牧防線' : '防疫牌局'; LIVE.clear();
@@ -5253,7 +5311,8 @@ function settingsHTML() { const S = PROG.set, seg = (k, opts) => `<div class="se
   <div class="srow"><b>手牌排序</b>${seg('sort', [[1, '依類型'], [0, '依抽牌']])}</div><p class="hint">依類型：攻擊、防護、技能、設備依序排，同類再依費用。</p>
   <div class="srow"><b>敵人回合</b>${seg('spd', [[1, '一般'], [2, '2 倍速']])}</div>
   <div class="sbtns"><button class="btn" data-act="retut">重看新手教學</button><button class="btn danger" data-act="reset">重置所有進度</button></div>
-  <button class="btn go" data-close>完成</button></div>`; }
+  <button class="btn go" data-close>完成</button>
+  <p class="copyr">© 2026 畜牧防線工作室・保留所有權利</p></div>`; }
 function openSettings() { modal(settingsHTML()); }
 document.addEventListener('input', e => { if (e.target.id === 'vol') { PROG.set.vol = +e.target.value; PROG.snd = PROG.set.vol > 0 ? 1 : 0; saveProg(); } });
 document.addEventListener('change', e => { if (e.target.id === 'vol') sfx('tap'); });
