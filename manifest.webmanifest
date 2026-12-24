@@ -1,7 +1,7 @@
 {
   "name": "畜牧防線：防疫牌局",
   "short_name": "防疫牌局",
-  "description": "防疫主題卡牌冒險：用防疫措施組出牌組，養豬、肉雞、蛋雞、乳牛四位場長守住三個季節。",
+  "description": "防疫主題卡牌冒險：用防疫措施組出牌組，豬、肉雞、蛋雞、乳牛、鴨五位場長守住三個季節。",
   "lang": "zh-Hant",
   "start_url": "./",
   "scope": "./",
@@ -10,7 +10,29 @@
   "background_color": "#8FD3F5",
   "theme_color": "#8FD3F5",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

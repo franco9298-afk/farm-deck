@@ -13,6 +13,15 @@
 <meta name="theme-color" content="#8FD3F5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-startup-image" href="splash-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -399,6 +408,55 @@ section.page>.btn+.btn,section.page>.btn+.retry15,section.page.end>.btn+.btn{mar
 #modal .card p.copyr,.copyr{text-align:center!important;color:var(--ink-soft,#8792a6);font-size:11px;margin:12px 0 2px;letter-spacing:.3px}
 
 html body .btn.danger{color:#fff!important;text-shadow:0 2.5px 0 var(--ts),1.6px 0 0 var(--ts),-1.6px 0 0 var(--ts),0 1.6px 0 var(--ts),0 -1.6px 0 var(--ts),1.2px 1.2px 0 var(--ts),-1.2px 1.2px 0 var(--ts),1.2px -1.2px 0 var(--ts),-1.2px -1.2px 0 var(--ts)!important}
+
+/* v30 戰鬥評價星等 */
+.star30{margin:6px auto 10px;max-width:420px;background:linear-gradient(180deg,#FFFDF5,#FFF1CC);border-radius:20px;padding:10px 14px 10px;box-shadow:0 4px 0 var(--rim0,#D9B56A),0 8px 18px rgba(120,80,20,.12)}
+.st30r{display:flex;justify-content:center;gap:10px;margin:2px 0 6px}
+.st30{width:42px;height:42px;display:block;background:no-repeat center/contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3l6.2 13.1 14.3 1.8-10.5 9.9 2.7 14.2L24 35l-12.7 7 2.7-14.2L3.5 17.9l14.3-1.8z' fill='%23E4DCCB' stroke='%23C4B89F' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.st30.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FFF3A6'/%3E%3Cstop offset='.55' stop-color='%23FFC93C'/%3E%3Cstop offset='1' stop-color='%23F29A16'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M24 3l6.2 13.1 14.3 1.8-10.5 9.9 2.7 14.2L24 35l-12.7 7 2.7-14.2L3.5 17.9l14.3-1.8z' fill='url(%23a)' stroke='%23C9760E' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M17 14l3-5' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E");animation:st30pop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes st30pop{0%{transform:scale(.2) rotate(-40deg);opacity:0}100%{transform:none;opacity:1}}
+.star30 ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.star30 li{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13.5px;color:#8A7F70;padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.7)}
+.star30 li::before{content:'';width:18px;height:18px;margin-right:8px;flex:none;border-radius:50%;background:#E4DCCB}
+.star30 li.ok{color:#2F6B2A}.star30 li.ok::before{background:#5BBF4A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.star30 li span{margin-left:auto;font-size:12px;color:#8A7F70}
+.st30b{margin:7px 0 0;text-align:center;font-weight:900;color:#B86E00;font-size:13.5px}.st30h{margin:7px 0 0;text-align:center;font-size:12px;color:#8A7F70;font-weight:700}
+
+/* v30 疫情擴散時鐘 */
+.sp30w{display:flex;align-items:center;gap:10px;background:#FFF4E6;border:3px solid var(--rim0);border-radius:14px;padding:7px 12px;margin:0 2px 8px;text-align:left;line-height:1.4}
+.sp30w b{display:block;color:#C0392B;font-size:13.5px}.sp30w small{display:block;font-size:12px;color:#6B5E4E;font-weight:700}
+.sp30d{display:flex;gap:4px;flex:none}.sp30d i{width:14px;height:14px;border-radius:50%;background:#EADFCF;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}.sp30d i.on{background:radial-gradient(circle at 35% 30%,#FF9A8A,#E2453A);box-shadow:0 0 0 2px #FFD2CB}
+.sp30p{margin-top:6px;font-size:12px;line-height:1.45;padding:5px 9px;border-radius:10px;background:#FFF1DE;color:#6B5E4E;font-weight:700;text-align:left}.sp30p b{color:#C0392B;margin-right:5px}.sp30p.warn{background:#FFE0DA}.sp30p.bad{background:#FFE0DA}
+
+/* v31 觸控回饋：統一按下感（iPhone 也有效）＋平順回彈 */
+button,.btn,.mode,.tab,.foe,.ib,.th,.tal,.chc,.asc,.rwi,.big,.qz25a,.hgc{transition:transform .12s cubic-bezier(.3,1.4,.6,1),filter .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
+.prs31:not(:disabled){transform:translateY(3px) scale(.985)!important;filter:brightness(.95) saturate(1.05)!important;transition-duration:.05s!important}
+.cardw.prs31{transform:scale(.96)!important}
+.foe.prs31,.hgc.prs31{transform:scale(.95)!important}
+
+/* v31 中文排版：避頭尾、不留孤字、數字等寬、中英間距 */
+body{line-break:strict;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;text-autospace:normal}
+body *{text-wrap:pretty}
+h1,h2,h3,.mode b,.btn,.st30b,.st30h{text-wrap:balance}
+
+/* v31 轉場 */
+#main.tr31r{animation:tr31r .3s cubic-bezier(.2,.9,.3,1) both}#main.tr31l{animation:tr31l .3s cubic-bezier(.2,.9,.3,1) both}#main.tr31p{animation:enter .3s cubic-bezier(.2,1.25,.4,1) both}#main.tr31b{animation:tr31b .42s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tr31r{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes tr31l{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes tr31b{from{opacity:.2;transform:scale(1.05)}to{opacity:1;transform:none}}
+#tr31{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0}
+#tr31.in{background:radial-gradient(circle at 50% 42%,rgba(20,12,38,.0) 0%,rgba(20,12,38,.85) 60%,#140C26 100%);animation:tr31o .5s ease-out both}
+#tr31.out{background:radial-gradient(circle at 50% 50%,rgba(255,250,235,.85),rgba(255,244,214,.95));animation:tr31o .38s ease-out both}
+@keyframes tr31o{from{opacity:1}to{opacity:0}}
+
+/* v31 開場畫面 */
+#splash.sp31{gap:0;justify-content:flex-start;background:#4FA6E3}
+#splash.sp31 canvas.sp31c{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none;width:100%;height:100%}
+.sp31u{position:absolute;left:0;right:0;bottom:calc(18% + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:12px}
+.sp31b{width:min(62vw,260px);height:14px;border-radius:7px;background:rgba(16,40,72,.25);box-shadow:inset 0 2px 0 rgba(0,0,0,.15),0 2px 0 rgba(255,255,255,.35);overflow:hidden}
+.sp31b i{display:block;height:100%;width:8%;border-radius:7px;background:linear-gradient(180deg,#FFF3A0,#FFC93C 55%,#F29A16);box-shadow:inset 0 -2px 0 rgba(150,80,0,.35);transition:width .18s ease-out}
+#splash .sp31t{margin:0;font-size:16px;animation:none}#splash .sp31t.rdy{animation:blink 1.2s infinite}
+.sp31v{position:absolute;bottom:calc(-12vh + 6px);color:rgba(255,255,255,.75);font-size:11px;font-weight:700}
 </style>
 </head>
 <body>
@@ -1419,6 +1477,10 @@ const CORE = (() => {
   const describe = (c, run) => { const D = CARDS[c.id], L = D.d(c).slice(); if (D.wd) L.push(`{停藥 ${D.wd} 回合}才能再用`); const rs = run && run.resist && run.resist[c.id]; if (D.wd && rs) L.push(`{抗藥性 ${rs}}：傷害 −${Math.round(Math.min(0.6, 0.15 * rs) * 100)}%`); return L; };
   function mergeable(run) { const cnt = {}; run.deck.forEach(c => { if (!c.m && !['curse', 'status'].includes(CARDS[c.id].t)) cnt[c.id] = (cnt[c.id] || 0) + 1; }); return Object.keys(cnt).filter(k => cnt[k] >= 2); }
   function merge(run, id) { const idx = run.deck.map((c, i) => [c, i]).filter(([c]) => c.id === id && !c.m).map(([, i]) => i); if (idx.length < 2) return false; run.deck.splice(idx[1], 1); run.deck.splice(idx[0], 1); run.deck.push({ id, up: 1, m: 1 }); run.stats.merge = (run.stats.merge || 0) + 1; return true; }
+  function spreadTick(run, k) { if (!k || k === 'boss' || !run.map || !run.map.nodes[k]) return null; if (!run.sp30 || run.sp30.act !== run.act) run.sp30 = { act: run.act, c: 0, up: [] }; const n = run.map.nodes[k]; if (!['rest', 'shop', 'event'].includes(n.k) || n.sp30v) return null; n.sp30v = 1; run.sp30.c++; if (run.sp30.c % 2) return null;
+    const M = run.map, down = new Set(), q = [k]; while (q.length) { const a = q.shift(); for (const e of M.edges) { const [x, y] = e.split('>'); if (x === a && !down.has(y)) { down.add(y); q.push(y); } } }
+    let cand = [...down].filter(x => M.nodes[x] && M.nodes[x].k === 'battle' && M.nodes[x].row > n.row + 1); if (!cand.length) cand = Object.keys(M.nodes).filter(x => M.nodes[x].k === 'battle' && M.nodes[x].row > n.row + 1 && !(run.visited || []).includes(x)); if (!cand.length) return null; cand.sort((a, b) => M.nodes[a].row - M.nodes[b].row || (a < b ? -1 : 1)); const minR = M.nodes[cand[0]].row, pool = cand.filter(x => M.nodes[x].row === minR), r = rng(run.seed + run.act * 53 + run.sp30.c * 7), pk = pool[Math.floor(r() * pool.length)];
+    M.nodes[pk].k = 'elite'; M.nodes[pk].sp30 = 1; run.sp30.up.push(pk); return pk; }
   function obCheck(run) { if (run.ob && run.ob.st === 'on' && run.pos && run.pos !== 'boss' && run.map.nodes[run.pos] && run.map.nodes[run.pos].row > 4) { run.ob.st = 'spread'; return true; } if (run.ob && run.ob.st === 'on' && run.pos === 'boss') run.ob.st = 'spread'; return false; }
   const BLESS = { rare: { n: '珍稀良方', d: '獲得 1 張隨機稀有牌' }, gold: { n: '防疫補助', d: '防疫基金 +70' }, trim: { n: '精簡起始牌組', d: '從牌組移除 1 張牌' }, hp: { n: '強健體魄', d: '健康上限 +8' }, relic: { n: '贈品設備', d: '獲得 1 個隨機設備' }, up2: { n: '研習證書', d: '隨機升級 2 張牌' }, loan: { n: '高風險貸款', d: '防疫基金 +150，但牌組多 1 張詛咒' } };
   function blessOpts(run) { const r = rng(run.seed * 5 + 77), ks = Object.keys(BLESS), out = []; while (out.length < 3) { const k = ks[Math.floor(r() * ks.length)]; if (!out.includes(k)) out.push(k); } return out; }
@@ -1427,7 +1489,7 @@ const CORE = (() => {
     if (k === 'up2') { const L = shuffle(r, run.deck.map((c, i) => i).filter(i => !run.deck[i].up && !['curse', 'status'].includes(CARDS[run.deck[i].id].t))).slice(0, 2); L.forEach(i => { run.deck[i].up = 1; log.push(`升級「${CARDS[run.deck[i].id].n}」`); }); }
     if (k === 'loan') { run.gold += 150; const cs = Object.keys(CARDS).filter(id => CARDS[id].t === 'curse' && !['deadsale', 'deadbird', 'deadcow', 'cheapcow'].includes(id)); const id = pick(r, cs); run.deck.push({ id, up: 0 }); log.push(`防疫基金 +150，加入詛咒「${CARDS[id].n}」`); } return log; }
   const COMBOS = [['先清潔，再消毒', '先打清潔牌，再打消毒牌'], ['先診斷，再處置', '先用診斷牌，再打清除牌'], ['生物安全三道防線', '依序打出消毒池、淋浴，再接一張消毒牌'], ['病媒圍堵三連', '同一回合連續打出 3 張病媒防治牌'], ['消毒接力', '連續打出 2 張不同的消毒牌'], ['全面防疫', '同一回合打出攻擊、防護、技能、設備各 1 張']];
-  return { draw, SYN, synApply, BLESS, blessOpts, applyBless, BVAR, ARCH, ARCH_REC, archOf, archCount, archLv, isSimple, COMBOS, setWR, ULTS, useUlt, explainHit, cardChoices, NEWC, byR, SEASONS, seasonOf, AFFIX, BASE, HELPERS, STORY, FLAG, reveal, PATHO, VECT, COUNTER, LINK, effMul, effOf, kindOf, chains, carriers, rng, CHARS, MODS, ASC, TALENTS, OBJ, MECH, CH_ORDER, makeCode, parseCode, mergeable, merge, obCheck, dailyOpts, score, encOf, CARDS, STARTER, ENEMIES, ENC, RELICS, EVENTS, RED_EVENTS, makeMap, newRun, reachable, startCombat, play, endTurn, enemyStep, canPlay, costOf, allE, intentDmg, previewDmg, finishCombat, addRelic, shopStock, encounter, nextEvent, applyEvent, advanceAct, describe, byR, hasR, cardChoices, v };
+  return { spreadTick, draw, SYN, synApply, BLESS, blessOpts, applyBless, BVAR, ARCH, ARCH_REC, archOf, archCount, archLv, isSimple, COMBOS, setWR, ULTS, useUlt, explainHit, cardChoices, NEWC, byR, SEASONS, seasonOf, AFFIX, BASE, HELPERS, STORY, FLAG, reveal, PATHO, VECT, COUNTER, LINK, effMul, effOf, kindOf, chains, carriers, rng, CHARS, MODS, ASC, TALENTS, OBJ, MECH, CH_ORDER, makeCode, parseCode, mergeable, merge, obCheck, dailyOpts, score, encOf, CARDS, STARTER, ENEMIES, ENC, RELICS, EVENTS, RED_EVENTS, makeMap, newRun, reachable, startCombat, play, endTurn, enemyStep, canPlay, costOf, allE, intentDmg, previewDmg, finishCombat, addRelic, shopStock, encounter, nextEvent, applyEvent, advanceAct, describe, byR, hasR, cardChoices, v };
 })();
 if (typeof module !== 'undefined') module.exports = CORE;
 
@@ -2133,7 +2195,7 @@ function battleTip() { if (!CB || CB.over || CB.phase === 'enemy') return null; 
   if (CB.p.turnPlayed > 0 && CB.p.energy > 0 && H.some(P)) return { lv: 0, txt: `還有 ${CB.p.energy} 點預算，手上還有牌打得出來。` };
   if (H.length >= 8) return { lv: 0, txt: '手牌很多時，點「棄牌」旁的「展開」可以看全部手牌。' };
   return null; }
-function wrapText(g, t, w) { const out = []; let line = ''; for (const ch of t) { if (g.measureText(line + ch).width > w && line) { if ('，、。！？）」'.includes(ch)) { line += ch; out.push(line); line = ''; continue; } out.push(line); line = ch; } else line += ch; } if (line) out.push(line); return out; }
+function wrapText(g, t, w) { return wrapCJK31(g, t, w); }
 function drawTip() { if (!CB) { TIP.box = TIP.bulb = null; return; } if (TIP.turn !== CB.turn) { TIP.turn = CB.turn; TIP.seen.clear(); }
   const t = battleTip(); if (t && autoTip(t) && t.txt !== TIP.txt && !TIP.seen.has(t.txt) && CLK - TIP.shownAt > 2.5) { TIP.txt = t.txt; TIP.lvl = t.lv; TIP.shownAt = CLK; TIP.until = CLK + (t.lv === 2 ? 9 : 6.5); TIP.seen.add(t.txt); }
   if (!t && TIP.until > CLK && TIP.lvl < 2) TIP.until = Math.min(TIP.until, CLK + 0.4);
@@ -2273,9 +2335,9 @@ function songKey() { if (SCREEN === 'battle' && CB) return CB.kind === 'boss' ||
 function ensureMusic() { if (!AC || MUS.timer) return; MUS.bus = AC.createGain(); MUS.bus.connect(AC.destination); MUS.timer = setInterval(musicTick, 90); }
 function musicTick() { if (!AC || !MUS.bus) return; const on = PROG.snd && (PROG.set.mus ?? 0.5) > 0 && !document.hidden; MUS.bus.gain.setTargetAtTime(on ? 0.55 * (PROG.set.mus ?? 0.5) * (PROG.set.vol ?? 0.8) : 0, AC.currentTime, 0.3); if (!on) { MUS.next = 0; return; }
   const k = songKey(); if (k !== MUS.key) { MUS.key = k; MUS.step = 0; MUS.next = AC.currentTime + 0.25; } const S = SONGS[k], dur = 60 / S.bpm / 2; if (MUS.next < AC.currentTime) MUS.next = AC.currentTime + 0.05;
-  while (MUS.next < AC.currentTime + 0.35) { const i = MUS.step % S.mel.length, deg = S.mel[i], t = MUS.next; if (deg >= 0) { const oc = Math.floor(deg / S.scale.length), n = S.root + S.scale[deg % S.scale.length] + 12 * oc; tone(midi(n), t, dur * 1.6, k === 'boss' ? 'square' : 'triangle', k === 'boss' ? 0.035 : 0.05, MUS.bus); }
+  while (MUS.next < AC.currentTime + 0.35) { const i = MUS.step % S.mel.length, deg = S.mel[i], t = MUS.next; if (deg >= 0) { const oc = Math.floor(deg / S.scale.length), n = S.root + S.scale[deg % S.scale.length] + 12 * oc; const bz = /^(boss|elite|b_)/.test(k); tone(midi(n), t, dur * 1.6, bz ? 'square' : 'triangle', bz ? 0.035 : 0.05, MUS.bus); }
     if (i % 2 === 0) { const b = S.bass[(i / 2) % S.bass.length], bn = S.root - 24 + S.scale[b % S.scale.length]; tone(midi(bn), t, dur * 1.8, 'sine', 0.09, MUS.bus); }
-    if (k === 'boss' && i % 2 === 1) noise(t, 0.05, 0.03, 6000, MUS.bus); MUS.step++; MUS.next += dur; } }
+    if (/^(boss|elite|b_)/.test(k) && (i % 2 === 1 || /2$/.test(k))) noise(t, 0.05, /2$/.test(k) && i % 2 === 0 ? 0.045 : 0.03, /2$/.test(k) && i % 2 === 0 ? 1800 : 6000, MUS.bus); MUS.step++; MUS.next += dur; } }
 // ── 3. 戰鬥中途存檔 ──
 let SNAPK = '', SNAPT = 0;
 function snapBattle(force) { if (!CB || CB.over || !RUN || SCREEN !== 'battle' || BUSY || CB.phase === 'enemy') return; const key = [CB.turn, CB.hand.length, CB.p.energy, RUN.hp, CB.enemies.map(e => e.hp).join('.')].join('|'); if (!force && key === SNAPK) return; SNAPK = key;
@@ -2296,7 +2358,7 @@ function saveDialog() { const L = (() => { try { return JSON.parse(localStorage.
 // ── 5. 省電：閒置降速、省電模式 30fps ──
 let IDLE = 0; ['pointerdown', 'pointermove', 'keydown'].forEach(ev => document.addEventListener(ev, () => { IDLE = 0; }, { passive: true }));
 const _loop10 = loop; let ACC10 = 0, LTS10 = 0;
-loop = function (ts) { const dt = (ts - (LTS10 || ts)) / 1000; LTS10 = ts; IDLE += dt; const busy = SCREEN === 'battle' && (FX.length || DRAG || BUSY || HITSTOP > 0 || DUST.length); const fps = PROG.set.eco ? (busy ? 30 : 20) : (IDLE > 45 && !busy ? 30 : 60); ACC10 += dt; if (fps < 60 && ACC10 < 1 / fps - 0.004) { requestAnimationFrame(loop); return; } ACC10 = 0;
+loop = function (ts) { const dt = (ts - (LTS10 || ts)) / 1000; LTS10 = ts; IDLE += dt; const busy = SCREEN === 'battle' && (FX.length || DRAG || BUSY || HITSTOP > 0 || DUST.length); const fps = PROG.set.eco ? (busy ? 30 : 20) : (IDLE > 45 && !busy ? 30 : SCREEN === 'map' && !(window.LOWFX === 0 && (PROG.set.q31 ?? 0) === 1) ? 30 : 60); ACC10 += dt; if (fps < 60 && ACC10 < 1 / fps - 0.004) { requestAnimationFrame(loop); return; } ACC10 = 0;
   if (SCREEN === 'battle' && Math.floor(ts / 1500) !== SNAPT) { SNAPT = Math.floor(ts / 1500); snapBattle(); } _loop10(ts); };
 // ── 6. 系統逐步開放：第一次出現時的說明卡 ──
 const SYS = { hid: { t: '新系統：未知病原', d: '病原頭上出現「？」代表還沒確診，看不出弱點，傷害也打折。用「快篩」「採樣送檢」這類診斷牌揭露它，或等幾次行動後報告出爐。', i: 'skl' }, affix: { t: '新系統：突變', d: '重大疫病和頭目可能帶有突變，例如抗藥株、高傳播力。長按或點名牌可以看突變效果。', i: 'atk' }, resist: { t: '新系統：抗藥性', d: '同一種藥品卡用越多次，效果越差（每次 −15%）。輪流用不同的牌，或打「藥敏試驗」清除抗藥性。', i: 'pow' } };
@@ -2581,7 +2643,7 @@ const CROWN_SVG = '<svg viewBox="0 0 24 24"><path d="M3 18l-1-11 5.5 4.5L12 4l4.
 mapHTML = function () { const S = CORE.seasonOf(RUN), FL = Object.keys(RUN.flags || {}).filter(k => CORE.FLAG[k]), row = RUN.pos && RUN.pos !== 'boss' && RUN.map.nodes[RUN.pos] ? RUN.map.nodes[RUN.pos].row + 1 : 0, NR = RUN.map.rows || 7, left = NR - row;
   const [sn, sname] = S.n.split('・'); const act = RUN.act > 3 ? `無盡・第 ${RUN.act - 3} 週` : `第 ${RUN.act} 幕`;
   const trk = Array.from({ length: NR }, (_, i) => `<i class="${i < row ? 'on' : ''}${i === row ? ' nx' : ''}"></i>`).join('');
-  const ob = RUN.ob && RUN.ob.st === 'on' ? `<div class="obw ob-on"><b>鄰場爆發！</b>第 5 層之前走進任一個紅色「鄰場爆發」節點圍堵疫情，否則這一幕後面的敵人都會變強。</div>` : RUN.ob && RUN.ob.st === 'spread' ? `<div class="obw bad"><b>疫情擴散中</b>這一幕的一般敵人血量 +10%、力量 +1。</div>` : RUN.ob && RUN.ob.st === 'done' ? `<div class="obw ok"><b>鄰場疫情已圍堵</b>這一幕的敵人不會再變強。</div>` : '';
+  const ob = RUN.ob && RUN.ob.st === 'on' ? `<div class="obw ob-on"><b>鄰場爆發！</b>第 5 層之前走進任一個紅色「鄰場爆發」節點圍堵疫情，否則這一幕後面的敵人都會變強。</div>` : RUN.ob && RUN.ob.st === 'spread' ? `<div class="obw bad"><b>鄰場疫情擴散中</b>這一幕的一般敵人血量 +10%、力量 +1。</div>` : RUN.ob && RUN.ob.st === 'done' ? `<div class="obw ok"><b>鄰場疫情已圍堵</b>這一幕的敵人不會再變強。</div>` : '';
   return `${topbar()}<section class="mapw"><div class="mh s-${S.k}"><div class="mh-r1"><span class="mh-act">${act}</span><span class="mh-sea">${SEA_SVG[S.k] || ''}<b>${esc(sn)}</b><small>${esc(sname || '')}</small></span></div>
   <div class="mh-trk"><span class="mh-lb">進度</span><div class="mh-bar">${trk}<em>${CROWN_SVG}</em></div><span class="mh-left">離頭目 <b>${left}</b> 層</span></div>
   <div class="mh-mod"><span class="mh-mi">季節效果</span>${esc(S.d)}</div></div>
@@ -3313,7 +3375,7 @@ function ultCol() { return ULTC[RUN && RUN.ch] || ULTC.pig; }
 function fmtHit(S) { if (!S) return ''; const fin = S[S.length - 1][1]; return `${S[0][1]}` + S.slice(1).map(([a]) => ' ' + a.replace(' ', '')).join('') + (S.length > 1 ? ` ＝ ${fin}` : ''); }
 /* 事件 → 過場 */
 const _cfx11 = consumeFx; consumeFx = function () { const evs = CB ? CB.fx.slice() : []; _cfx11(); for (const f of evs) {
-  if (f.k === 'phase') { const e = CB.enemies.find(x => x.uid === f.who); SFX11.push({ k: 'phase', n: e ? e.n : '', who: f.who, t: 0, d: 2.0 }); SHAKE = 1; if (typeof HITSTOP !== 'undefined') HITSTOP = 0.25; sfx('lose'); buzz([60, 40, 90]); }
+  if (f.k === 'phase') { const e = CB.enemies.find(x => x.uid === f.who); SFX11.push({ k: 'phase', n: e ? e.n : '', id: e ? e.id : '', who: f.who, t: 0, d: 2.8 }); SHAKE = 1; if (typeof HITSTOP !== 'undefined') HITSTOP = 0.25; sfx('lose'); buzz([60, 40, 90]); }
   else if (f.k === 'ult') { SFX11.push({ k: 'ult', ch: f.ch, t: 0, d: 1.25 }); PP.emo = { k: 'happy', t: CLK }; sfx('buff'); buzz([30, 30, 60]); }
 } };
 function doUlt() { if (!CB || CB.over || CB.phase === 'enemy' || (CB.p.ult || 0) < 100) return; CORE.useUlt(CB); consumeFx(); afterAction(); try { if (typeof QEV !== 'undefined') QEV('ult'); } catch (_) {} }
@@ -4602,6 +4664,7 @@ function cw29(t, size = 11.5) { g.font = `900 ${size}px ${F}`; return g.measureT
 function flush29() {
   const L = { pred: LB29.pred, eff: LB29.eff, aim: LB29.aim }; LB29.pred = []; LB29.eff = []; LB29.aim = [];
   if (!CB || SCREEN !== 'battle' || !g) return;
+  try { if ((typeof FX12 !== 'undefined' && FX12.some(f => f.k === 'close' && f.t < f.d)) || (typeof SFX11 !== 'undefined' && SFX11.some(f => (f.k === 'phase' || f.k === 'ult') && f.t < f.d)) || (typeof CIN18 !== 'undefined' && CIN18)) return; } catch (_) {}
   const k = SC * DPR, occ = [], hit = (a, b) => a.x0 < b.x1 + 4 && a.x1 > b.x0 - 4 && a.y0 < b.y1 + 2 && a.y1 > b.y0 - 2;
   for (const e of CB.enemies) { try { const b = intentBox14(e); if (b) occ.push(b); } catch (_) {} }
   const alive = CB.enemies.filter(e => e.hp > 0 && ENPOS[e.uid]);
@@ -4623,6 +4686,266 @@ function flush29() {
   g.restore();
 }
 { const _db29e = drawBattle; drawBattle = function (dt) { _db29e(dt); try { flush29(); } catch (err) { LB29.pred = []; LB29.eff = []; LB29.aim = []; } try { if (DRAG && DRAG.on && CB && SCREEN === 'battle' && DRAG.y >= PANEL - 130) { const d = HAND.find(h => h.c.k === DRAG.k); if (d) { const k = SC * DPR; g.save(); g.setTransform(k, 0, 0, k, 0, 0); drawCardAt(d.c, d.x, d.y - (DRAG.y < PANEL ? 30 : 0), DRAG.y < PANEL ? (d.aim ? 0.52 : 0.46) : d.s, 0, CLK, false); g.restore(); } } } catch (_) {} }; }
+
+/* ══ v30：遊玩體驗升級 ══ */
+
+/* ── 1. 打擊手感分級 ── */
+let SLOW30 = 0; const RING30 = [];
+{ const _sfx30 = sfx; sfx = function (k) { const X = { eff30: [[880, 0.06, 'sine'], [1320, 0.09, 'sine'], [1760, 0.12, 'triangle']], ko30: [[220, 0.08, 'square'], [330, 0.08, 'triangle'], [660, 0.18, 'triangle']], big30: [[90, 0.16, 'sawtooth'], [140, 0.1, 'square']] }[k]; if (!X) return _sfx30(k); if (!PROG.snd) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); let t0 = AC.currentTime; for (const [f, d, ty] of X) { const o = AC.createOscillator(), gn = AC.createGain(); o.type = ty; o.frequency.value = f; gn.gain.setValueAtTime(0.0002 + 0.13 * (PROG.set.vol ?? 1), t0); gn.gain.exponentialRampToValueAtTime(0.001, t0 + d); o.connect(gn); gn.connect(AC.destination); o.start(t0); o.stop(t0 + d + 0.02); t0 += d * 0.8; } } catch (_) {} }; }
+{ const _cf30 = consumeFx; consumeFx = function () { try { if (CB) { const evs = CB.fx; let eff = 0, big = 0, ko = 0;
+      for (const f of evs) { if (f.k === 'hit' && f.who !== 'p' && f.n > 0 && !f.st) { const P = ENPOS[f.who]; if (f.n >= 15) { HITSTOP = Math.max(HITSTOP, 0.12); SHAKE = Math.max(SHAKE, 0.5); big = 1; } else if (f.n >= 6) { HITSTOP = Math.max(HITSTOP, 0.07); SHAKE = Math.max(SHAKE, 0.2); } else HITSTOP = Math.max(HITSTOP, 0.04);
+          if (f.eff) eff = 1; if (f.eff && P && PROG.set.anim && !LOWFX) { RING30.push({ x: P.x, y: P.y - (DART.EH[(CORE.ENEMIES[(CB.enemies.find(e => e.uid === f.who) || {}).id] || {}).art] || 120) * P.s * 0.45, t: 0, d: 0.55, c: PROG.set.hc ? '#3D8BFF' : '#5BD15B', r: 70 * P.s / 0.62 }); } }
+        if (f.k === 'die' && f.who !== 'p') { const P = ENPOS[f.who]; ko = 1; if (PROG.set.anim) { SLOW30 = 0.42; if (P && !LOWFX) RING30.push({ x: P.x, y: P.y - 50 * P.s / 0.62, t: 0, d: 0.7, c: '#FFFFFF', r: 110 * P.s / 0.62, ko: 1 }); } } }
+      if (ko) { sfx('ko30'); buzz(35); } else if (eff) { sfx('eff30'); buzz(18); } else if (big) { sfx('big30'); buzz(25); } } } catch (_) {} return _cf30(); }; }
+function drawRings30(dt) { if (!RING30.length) return; const k = SC * DPR; g.save(); g.setTransform(k, 0, 0, k, 0, 0);
+  for (let i = RING30.length - 1; i >= 0; i--) { const q = RING30[i]; q.t += dt; if (q.t >= q.d) { RING30.splice(i, 1); continue; } const p = q.t / q.d, e = 1 - Math.pow(1 - p, 3), a = 1 - p;
+    g.globalAlpha = a * 0.9; g.lineWidth = (q.ko ? 9 : 7) * a + 1.5; g.strokeStyle = q.c; g.beginPath(); g.arc(q.x, q.y, 12 + q.r * e, 0, Math.PI * 2); g.stroke();
+    g.globalAlpha = a * 0.55; g.lineWidth = 3 * a + 1; g.beginPath(); g.arc(q.x, q.y, 6 + q.r * 0.62 * e, 0, Math.PI * 2); g.stroke();
+    for (let j = 0; j < 10; j++) { const ang = j / 10 * Math.PI * 2 + (q.ko ? 0.3 : 0), r0 = 14 + q.r * e * 0.75, r1 = r0 + 16 * a + 6; g.globalAlpha = a; g.lineWidth = 3.2 * a + 0.8; g.beginPath(); g.moveTo(q.x + Math.cos(ang) * r0, q.y + Math.sin(ang) * r0); g.lineTo(q.x + Math.cos(ang) * r1, q.y + Math.sin(ang) * r1); g.stroke(); }
+    if (q.ko && p < 0.18) { g.globalAlpha = (0.18 - p) / 0.18 * 0.35; g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, CW, CH); } }
+  g.restore(); }
+{ const _db30 = drawBattle; drawBattle = function (dt) { let d2 = dt; if (SLOW30 > 0) { SLOW30 -= dt; d2 = dt * 0.35; } _db30(d2); try { drawRings30(dt); } catch (_) { RING30.length = 0; } }; }
+
+/* ── 2. 防誤觸結束回合：還有預算＋能出的牌時一律先提醒（設定可關） ── */
+endNudge = function () { return (PROG.set.endc ?? 1) !== 0 && CB && CB.p.energy > 0; };
+
+/* ── 3. 戰鬥評價星等：越快控制、損失越小，星越多；三星多拿金幣 ── */
+const PAR30 = { battle: 3, elite: 4, outbreak: 5, help: 4, boss: 6 }, BON30 = { battle: 6, elite: 10, outbreak: 10, help: 8, boss: 18 };
+{ const _be30 = battleEnd; battleEnd = function () { let st = null; try { if (CB && CB.over === 'win') { const kind = CB.kind, par = PAR30[kind] || 3, taken = CTX.b20 ? CTX.b20.taken : 0, cap = Math.round(RUN.maxHp * 0.15), fast = CB.turn <= par, safe = taken <= cap; st = { n: 1 + (fast ? 1 : 0) + (safe ? 1 : 0), par, turns: CB.turn, taken, cap, fast, safe, kind, bonus: 0 }; } } catch (_) { st = null; }
+    const r = _be30.apply(this, arguments);
+    try { if (st && CTX.reward && SCREEN === 'reward') { if (st.n === 3) { st.bonus = BON30[st.kind] || 6; RUN.gold += st.bonus; CTX.reward.gold += st.bonus; saveRun(); } PROG.st.star3 = (PROG.st.star3 || 0) + (st.n === 3 ? 1 : 0); saveProg(); CTX.star30 = st; render(); } else CTX.star30 = null; } catch (_) {} return r; }; }
+function star30HTML() { const S = CTX.star30; if (!S) return ''; const star = i => `<i class="st30${i < S.n ? ' on' : ''}" style="animation-delay:${0.15 + i * 0.18}s"></i>`;
+  return `<div class="star30"><div class="st30r">${star(0)}${star(1)}${star(2)}</div><ul><li class="${S.fast ? 'ok' : ''}">${S.par} 回合內控制疫情<span>${S.turns} 回合</span></li><li class="${S.safe ? 'ok' : ''}">健康損失不超過 ${S.cap}<span>損失 ${S.taken}</span></li></ul>${S.bonus ? `<p class="st30b">三星評價：金幣 +${S.bonus}（已加入獎勵）</p>` : `<p class="st30h">越快控制、損失越小，就能拿三星加碼金幣。</p>`}</div>`; }
+function ins30() { if (SCREEN === 'reward' && CTX.star30 && !document.querySelector('.star30')) { const anchor = document.querySelector('.sum20') || document.querySelector('#main .page h2'); if (anchor) anchor.insertAdjacentHTML(anchor.classList.contains('sum20') ? 'beforebegin' : 'afterend', star30HTML()); } }
+{ const _r30s = render; render = function (...a) { const r = _r30s.apply(this, a); try { ins30(); } catch (_) {} return r; }; }
+
+/* ── 6. 事件選項預告結果：補齊所有效果，詛咒與隱患標成風險 ── */
+queueMicrotask(() => { try { for (const k in CORE.EVENTS) for (const o of CORE.EVENTS[k].o) if (o.wrong && o.fx) Object.defineProperty(o.fx, '_wrong', { value: 1, enumerable: false }); } catch (_) {} });
+{ const TN30 = { atk: '清除', def: '防護', skl: '技能', pow: '能力' };
+  fxChips = function (fx) { const L = [], C = id => CORE.CARDS[id] || { n: id, t: '' };
+    if (fx.gold) L.push([fx.gold > 0 ? 'good' : 'bad', 'coin', `基金 ${fx.gold > 0 ? '+' : '−'}${Math.abs(fx.gold)}`]); if (fx.heal) L.push(['good', 'heart', `健康 +${fx.heal}`]); if (fx.maxHp) L.push(['good', 'heart', `健康上限 +${fx.maxHp}`]); if (fx.hurt) L.push(['bad', 'heart', `健康 −${fx.hurt}`]);
+    if (fx.card) { const D = C(fx.card), bad = D.t === 'curse' || D.t === 'status'; L.push([bad ? 'bad' : 'neu', bad ? 'curse' : 'card', bad ? `加入詛咒「${D.n}」` : `加入「${D.n}」`]); }
+    if (fx.addCard) L.push(['good', 'card', `獲得「${C(fx.addCard).n}」`]); if (fx.randCard) L.push(['good', 'card', '隨機 1 張進階牌']); if (fx.randType) L.push(['good', 'card', `隨機 1 張${TN30[fx.randType] || ''}牌`]); if (fx.randPow) L.push(['good', 'card', '隨機 1 張能力牌']);
+    if (fx.relicChance) L.push(['neu', 'chest', `可能得到設備（${Math.round(fx.relicChance * 100)}%）`]);
+    if (fx.upgrade) L.push(['good', 'up', `升級 ${fx.upgrade} 張牌`]); if (fx.remove) L.push(['good', 'cut', `移除 ${fx.remove} 張牌`]); if (fx.removeCurse) L.push(['good', 'cut', '移除 1 張詛咒']); if (fx.resetRes) L.push(['good', 'up', '抗藥性歸零']);
+    if (fx._wrong) L.push(['bad', 'warn', '留下隱患，之後會出事']);
+    return L.length ? `<span class="fxs">${L.map(([c, i, t]) => `<span class="fxc ${c}"><i data-fxi="${i}"></i>${esc(t)}</span>`).join('')}</span>` : ''; }; }
+{ const _fi30 = fxIcon; fxIcon = function (g2, k) { if (k === 'warn') { g2.beginPath(); g2.moveTo(10, 2); g2.lineTo(18.5, 17); g2.lineTo(1.5, 17); g2.closePath(); g2.lineJoin = 'round'; T.fs(g2, '#FFC93C', 1.8); g2.fillStyle = '#2A2420'; g2.fillRect(9, 7, 2, 5.5); g2.beginPath(); g2.arc(10, 14.6, 1.25, 0, Math.PI * 2); g2.fill(); return; }
+    if (k === 'curse') { T.rr(g2, 4, 3, 12, 15, 3); T.fs(g2, '#5E4B7A', 1.8); g2.strokeStyle = '#FF8A7A'; g2.lineWidth = 2.2; g2.lineCap = 'round'; g2.beginPath(); g2.moveTo(7.5, 7.5); g2.lineTo(12.5, 13.5); g2.moveTo(12.5, 7.5); g2.lineTo(7.5, 13.5); g2.stroke(); return; } return _fi30(g2, k); }; }
+
+/* ── 9. 疫情擴散時鐘：每去 2 次不打仗的地點（整頓、資材行、事件），前方一場普通戰鬥升級成「疫區」菁英 ── */
+function sp30State() { const S = RUN && RUN.sp30 && RUN.sp30.act === RUN.act ? RUN.sp30 : { c: 0, up: [] }; return S; }
+function sp30HTML() { if (!RUN || !RUN.map) return ''; const S = sp30State(), ph = S.c % 2; const dots = [0, 1].map(i => `<i class="${i < ph ? 'on' : ''}"></i>`).join('');
+  return `<div class="sp30w"><span class="sp30d">${dots}</span><div><b>疫情擴散時鐘</b><small>${ph ? '再去 1 次整頓／資材行／事件，前方一場戰鬥會變成「疫區」菁英' : '每去 2 次整頓／資材行／事件，前方一場戰鬥會變成「疫區」菁英'}${S.up.length ? `・這一幕已擴散 ${S.up.length} 處` : ''}</small></div></div>`; }
+{ const _r30m = render; render = function (...a) { const r = _r30m.apply(this, a); try { if (SCREEN === 'map' && RUN && RUN.map && !document.querySelector('.sp30w')) { const an = document.querySelector('.obw') || document.querySelector('.mh'); if (an) an.insertAdjacentHTML('afterend', sp30HTML()); } } catch (_) {} return r; }; }
+{ const _en30 = enterNode; enterNode = function (k) { let up = null; try { up = CORE.spreadTick(RUN, k); } catch (_) {} const r = _en30.apply(this, arguments); if (up) { try { saveRun(); setTimeout(() => toast('疫情擴散：前方一場戰鬥變成「疫區」菁英'), 700); } catch (_) {} } return r; }; }
+{ const _dm30 = drawMap; drawMap = function (t = 0) { _dm30(t); try { const cv = $('#mapcv'); if (!cv || !RUN || !RUN.map) return; const g2 = cv.getContext('2d'), K = cv.width / 390, vis = new Set(RUN.visited); g2.save(); g2.setTransform(K, 0, 0, K, 0, 0);
+    for (const [k, n] of Object.entries(RUN.map.nodes)) { if (!n.sp30 || vis.has(k)) continue; const [x, y] = mapPos(n), p = (Math.sin(t * 3 + n.row) + 1) / 2; g2.lineWidth = 3.5; g2.strokeStyle = `rgba(226,69,58,${0.55 + p * 0.4})`; g2.setLineDash([6, 5]); g2.lineDashOffset = -t * 18; g2.beginPath(); g2.arc(x, y, 30 + p * 2, 0, Math.PI * 2); g2.stroke(); g2.setLineDash([]);
+      g2.font = `900 11px ${F}`; const tw = g2.measureText('疫區').width + 14; cbox(g2, x - tw / 2, y + 22, tw, 19, 9.5, 'r', 2, 2); stext(g2, '疫區', x, y + 31.5, 11, '#fff', 3); }
+    if (CTX.mapSel && CTX.mapSel !== 'boss' && RUN.map.nodes[CTX.mapSel] && ['rest', 'shop', 'event'].includes(RUN.map.nodes[CTX.mapSel].k)) { const S = sp30State(); if (S.c % 2 === 1) { const [x, y] = mapPos(RUN.map.nodes[CTX.mapSel]); g2.font = `900 11px ${F}`; const t2 = '去了會擴散', tw = g2.measureText(t2).width + 16; cbox(g2, x - tw / 2, y - 52, tw, 20, 10, 'o', 2, 2); stext(g2, t2, x, y - 42, 11, '#fff', 3); } }
+    g2.restore(); } catch (_) {} }; }
+{ const _msp30 = mapSelPanel; mapSelPanel = function () { _msp30(); try { const k = CTX.mapSel, el = $('#mapsel'); if (!k || !el || k === 'boss' || !RUN.map.nodes[k]) return; const n = RUN.map.nodes[k]; el.querySelectorAll('.sp30p').forEach(x => x.remove()); let h = '';
+    if (n.sp30) h = '<div class="sp30p bad"><b>疫區</b>疫情擴散而升級的菁英戰：比較難打，但打贏可以選設備。</div>';
+    else if (['rest', 'shop', 'event'].includes(n.k)) { const S = sp30State(); h = S.c % 2 === 1 ? '<div class="sp30p warn"><b>擴散 +1</b>去這裡之後，前方一場普通戰鬥會變成疫區菁英。</div>' : '<div class="sp30p"><b>擴散 +1</b>擴散時鐘會前進一格（滿 2 格，前方一場戰鬥升級）。</div>'; }
+    if (h) { const host = el.querySelector('.msi') || el; host.insertAdjacentHTML('beforeend', h); } } catch (_) {} }; }
+
+/* ── 10. 頭目專屬演出：登場聚光、專屬音樂、狂暴台詞、第二階段外觀強化 ── */
+const BOSS30 = {
+  ped: ['仔豬腹瀉殺手：我從糞便和沒消毒的車子溜進來。', '哺乳仔豬脫水最快，死亡率可以接近百分之百！'],
+  fmd: ['口蹄疫：豬、牛、羊都逃不掉，空氣也能帶我走。', '口蹄長滿水泡，一爆發就整區移動管制！'],
+  asf: ['非洲豬瘟：沒有疫苗，也沒有藥能治。', '廚餘、肉品、人和車，都是我的便車！'],
+  cocci: ['球蟲病：潮濕的墊料就是我的溫床。', '卵囊在墊料裡活很久，雞群越擠我越強！'],
+  nd: ['新城病：我靠空氣和人員的鞋子傳播。', '疫苗沒打好？呼吸和神經症狀一起來！'],
+  hpai: ['禽流感：候鳥從天上把我帶進來。', '雞群幾天內大量死亡，整場都得撲殺！'],
+  mastitis: ['乳房炎：潮濕骯髒的臥床和擠乳設備，我最愛。', '環境越潮濕我越強，乳房發炎、乳量下降！'],
+  lsd: ['牛結節疹：蚊子、蒼蠅幫我在牛之間跳來跳去。', '全身長滿結節，病媒不除我就一直傳！'],
+  tb: ['牛結核病：我慢慢潛伏，外表看不出來。', '靠飛沫和呼吸傳染，定期檢驗才抓得到我！'] };
+function wrap30(t, size, maxW) { g.font = `900 ${size}px ${F}`; return wrapCJK31(g, t, maxW); }
+/* 登場特寫：沿用原本的聚光＋放大頭目，加上電影黑邊、頭目自述（疫病特性）、突變說明，可點一下跳過 */
+{ const _dc30 = drawClose; drawClose = function (f, p) { const E = CORE.ENEMIES[f.id]; if (!E) return;
+    if (f.ph) { const e = CB && CB.enemies.find(x => x.id === f.id); const prev = window.E_CUR; window.E_CUR = e && e.phase === 2 ? e : null; try { _dc30(f, p); } finally { window.E_CUR = prev; } return; }
+    const a = p < 0.1 ? p / 0.1 : p > 0.85 ? (1 - p) / 0.15 : 1, cy = CH * 0.34; g.globalAlpha = a * 0.82; g.fillStyle = '#120A1C'; g.fillRect(0, 0, CW, CH);
+    g.globalAlpha = a; const L = g.createRadialGradient(CW / 2, cy - 30, 10, CW / 2, cy, 220); L.addColorStop(0, 'rgba(190,150,255,.5)'); L.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = L; g.beginPath(); g.moveTo(CW / 2 - 40, -10); g.lineTo(CW / 2 + 40, -10); g.lineTo(CW / 2 + 170, cy + 140); g.lineTo(CW / 2 - 170, cy + 140); g.closePath(); g.fill();
+    const zs = (0.7 + Math.min(1, p / 0.35) * 0.55) * Math.min(1.25, 210 / (DART.EH[E.art] || 150)), sh = p > 0.32 && p < 0.42 ? Math.sin(p * 300) * 6 : 0; g.save(); g.translate(sh, 0); DART.ENEMY[E.art](g, CW / 2, cy + 110, zs, CLK); g.restore();
+    if (p > 0.32) { const q = Math.min(1, (p - 0.32) / 0.3); g.strokeStyle = 'rgba(220,190,255,' + (1 - q) + ')'; g.lineWidth = 6 * (1 - q) + 1; g.beginPath(); g.arc(CW / 2, cy + 20, 40 + q * 160, 0, Math.PI * 2); g.stroke(); }
+    const bar = Math.min(1, p / 0.12) * (p > 0.85 ? a : 1), bh = 46 * bar; g.globalAlpha = 1; g.fillStyle = '#07040D'; g.fillRect(0, 0, CW, bh); g.fillRect(0, PANEL + 70 - bh, CW, bh);
+    if (p > 0.25) { const q = Math.min(1, (p - 0.25) / 0.15); g.globalAlpha = a * q; g.save(); g.translate(CW / 2, cy + 150); g.rotate(-0.04); const bg = g.createLinearGradient(-CW, 0, CW, 0); bg.addColorStop(0, '#3A1460'); bg.addColorStop(0.5, '#8A3AD8'); bg.addColorStop(1, '#3A1460'); g.fillStyle = bg; g.fillRect(-CW, -30, CW * 2, 60); g.fillStyle = '#FFD34D'; g.fillRect(-CW, -33, CW * 2, 3); g.fillRect(-CW, 30, CW * 2, 3); stext(g, '頭目登場', 0, -12, 12, '#FFE07A', 4); stext(g, E.n, 0, 10, 24, '#fff', 7); g.restore();
+      const e0 = CB && CB.enemies.find(x => x.id === f.id), line = (BOSS30[f.id] || [''])[0].replace(/^[^：]*：/, ''), aff = e0 && e0.affix && CORE.AFFIX[e0.affix] ? `突變：${CORE.AFFIX[e0.affix].n}・${CORE.AFFIX[e0.affix].d}` : '';
+      if (line || aff) { const q2 = Math.min(1, Math.max(0, (p - 0.36) / 0.15)); g.globalAlpha = a * q2; const Ls = line ? wrap30(`「${line}」`, 13.5, CW - 70) : [], As = aff ? wrap30(aff, 11.5, CW - 70) : [], h = 18 + Ls.length * 19 + As.length * 16, y0 = cy + 196 + (1 - q2) * 10; cbox(g, 18, y0, CW - 36, h, 15, ['#FFFFFF', '#F1E8FF'], 4, 2.8); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 13.5px ${F}`; g.fillStyle = '#3A1460'; Ls.forEach((l, i) => g.fillText(l, CW / 2, y0 + 18 + i * 19)); g.font = `800 11.5px ${F}`; g.fillStyle = '#A0421E'; As.forEach((l, i) => g.fillText(l, CW / 2, y0 + 18 + Ls.length * 19 + i * 16 - 2)); } }
+    if (p > 0.3) { g.globalAlpha = a * 0.85; g.font = `800 11px ${F}`; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText('點一下跳過', CW - 14, PANEL + 70 - bh / 2); } }; }
+document.addEventListener('pointerdown', e => { if (SCREEN !== 'battle' || typeof FX12 === 'undefined') return; const f = FX12.find(x => x.k === 'close' && !x.ph && x.t > 0.35 && x.t < x.d - 0.3); if (f) { f.t = f.d - 0.3; e.stopImmediatePropagation(); e.preventDefault(); } }, { capture: true, passive: false });
+/* 第二階段：外觀強化（變大、染上病色、病原專屬特效）＋畫面邊緣持續泛紅 */
+const P2C30 = { virus: ['#B8325A', 'rgba(150,20,70,.30)'], bacteria: ['#C2681A', 'rgba(170,80,10,.30)'], protozoa: ['#6E3FB8', 'rgba(90,40,160,.30)'] };
+const TINT30 = {};
+function p2Tag30(e) { const T = (CORE.ENEMIES[e.id].tags || []); return T.includes('virus') ? 'virus' : T.includes('protozoa') ? 'protozoa' : 'bacteria'; }
+queueMicrotask(() => { try { for (const id in CORE.ENEMIES) { const E = CORE.ENEMIES[id]; if (!E.boss || !DART.ENEMY[E.art] || DART.ENEMY[E.art]._p30) continue; const orig = DART.ENEMY[E.art];
+      const f = function (gx, x, y, s, t) { const e = window.E_CUR; if (!e || e.phase !== 2 || e.dead || gx !== g || !CORE.ENEMIES[e.id].boss) return orig.apply(this, arguments);
+        const tag = p2Tag30(e), C = P2C30[tag], eh = (DART.EH[E.art] || 120) * s, cy = y - eh * 0.48, sp = PROG.set.anim ? t : 0;
+        gx.save(); gx.translate(x, cy); gx.rotate(sp * 0.35); gx.beginPath(); const n = tag === 'virus' ? 18 : tag === 'protozoa' ? 10 : 14, r0 = eh * 0.6, r1 = eh * 0.74; for (let i = 0; i <= n * 2; i++) { const a = i / (n * 2) * Math.PI * 2, r = i % 2 ? r1 + Math.sin(sp * 4 + i) * 3 : r0; gx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } gx.closePath(); gx.fillStyle = C[1]; gx.fill(); gx.lineWidth = 2.5; gx.strokeStyle = C[0]; gx.globalAlpha = 0.55; gx.stroke(); gx.restore();
+        const dd = Math.abs(gx.getTransform().a), key = E.art + '@' + Math.round(dd * s * 100) + '#' + (PROG.set.anim ? Math.floor(t * 3.4) & 3 : 0); let tc = TINT30[key];
+        if (!tc) { const W = 340 * s * dd, H = (eh + 120 * s) * dd; tc = document.createElement('canvas'); tc.width = Math.ceil(W); tc.height = Math.ceil(H); const b = tc.getContext('2d'); b.setTransform(dd, 0, 0, dd, W / 2, H - 30 * s * dd); orig(b, 0, 0, s * 1.12, t); b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-atop'; b.fillStyle = C[1]; b.fillRect(0, 0, tc.width, tc.height); for (const k2 in TINT30) if (k2.startsWith(E.art + '@') && !k2.startsWith(key.split('#')[0])) delete TINT30[k2]; TINT30[key] = tc; }
+        gx.save(); const m = gx.getTransform(); gx.setTransform(1, 0, 0, 1, m.e + x * m.a, m.f + y * m.d); gx.drawImage(tc, -tc.width / 2, -(tc.height - 30 * s * dd)); gx.restore();
+        if (PROG.set.anim) { gx.save(); gx.translate(x, cy); for (let i = 0; i < 7; i++) { const a = sp * (tag === 'protozoa' ? 0.6 : 1.1) + i / 7 * Math.PI * 2, rx = eh * 0.82, ry = eh * 0.5, px = Math.cos(a) * rx, py = Math.sin(a) * ry, z = (Math.sin(a) + 1.4) / 2.4, rs = (tag === 'virus' ? 6 : 5) * z * (s / 0.62);
+            gx.globalAlpha = 0.85 * z; if (tag === 'virus') { gx.strokeStyle = C[0]; gx.lineWidth = 1.6; for (let j = 0; j < 8; j++) { const b2 = j / 8 * Math.PI * 2 + sp; gx.beginPath(); gx.moveTo(px + Math.cos(b2) * rs, py + Math.sin(b2) * rs); gx.lineTo(px + Math.cos(b2) * rs * 1.6, py + Math.sin(b2) * rs * 1.6); gx.stroke(); } gx.beginPath(); gx.arc(px, py, rs, 0, Math.PI * 2); gx.fillStyle = '#F7A1BE'; gx.fill(); gx.stroke(); }
+            else if (tag === 'bacteria') { gx.save(); gx.translate(px, py); gx.rotate(a * 2); T.rr(gx, -rs * 1.4, -rs * 0.7, rs * 2.8, rs * 1.4, rs * 0.7); gx.fillStyle = '#F6C27A'; gx.fill(); gx.lineWidth = 1.6; gx.strokeStyle = C[0]; gx.stroke(); gx.restore(); }
+            else { gx.beginPath(); gx.arc(px, py - ((sp * 20 + i * 9) % 18), rs, 0, Math.PI * 2); gx.fillStyle = 'rgba(214,190,255,.9)'; gx.fill(); gx.lineWidth = 1.6; gx.strokeStyle = C[0]; gx.stroke(); } } gx.restore(); } };
+      f._p30 = 1; DART.ENEMY[E.art] = f; } } catch (_) {} });
+function drawP2Edge30() { if (!CB || !PROG.set.anim || LOWFX) return; const b = CB.enemies.find(e => e.phase === 2 && e.hp > 0 && CORE.ENEMIES[e.id].boss); if (!b) return; const C = P2C30[p2Tag30(b)], k = SC * DPR, pul = 0.16 + Math.sin(CLK * 2.2) * 0.05; g.save(); g.setTransform(k, 0, 0, k, 0, 0); const R = g.createRadialGradient(CW / 2, PANEL * 0.45, PANEL * 0.42, CW / 2, PANEL * 0.45, PANEL * 0.95); R.addColorStop(0, 'rgba(0,0,0,0)'); R.addColorStop(1, C[0]); g.globalAlpha = pul; g.fillStyle = R; g.fillRect(0, 0, CW, PANEL + 70); g.restore(); }
+/* 狂暴台詞：接在原本的「第二階段」演出下方 */
+function drawP2Line30() { if (typeof SFX11 === 'undefined') return; const f = SFX11.find(x => x.k === 'phase'); if (!f || !BOSS30[f.id]) return; const p = f.t / f.d; if (p < 0.22) return; const a = p < 0.32 ? (p - 0.22) / 0.1 : p > 0.82 ? Math.max(0, (1 - p) / 0.18) : 1, k = SC * DPR, cy = CH * 0.36 + 112; g.save(); g.setTransform(k, 0, 0, k, 0, 0); g.globalAlpha = a; const L = wrap30(`「${BOSS30[f.id][1]}」`, 14, CW - 64), h = 22 + L.length * 20; cbox(g, 20, cy - 4, CW - 40, h, 16, ['#FFFFFF', '#FFE6E0'], 4, 3); g.font = `900 14px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#7A1426'; L.forEach((l, i) => g.fillText(l, CW / 2, cy + 7 + 10 + i * 20 - 4)); g.restore(); }
+{ const _db30b = drawBattle; drawBattle = function (dt) { _db30b(dt); try { drawP2Edge30(); drawP2Line30(); } catch (_) {} }; }
+/* 專屬音樂：依病原類型分曲，狂暴後加快、升調、加鼓 */
+Object.assign(SONGS, { elite: { ...SONGS.boss, bpm: 128, root: 55 },
+  b_virus: { bpm: 140, scale: [0, 1, 3, 5, 7, 8, 10], root: 57, mel: [0, 0, 3, 1, 4, 3, 1, 0, 5, 4, 3, 1, 3, 4, 1, -1], bass: [0, 0, 0, 0, 5, 5, 1, 1] },
+  b_bacteria: { bpm: 132, scale: [0, 2, 3, 5, 7, 8, 11], root: 55, mel: [0, 2, 3, 2, 0, -1, 4, 3, 2, 3, 5, 4, 3, 2, 0, -1], bass: [0, 0, 3, 3, 4, 4, 6, 6] },
+  b_protozoa: { bpm: 126, scale: [0, 2, 3, 6, 7, 8, 11], root: 58, mel: [0, 3, 2, 0, 4, 3, 2, -1, 0, 3, 4, 6, 4, 3, 2, -1], bass: [0, 0, 4, 4, 3, 3, 4, 4] } });
+for (const k of ['b_virus', 'b_bacteria', 'b_protozoa']) SONGS[k + '2'] = { ...SONGS[k], bpm: Math.round(SONGS[k].bpm * 1.15), root: SONGS[k].root + 1 };
+{ const _sk30 = songKey; songKey = function () { try { if (SCREEN === 'battle' && CB) { if (CB.kind === 'elite') return 'elite'; if (CB.kind === 'boss') { const b = CB.enemies.find(e => CORE.ENEMIES[e.id].boss) || CB.enemies[0]; return 'b_' + p2Tag30(b) + (b.phase === 2 ? '2' : ''); } } } catch (_) {} return _sk30(); }; }
+/* 特寫演出時，畫面上的小按鈕（紀錄、說明、終極技）先藏起來，不壓在演出上 */
+function cine30() { try { return (typeof FX12 !== 'undefined' && FX12.some(f => f.k === 'close' && f.t < f.d)) || (typeof SFX11 !== 'undefined' && SFX11.some(f => (f.k === 'phase' || f.k === 'ult') && f.t < f.d)); } catch (_) { return false; } }
+{ const _h30 = drawHelpBtn; drawHelpBtn = function () { if (cine30()) { HELPB = null; return; } return _h30.apply(this, arguments); }; }
+{ const _l30 = drawLogBtn15; drawLogBtn15 = function () { if (cine30()) { LOGB15 = null; return; } return _l30.apply(this, arguments); }; }
+{ const _u30 = drawUltBtn0; drawUltBtn0 = function () { if (cine30()) { ULTB = null; return; } return _u30.apply(this, arguments); }; }
+{ const _sb30b = startBattle; startBattle = function (ids, kind) { const r = _sb30b.apply(this, arguments); try { if (kind === 'boss' && PROG.set.anim) for (let j = FX.length - 1; j >= 0; j--) if (FX[j].k === 'banner') FX.splice(j, 1); } catch (_) {} return r; }; }
+
+/* ══ v31：品質升級 ══ */
+
+/* ── 6. 按鈕觸控回饋：iPhone 上也有按下感、輕震動；安全區 ── */
+function SAB31() { try { let p = document.getElementById('sab31'); if (!p) { p = document.createElement('div'); p.id = 'sab31'; p.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);pointer-events:none;visibility:hidden'; document.body.appendChild(p); } return Math.min(40, p.getBoundingClientRect().height || 0); } catch (_) { return 0; } }
+const PRS31 = 'button,.btn,.mode,.tab,.foe,.cardw,.ib,.th,.tal,.chc,.asc,.rwi,.big,.qz25a,.hgc,.seg>*,[data-act],[data-buy],[data-rm]';
+{ let cur = null; const clr = () => { if (cur) { cur.classList.remove('prs31'); cur = null; } };
+  document.addEventListener('pointerdown', e => { const t = e.target.closest && e.target.closest(PRS31); if (!t || t.disabled || t.closest('#cv')) return; clr(); cur = t; t.classList.add('prs31'); if (PROG && PROG.set && PROG.set.vib !== 0 && navigator.vibrate) try { navigator.vibrate(6); } catch (_) {} }, { passive: true, capture: true });
+  for (const ev of ['pointerup', 'pointercancel', 'dragstart', 'scroll']) document.addEventListener(ev, () => setTimeout(clr, ev === 'pointerup' ? 90 : 0), { passive: true, capture: true });
+  document.addEventListener('pointermove', e => { if (cur && !cur.contains(document.elementFromPoint(e.clientX, e.clientY))) clr(); }, { passive: true }); }
+
+/* ── 5. 中文排版：避頭尾（標點不放行首、開括號不放行尾）、不留單字孤行 ── */
+const NOHEAD31 = '，。、；：！？）」』〕】》…—～,.;:!?)%', NOTAIL31 = '（「『〔【《(';
+function wrapCJK31(g, t, w) { const out = []; let line = ''; const chars = [...String(t)];
+  for (let i = 0; i < chars.length; i++) { const ch = chars[i]; if (ch === '\n') { out.push(line); line = ''; continue; }
+    if (g.measureText(line + ch).width > w && line) { if (NOHEAD31.includes(ch)) { line += ch; continue; } let carry = ''; while (line.length > 1 && NOTAIL31.includes(line[line.length - 1])) { carry = line[line.length - 1] + carry; line = line.slice(0, -1); } out.push(line); line = carry + ch; } else line += ch; }
+  if (line) out.push(line);
+  if (out.length > 1) { const last = out[out.length - 1]; if ([...last].length <= 1 || (([...last].length <= 2) && NOHEAD31.includes(last.slice(-1)))) { const prev = [...out[out.length - 2]], mv = prev.splice(-1, 1)[0]; out[out.length - 2] = prev.join(''); out[out.length - 1] = mv + last; } }
+  return out; }
+
+/* ── 4. 換畫面轉場：往裡走從右滑入、返回從左滑入；進出戰鬥用暗幕淡出＋鏡頭推近 ── */
+const RANK31 = { home: 0, chars: 1, story: 1, how: 1, album: 1, farm: 1, daily: 1, vet: 1, market: 1, quar: 1, map: 2, event: 3, shop: 3, rest: 3, treasure: 3, reward: 3, battle: 3, end: 4 };
+{ const _r31 = render; render = function (...a) { const prev = render.last31, r = _r31.apply(this, a); try { const now = SCREEN; render.last31 = now; if (prev && prev !== now && PROG.set.anim) { const m = $('#main'), d = (RANK31[now] ?? 2) - (RANK31[prev] ?? 2); m.classList.remove('enter', 'tr31r', 'tr31l', 'tr31p', 'tr31b'); void m.offsetWidth; m.classList.add(now === 'battle' || prev === 'battle' ? 'tr31b' : d > 0 ? 'tr31r' : d < 0 ? 'tr31l' : 'tr31p');
+      if (now === 'battle' || prev === 'battle') { let v = document.getElementById('tr31'); if (!v) { v = document.createElement('div'); v.id = 'tr31'; document.body.appendChild(v); } v.className = ''; void v.offsetWidth; v.className = now === 'battle' ? 'in' : 'out'; } } } catch (_) {} return r; }; }
+
+/* ── 7. 音效全面重做：分層合成（起音＋本體＋尾音）、空間殘響、音效出現時背景音樂自動壓低 ── */
+const AU31 = { ready: 0 };
+function au31() { if (AU31.ready || !AC) return AU31.ready; try { const comp = AC.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 10; comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.18; comp.connect(AC.destination);
+    const bus = AC.createGain(); bus.gain.value = 1; bus.connect(comp); const rv = AC.createConvolver(), len = Math.floor(AC.sampleRate * 1.1), ir = AC.createBuffer(2, len, AC.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); } rv.buffer = ir; const send = AC.createGain(); send.gain.value = 0.16; send.connect(rv); rv.connect(comp);
+    const duck = AC.createGain(); duck.gain.value = 1; duck.connect(AC.destination); Object.assign(AU31, { ready: 1, bus, send, duck, comp }); } catch (_) { AU31.ready = 0; } return AU31.ready; }
+function duck31(t, amt = 0.45, d = 0.22) { if (!AU31.duck) return; const gp = AU31.duck.gain; gp.cancelScheduledValues(t); gp.setTargetAtTime(1 - amt, t, 0.015); gp.setTargetAtTime(1, t + d, 0.12); }
+/* 一個聲部：振盪器（可滑音、雙聲部微走音）＋濾波器＋起音/衰減包絡 */
+function vo31(t, { f = 440, f1 = null, ty = 'triangle', d = 0.15, a = 0.005, v = 0.1, det = 0, lp = 0, lp1 = 0, hp = 0, rev = 0.5 }) { const V = (PROG.set.vol ?? 0.8), out = AC.createGain(); out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(Math.max(0.0002, v * V), t + a); out.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  let node = out; if (lp) { const fl = AC.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.setValueAtTime(lp, t); if (lp1) fl.frequency.exponentialRampToValueAtTime(lp1, t + d); fl.Q.value = 1.2; out.connect(fl); node = fl; } if (hp) { const fh = AC.createBiquadFilter(); fh.type = 'highpass'; fh.frequency.value = hp; node.connect(fh); node = fh; }
+  node.connect(AU31.bus); if (rev) { const s = AC.createGain(); s.gain.value = rev; node.connect(s); s.connect(AU31.send); }
+  for (const dt of det ? [-det, det] : [0]) { const o = AC.createOscillator(); o.type = ty; o.frequency.setValueAtTime(f, t); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + d * 0.9); o.detune.value = dt; o.connect(out); o.start(t); o.stop(t + d + 0.05); } }
+function nz31(t, { d = 0.08, v = 0.1, bp = 0, bp1 = 0, q = 1.5, lp = 0, hp = 0, a = 0.002, rev = 0.3 }) { const V = (PROG.set.vol ?? 0.8), s = AC.createBufferSource(); s.buffer = noiseBuf(); const gg = AC.createGain(); gg.gain.setValueAtTime(0.0001, t); gg.gain.exponentialRampToValueAtTime(Math.max(0.0002, v * V), t + a); gg.gain.exponentialRampToValueAtTime(0.0001, t + d); let n = s;
+  if (bp) { const f = AC.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(bp, t); if (bp1) f.frequency.exponentialRampToValueAtTime(bp1, t + d); f.Q.value = q; n.connect(f); n = f; } if (lp) { const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; n.connect(f); n = f; } if (hp) { const f = AC.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp; n.connect(f); n = f; }
+  n.connect(gg); gg.connect(AU31.bus); if (rev) { const r = AC.createGain(); r.gain.value = rev; gg.connect(r); r.connect(AU31.send); } s.start(t, Math.random() * 0.3); s.stop(t + d + 0.03); }
+const bell31 = (t, f, d = 0.45, v = 0.07) => { vo31(t, { f, ty: 'sine', d, v, rev: 0.8 }); vo31(t, { f: f * 2.76, ty: 'sine', d: d * 0.5, v: v * 0.35, rev: 0.8 }); vo31(t, { f: f * 5.4, ty: 'sine', d: d * 0.25, v: v * 0.15, rev: 0.6 }); };
+const SFX31 = {
+  tap: t => { nz31(t, { d: 0.03, v: 0.09, bp: 2600, q: 2.5, rev: 0 }); vo31(t, { f: 1150, f1: 820, ty: 'sine', d: 0.04, v: 0.05, rev: 0 }); },
+  open: t => { vo31(t, { f: 480, f1: 900, ty: 'sine', d: 0.09, v: 0.08, rev: 0.4 }); nz31(t, { d: 0.07, v: 0.04, bp: 1500, bp1: 4000, q: 1, rev: 0.2 }); vo31(t + 0.04, { f: 1320, ty: 'triangle', d: 0.1, v: 0.03 }); },
+  coin: t => { bell31(t, 1568, 0.35, 0.07); bell31(t + 0.07, 2093, 0.5, 0.075); nz31(t, { d: 0.03, v: 0.04, hp: 5000, rev: 0 }); },
+  turn: t => { bell31(t, 523, 0.5, 0.06); bell31(t + 0.09, 784, 0.6, 0.06); },
+  block: t => { vo31(t, { f: 660, ty: 'triangle', d: 0.22, v: 0.07, det: 8 }); vo31(t, { f: 990, ty: 'square', d: 0.08, v: 0.025, lp: 3000 }); nz31(t, { d: 0.1, v: 0.08, bp: 4200, q: 6, rev: 0.5 }); },
+  hit: t => { vo31(t, { f: 160, f1: 48, ty: 'sine', d: 0.18, v: 0.24, rev: 0.1 }); nz31(t, { d: 0.07, v: 0.16, lp: 1600, rev: 0.2 }); vo31(t, { f: 95, ty: 'square', d: 0.03, v: 0.06, lp: 900, rev: 0 }); },
+  hurt: t => { vo31(t, { f: 130, f1: 68, ty: 'sawtooth', d: 0.28, v: 0.1, lp: 900, lp1: 300, det: 12 }); nz31(t, { d: 0.12, v: 0.1, lp: 500, rev: 0.2 }); },
+  buff: t => { [330, 440, 554, 660].forEach((f, i) => vo31(t + i * 0.05, { f, ty: 'triangle', d: 0.22, v: 0.055, det: 6, rev: 0.6 })); nz31(t, { d: 0.25, v: 0.03, bp: 3000, bp1: 7000, q: 0.8, rev: 0.6 }); },
+  win: t => { const N = [523, 659, 784, 1046]; N.forEach((f, i) => vo31(t + i * 0.1, { f, ty: 'triangle', d: 0.2, v: 0.08, det: 5 })); [523, 659, 784].forEach(f => vo31(t + 0.42, { f, ty: 'square', d: 0.7, v: 0.025, lp: 2400, lp1: 900, det: 7 })); bell31(t + 0.42, 1568, 0.9, 0.06); },
+  lose: t => { [392, 349, 311, 262].forEach((f, i) => vo31(t + i * 0.2, { f, ty: 'sawtooth', d: 0.34, v: 0.05, lp: 1400, lp1: 400, det: 10, rev: 0.6 })); },
+  eff30: t => { bell31(t, 880, 0.3, 0.07); bell31(t + 0.06, 1320, 0.35, 0.07); bell31(t + 0.12, 1760, 0.5, 0.06); nz31(t, { d: 0.2, v: 0.05, bp: 5000, bp1: 9000, q: 1, rev: 0.6 }); },
+  ko30: t => { vo31(t, { f: 120, f1: 40, ty: 'sine', d: 0.35, v: 0.24, rev: 0.3 }); nz31(t, { d: 0.25, v: 0.12, lp: 2200, rev: 0.6 }); [392, 523, 784].forEach((f, i) => vo31(t + 0.12 + i * 0.07, { f, ty: 'triangle', d: 0.28, v: 0.06, det: 6 })); },
+  big30: t => { vo31(t, { f: 110, f1: 40, ty: 'sine', d: 0.26, v: 0.26, rev: 0.2 }); nz31(t, { d: 0.12, v: 0.16, lp: 1200, rev: 0.3 }); vo31(t, { f: 70, ty: 'square', d: 0.06, v: 0.06, lp: 600 }); },
+  card_atk: t => { nz31(t, { d: 0.12, v: 0.09, bp: 900, bp1: 3800, q: 1.2, rev: 0.2 }); vo31(t + 0.05, { f: 200, f1: 90, ty: 'sine', d: 0.12, v: 0.14 }); nz31(t + 0.05, { d: 0.04, v: 0.08, hp: 3000, rev: 0 }); },
+  card_def: t => { nz31(t, { d: 0.1, v: 0.05, bp: 700, bp1: 2400, q: 1, rev: 0.2 }); [392, 587, 784].forEach((f, i) => vo31(t + 0.03 + i * 0.025, { f, ty: 'triangle', d: 0.3, v: 0.05, lp: 3200, rev: 0.6 })); },
+  card_pow: t => { vo31(t, { f: 220, f1: 440, ty: 'sawtooth', d: 0.3, v: 0.06, lp: 500, lp1: 3500, det: 9, rev: 0.5 }); bell31(t + 0.22, 880, 0.4, 0.05); },
+  card_skl: t => { nz31(t, { d: 0.09, v: 0.05, bp: 1200, bp1: 4500, q: 1, rev: 0.2 }); [988, 1319, 1568].forEach((f, i) => vo31(t + 0.02 + i * 0.045, { f, ty: 'sine', d: 0.2, v: 0.055, rev: 0.6 })); } };
+const DUCK31 = { hit: 0.35, hurt: 0.4, win: 0.55, lose: 0.55, ko30: 0.5, big30: 0.4, eff30: 0.35, buff: 0.25, card: 0.2, block: 0.25 };
+{ const _sfx31 = sfx; sfx = function (k) { if (!PROG.snd) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (_) { return; } try { ensureMusic(); } catch (_) {}
+    if (!au31()) return _sfx31(k); const key = k === 'card' ? 'card_' + ({ atk: 'atk', def: 'def', pow: 'pow' }[LASTTYPE] || 'skl') : k, fn = SFX31[key]; if (!fn) return _sfx31(k);
+    try { const t = AC.currentTime + 0.005; fn(t); if (DUCK31[k]) duck31(t, DUCK31[k], k === 'win' || k === 'lose' ? 1.0 : 0.22); } catch (_) {} }; }
+/* 背景音樂改接到可閃避的匯流排 */
+{ const _em31 = ensureMusic; ensureMusic = function () { const had = !!MUS.timer; _em31(); try { if (!had && MUS.bus && au31()) { MUS.bus.disconnect(); MUS.bus.connect(AU31.duck); } } catch (_) {} }; }
+
+/* ── 8. 畫質：自動／高／省電。自動模式偵測到吃力時減少特效，並提示一次 ── */
+{ const _f31 = fps18; fps18 = function (work) { const q = PROG.set.q31 ?? 0; if (q === 1) { LOWFX = 0; return; } if (q === 2) { LOWFX = 1; return; } const was = LOWFX; _f31(work); if (LOWFX && !was && !fps18.told) { fps18.told = 1; try { toast('偵測到畫面有點吃力，已自動減少特效（設定 → 畫質可調整）'); } catch (_) {} } }; }
+queueMicrotask(() => { try { if (PROG.set.q31 == null) PROG.set.q31 = 0; if (PROG.set.endc == null) PROG.set.endc = 1; } catch (_) {} });
+
+/* ── 3. 地圖質感：可走路線有流動光點、整張地圖的光影與雲影、季節天氣粒子 ── */
+const MAPFX31 = { light: null, key: '' };
+function mapLight31(W, H, SN) { const key = SN + W + H; if (MAPFX31.key === key) return MAPFX31.light; const c = document.createElement('canvas'); c.width = W; c.height = H; const b = c.getContext('2d');
+  const tint = { spring: 'rgba(255,246,214,', summer: 'rgba(255,236,180,', autumn: 'rgba(255,214,160,', winter: 'rgba(220,236,255,' }[SN] || 'rgba(255,246,214,';
+  const L = b.createRadialGradient(W * 0.2, H * 0.05, 20, W * 0.2, H * 0.05, H * 0.75); L.addColorStop(0, tint + '.30)'); L.addColorStop(1, tint + '0)'); b.fillStyle = L; b.fillRect(0, 0, W, H);
+  const V = b.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.72); V.addColorStop(0, 'rgba(20,40,70,0)'); V.addColorStop(1, 'rgba(20,40,70,.16)'); b.fillStyle = V; b.fillRect(0, 0, W, H);
+  MAPFX31.light = c; MAPFX31.key = key; return c; }
+const GLOW31 = {};
+function glow31(col) { if (GLOW31[col]) return GLOW31[col]; const c = document.createElement('canvas'); c.width = c.height = 64; const b = c.getContext('2d'), R = b.createRadialGradient(32, 32, 0, 32, 32, 32); R.addColorStop(0, 'rgba(255,255,235,1)'); R.addColorStop(0.45, col); R.addColorStop(1, 'rgba(255,225,77,0)'); b.fillStyle = R; b.fillRect(0, 0, 64, 64); return (GLOW31[col] = c); }
+{ const _dm31 = drawMap; drawMap = function (t = 0) { _dm31(t); try { const cv = $('#mapcv'); if (!cv || !RUN || !RUN.map) return; const g2 = cv.getContext('2d'), K = cv.width / 390, W = 390, H = 890, SN = CORE.seasonOf(RUN).k, anim = PROG.set.anim && !LOWFX;
+    if (CTX.mapBg && CTX.mapBg.c && !CTX.mapBg.c._l31) { const b = CTX.mapBg.c.getContext('2d'); b.save(); b.setTransform(CTX.mapBg.c.width / W, 0, 0, CTX.mapBg.c.height / H, 0, 0); b.drawImage(mapLight31(W, H, SN), 0, 0, W, H); b.restore(); CTX.mapBg.c._l31 = 1; }
+    g2.save(); g2.setTransform(K, 0, 0, K, 0, 0);
+    const M = RUN.map, avail = CORE.reachable(RUN);
+    if (anim && RUN.pos && M.nodes[RUN.pos]) { const [x0, y0] = mapPos(M.nodes[RUN.pos]), gl = glow31('rgba(255,225,77,.6)'); for (const k of avail) { if (!M.nodes[k]) continue; const [x1, y1] = mapPos(M.nodes[k]); for (let j = 0; j < 2; j++) { const p = ((t * 0.55 + j * 0.5) % 1), x = x0 + (x1 - x0) * p, y = y0 + (y1 - y0) * p; g2.globalAlpha = Math.sin(p * Math.PI) * 0.95; g2.drawImage(gl, x - 13, y - 13, 26, 26); } } g2.globalAlpha = 1; }
+    if (anim) { g2.save(); T.rr(g2, 22, 32, W - 44, H - 62, 70); g2.clip(); g2.globalAlpha = 0.06; g2.fillStyle = '#1E3A5A'; g2.beginPath(); for (let i = 0; i < 3; i++) { const x = ((t * 9 + i * 170) % (W + 260)) - 130, y = 140 + i * 280 + Math.sin(t * 0.3 + i) * 20; g2.moveTo(x + 110, y); g2.ellipse(x, y, 110, 42, 0, 0, Math.PI * 2); g2.moveTo(x + 140, y + 10); g2.ellipse(x + 70, y + 10, 70, 30, 0, 0, Math.PI * 2); } g2.fill(); g2.globalAlpha = 1;
+      const N = { spring: 40, summer: 22, autumn: 26, winter: 50 }[SN] || 0;
+      if (SN === 'spring') { g2.strokeStyle = 'rgba(255,255,255,.38)'; g2.lineWidth = 1.4; g2.beginPath(); for (let i = 0; i < N; i++) { const sx = (i * 97.3) % W, sy = (i * 211.7) % H, sp = 0.6 + ((i * 37) % 10) / 10, y = (sy + t * 260 * sp) % H, x = (sx + t * 60 * sp) % W; g2.moveTo(x, y); g2.lineTo(x - 4, y - 13); } g2.stroke(); }
+      else if (SN === 'summer') { const gl = glow31('rgba(255,240,140,.55)'); for (let i = 0; i < N; i++) { const sx = (i * 97.3) % W, sy = (i * 211.7) % H, x = sx + Math.sin(t * 0.8 + i) * 14, y = sy + Math.cos(t * 0.6 + i * 1.3) * 10; g2.globalAlpha = (Math.sin(t * 2.2 + i * 2.1) + 1) / 2 * 0.9; g2.drawImage(gl, x - 6, y - 6, 12, 12); } g2.globalAlpha = 1; }
+      else if (SN === 'autumn') { g2.globalAlpha = 0.75; for (let i = 0; i < N; i++) { const sx = (i * 97.3) % W, sy = (i * 211.7) % H, sp = 0.6 + ((i * 37) % 10) / 10, y = (sy + t * 40 * sp) % H, x = sx + Math.sin(t * 1.2 + i) * 22, a = t * 1.5 * sp + i; g2.fillStyle = ['#E08A3A', '#D9A33A', '#C8642A'][i % 3]; g2.beginPath(); g2.ellipse(x, y, 5.5, 2.8, a, 0, Math.PI * 2); g2.fill(); } g2.globalAlpha = 1; }
+      else if (SN === 'winter') { g2.fillStyle = 'rgba(255,255,255,.85)'; g2.beginPath(); for (let i = 0; i < N; i++) { const sx = (i * 97.3) % W, sy = (i * 211.7) % H, sp = 0.6 + ((i * 37) % 10) / 10, y = (sy + t * 34 * sp) % H, x = sx + Math.sin(t * 0.9 + i) * 12, r = 1.4 + sp * 1.4; g2.moveTo(x + r, y); g2.arc(x, y, r, 0, Math.PI * 2); } g2.fill(); }
+      g2.restore(); }
+    g2.restore(); } catch (_) {} }; }
+
+/* ── 2. 敵人更生動：會眨眼、受擊時眯眼皺臉、待機時微微左右張望 ── */
+function closedEye31(g2, x, y, w) { g2.save(); g2.lineWidth = Math.max(2.2, w * 0.28); g2.strokeStyle = NK; g2.lineCap = 'round'; g2.beginPath(); g2.moveTo(x - w, y); g2.quadraticCurveTo(x, y + w * 0.55, x + w, y); g2.stroke(); g2.restore(); }
+{ const _se = slitEyes; slitEyes = function (g2, dx, y, s, iris) { if (!EBLINK) return _se.apply(this, arguments); for (const sx of [-1, 1]) closedEye31(g2, sx * dx, y, 9 * s); }; }
+{ const _re = raptorEyes; raptorEyes = function (g2, dx, y, s) { if (!EBLINK) return _re.apply(this, arguments); for (const sx of [-1, 1]) closedEye31(g2, sx * dx, y, 8 * s); }; }
+{ const _le = lidEye; lidEye = function (g2, x, y, r) { if (!EBLINK) return _le.apply(this, arguments); closedEye31(g2, x, y, r * 0.9); }; }
+{ const _he = hollowEye; hollowEye = function (g2, x, y, rx, ry) { if (!EBLINK) return _he.apply(this, arguments); closedEye31(g2, x, y, rx * 0.9); }; }
+{ const _vy = vEye; vEye = function (g2, x, y, s) { if (!EBLINK) return _vy.apply(this, arguments); closedEye31(g2, x, y, 7 * s); }; }
+let BLK31 = 0; const EAC31 = new Map();
+function blinkFrame31(k, d) { const key = k + '@' + d; let c = EAC31.get(key); if (c) return c; if (EAC31.size > 80) EAC31.clear(); const H = EHN[k] + 70, W = 300; c = document.createElement('canvas'); c.width = Math.ceil(W * d); c.height = Math.ceil(H * d); const b = c.getContext('2d'); b.scale(d, d); b.translate(W / 2, H - 20); EPH = 0; EBLINK = 1; try { withFlat(b, () => ED[k](b)); } finally { EBLINK = 0; } EAC31.set(key, c); return c; }
+{ const _eg = eGet; eGet = function (k, d, f) { if (BLK31 && ED[k]) { try { return blinkFrame31(k, d); } catch (_) {} } return _eg.apply(this, arguments); }; }
+queueMicrotask(() => { try { for (const k of Object.keys(ED)) { const orig = DART.ENEMY[k]; if (!orig || orig._b31) continue; const ph = (k.length * 2.17) % 3.7;
+      const f = function (gx, x, y, s, t) { const e = window.E_CUR; if (!e || gx !== g || !PROG.set.anim || e.dead || (e.phase === 2 && CORE.ENEMIES[e.id].boss)) return orig.apply(this, arguments);
+        const P = ENPOS[e.uid], hurt = P && P.hit > 0.25, blink = t > 2 && ((t + ph) % 3.7) < 0.12; const look = Math.sin(t * 0.7 + ph * 2) > 0.92 ? Math.sin(t * 3) * 0.02 : 0;
+        if (look) { gx.save(); gx.translate(x, y); gx.transform(1, 0, look, 1, 0, 0); gx.translate(-x, -y); }
+        BLK31 = (hurt || blink) ? 1 : 0; try { orig.apply(this, arguments); } finally { BLK31 = 0; if (look) gx.restore(); } };
+      f._b31 = 1; f._p30 = orig._p30; DART.ENEMY[k] = f; } } catch (_) {} });
+
+/* ── 1. 卡牌插畫統一精修：主體太小的自動放大置中、加上地面陰影，並統一左上打光與底部暗角 ── */
+const ARTC31 = new Map();
+function artFit31(A, w, h) { if (A.fit) return A.fit; let bb = null; try { const c = A.c, x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height).data, W = c.width, H = c.height; let x0 = W, y0 = H, x1 = -1, y1 = -1; for (let y = 0; y < H; y += 2) for (let xx = 0; xx < W; xx += 2) { if (d[(y * W + xx) * 4 + 3] > 40) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (y < y0) y0 = y; if (y > y1) y1 = y; } } if (x1 > x0) { const k = (w + A.p * 2) / W; bb = { x0: x0 * k - A.p, x1: x1 * k - A.p, y0: y0 * k - A.p, y1: y1 * k - A.p }; } } catch (_) {}
+  if (!bb) return (A.fit = { s: 1, dx: 0, dy: 0, bb: null }); const bw = bb.x1 - bb.x0, bh = bb.y1 - bb.y0, s = Math.max(1, Math.min(1.42, Math.min(w * 0.84 / bw, h * 0.8 / bh))), cx = (bb.x0 + bb.x1) / 2, cy = (bb.y0 + bb.y1) / 2;
+  let dx = w / 2 - cx * s, dy = h * 0.53 - cy * s; const bot = bb.y1 * s + dy; if (bot > h * 0.95) dy -= bot - h * 0.95; return (A.fit = { s, dx, dy, bb: { x0: bb.x0 * s + dx, x1: bb.x1 * s + dx, y0: bb.y0 * s + dy, y1: bb.y1 * s + dy } }); }
+function artLight31(g2, w, h) { const L = g2.createRadialGradient(w * 0.18, h * 0.02, 4, w * 0.18, h * 0.02, w * 0.9); L.addColorStop(0, 'rgba(255,255,255,.18)'); L.addColorStop(1, 'rgba(255,255,255,0)'); g2.fillStyle = L; g2.fillRect(0, 0, w, h); const V = g2.createLinearGradient(0, h * 0.62, 0, h); V.addColorStop(0, 'rgba(30,40,60,0)'); V.addColorStop(1, 'rgba(30,40,60,.13)'); g2.fillStyle = V; g2.fillRect(0, 0, w, h); }
+{ const _co31 = cardOpts; cardOpts = function (c) { const o = _co31(c), D = CORE.CARDS[c.id]; try { if (!D || D.r === 'rare' || D.r === 'legend') return o; const ART = DART.ART[c.id]; if (!ART) return o; const kind = D.r === 'curse' ? 'curse' : D.t;
+      o.art = (g2, x, y, w, h, t) => { g2.save(); g2.translate(x, y); artBack(g2, w, h, kind, c.id.length * 7 + 3); const d = Math.min(4, Math.max(1, Math.ceil(PR.kOf(g2) * 2) / 2)), key = c.id + '@' + w + 'x' + h + '@' + d; let A = ARTC31.get(key);
+        if (!A) { if (ARTC31.size > 400) ARTC31.clear(); A = inkify(a => { a.translate(w * 0.5, h * 0.52); a.scale(1.06, 1.06); a.translate(-w * 0.5, -h * 0.5); ART(a, w, h, 0.3); }, w, h, d, 1.7); ARTC31.set(key, A); }
+        const F = artFit31(A, w, h); g2.save(); g2.translate(F.dx, F.dy); g2.scale(F.s, F.s); g2.drawImage(A.c, -A.p, -A.p, w + A.p * 2, h + A.p * 2); g2.restore(); artLight31(g2, w, h); g2.restore(); }; } catch (_) {} return o; }; }
+
+/* ── 9. 開場畫面：滿版封面、真的在預先載入（卡圖、敵人、地圖），進度條跑完自動進入 ── */
+function splash31() { const sp = document.createElement('div'); sp.id = 'splash'; sp.className = 'sp31'; const W = innerWidth, H = innerHeight, cw = Math.max(W, Math.min(560, W * 1.16)), chh = Math.round(cw * 0.5625), top = Math.round(H * 0.4 - chh * 0.5);
+  const cv = artCanvas(W, H, g2 => { const L = g2.createLinearGradient(0, 0, 0, H); L.addColorStop(0, '#8FD3F5'); L.addColorStop(0.55, '#5FB2EA'); L.addColorStop(1, '#2F7FC4'); g2.fillStyle = L; g2.fillRect(0, 0, W, H);
+    const gy = top + chh * 0.86; g2.save(); g2.translate(W / 2, gy); for (let i = 0; i < 24; i++) { g2.rotate(Math.PI / 12); g2.fillStyle = i % 2 ? 'rgba(255,255,255,.10)' : 'rgba(255,240,170,.10)'; g2.beginPath(); g2.moveTo(0, 0); g2.lineTo(-90, -H * 1.3); g2.lineTo(90, -H * 1.3); g2.closePath(); g2.fill(); } g2.restore();
+    for (let i = 0; i < 14; i++) { g2.fillStyle = 'rgba(255,255,255,.1)'; g2.beginPath(); g2.arc((i * 97) % W, (i * 173) % H, 18 + (i % 4) * 16, 0, Math.PI * 2); g2.fill(); }
+    const oc = document.createElement('canvas'), k = Math.abs(g2.getTransform().a) || 1; oc.width = Math.ceil(cw * k); oc.height = Math.ceil(chh * k); const o2 = oc.getContext('2d'); o2.scale(k, k); drawCover1(o2, cw, chh); o2.setTransform(1, 0, 0, 1, 0, 0); o2.globalCompositeOperation = 'destination-in'; const M = o2.createLinearGradient(0, 0, 0, oc.height), e = Math.min(0.28, 70 * k / oc.height); M.addColorStop(0, "rgba(0,0,0,0)"); M.addColorStop(e * 0.3, "rgba(0,0,0,1)"); M.addColorStop(1 - e * 0.45, 'rgba(0,0,0,1)'); M.addColorStop(1, 'rgba(0,0,0,0)'); o2.fillStyle = M; o2.fillRect(0, 0, oc.width, oc.height);
+    const Mx = o2.createLinearGradient(0, 0, oc.width, 0), ex = Math.min(0.2, 40 * k / oc.width); Mx.addColorStop(0, 'rgba(0,0,0,0)'); Mx.addColorStop(ex, 'rgba(0,0,0,1)'); Mx.addColorStop(1 - ex, 'rgba(0,0,0,1)'); Mx.addColorStop(1, 'rgba(0,0,0,0)'); o2.fillStyle = Mx; o2.fillRect(0, 0, oc.width, oc.height);
+    g2.drawImage(oc, (W - cw) / 2, top, cw, chh); });
+  cv.className = 'sp31c'; sp.appendChild(cv);
+  const ui = document.createElement('div'); ui.className = 'sp31u'; ui.innerHTML = '<div class="sp31b"><i></i></div><p class="sp31t">正在準備牧場…</p><small class="sp31v">© 2026 畜牧防線工作室</small>'; sp.appendChild(ui); document.body.appendChild(sp);
+  const bar = ui.querySelector('.sp31b i'), tx = ui.querySelector('.sp31t'); let done = false, gone = false;
+  const go = () => { if (gone) return; gone = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 500); };
+  sp.addEventListener('pointerdown', () => { if (done) go(); else { SKIP31 = 1; } });
+  const jobs = []; try { const seen = new Set(); for (const ch of ['pig', 'broiler', 'layer', 'dairy', 'duck']) { let r = null; try { r = CORE.newRun(1, { ch }); } catch (_) {} if (!r) continue; for (const c of r.deck) { const k = c.id + (c.up ? '+' : ''); if (seen.has(k)) continue; seen.add(k); jobs.push(() => { cardCanvas(c, 0.78); cardCanvas(c, 0.6); }); } }
+    const foes = new Set(); for (const id in CORE.ENEMIES) { const E = CORE.ENEMIES[id]; if (!E.boss && !E.elite && E.act === 1) foes.add(id); } if (typeof eWarm === 'function') jobs.push(() => eWarm([...foes].slice(0, 8), 0.62)); } catch (_) {}
+  const total = Math.max(1, jobs.length), t0 = performance.now(); let SKIP31 = 0;
+  const step = () => { const s0 = performance.now(); while (jobs.length && performance.now() - s0 < 12 && !SKIP31) { try { jobs.shift()(); } catch (_) {} } const p = SKIP31 ? 1 : 1 - jobs.length / total; bar.style.width = Math.round(8 + p * 92) + '%';
+    if (jobs.length && !SKIP31 && performance.now() - t0 < 4000) { requestAnimationFrame(step); return; } done = true; bar.style.width = '100%'; tx.textContent = '點一下開始'; tx.classList.add('rdy'); setTimeout(go, SKIP31 ? 0 : (PROG.set.anim ? 700 : 200)); };
+  requestAnimationFrame(step); }
 
 /* 防疫牌局 v2 — 畫面與操作（卡通風1） */
 const $ = s => document.querySelector(s);
@@ -4851,7 +5174,7 @@ let cv = null, g = null, SC = 1, DPR = 1, BG = null, FX = [], SHAKE = 0, BUSY = 
 let TUT = null, PRED = new Map();
 let EXPB = null, PREV = null, TGT = null, DRAG = null, ENDARM = 0, LOCK = null, PRESS = null; // PREV: 放大預覽中的牌；TGT: 選目標中的牌
 function battleHTML() { return `${topbar()}<div id="stage"><canvas id="cv"></canvas></div>`; }
-function setupBattle() { cv = $('#cv'); const top = cv.getBoundingClientRect().top, aw = Math.min(innerWidth, 520) - 4, ah = Math.max(420, innerHeight - top - 4); SC = aw / CW; CH = Math.round(ah / SC); if (CH < 700) { CH = 700; SC = ah / 700; } if (CH > 920) CH = 920;
+function setupBattle() { cv = $('#cv'); const top = cv.getBoundingClientRect().top, aw = Math.min(innerWidth, 520) - 4, ah = Math.max(420, innerHeight - top - 4 - SAB31()); SC = aw / CW; CH = Math.round(ah / SC); if (CH < 700) { CH = 700; SC = ah / 700; } if (CH > 920) CH = 920;
   HANDY = CH - 96; CTRL = CH - 216; PANEL = CTRL - 32; EY = Math.round(PANEL * 0.53); PP.y = PANEL - 96;
   DPR = Math.min(2, devicePixelRatio || 1); cv.style.width = CW * SC + 'px'; cv.style.height = CH * SC + 'px'; cv.width = Math.round(CW * SC * DPR); cv.height = Math.round(CH * SC * DPR); g = cv.getContext('2d'); BG = drawBG(); }
 function drawBG() {
@@ -5037,7 +5360,7 @@ let TUTB = {};
 function drawTut() { const S = TUTS[TUT.i], a = S.at(), pulse = Math.sin(CLK * 4); g.save(); g.setTransform(SC * DPR, 0, 0, SC * DPR, 0, 0);
   g.fillStyle = 'rgba(16,34,60,.66)'; g.beginPath(); g.rect(0, 0, CW, CH); g.arc(a.x, a.y, a.r, 0, Math.PI * 2, true); g.fill();
   g.lineWidth = 5; g.strokeStyle = '#FFE14D'; g.setLineDash([12, 8]); g.lineDashOffset = -CLK * 30; T.circ(g, a.x, a.y, a.r + 3 + pulse * 2); g.stroke(); g.setLineDash([]);
-  const below = a.y < CH * 0.45, bx = 18, bw = CW - 36; g.font = `800 14px ${F}`; const lines = []; let cur = ''; for (const ch of S.t) { if (g.measureText(cur + ch).width > bw - 36 && !'，。、；：」）！？'.includes(ch)) { lines.push(cur); cur = ch; } else cur += ch; } lines.push(cur);
+  const below = a.y < CH * 0.45, bx = 18, bw = CW - 36; g.font = `800 14px ${F}`; const lines = wrapCJK31(g, S.t, bw - 36);
   const bh = 64 + lines.length * 21 + 50, by = below ? Math.min(CH - bh - 14, a.y + a.r + 22) : Math.max(14, a.y - a.r - 22 - bh);
   const ay = below ? a.y + a.r + 4 + Math.abs(pulse) * 6 : a.y - a.r - 4 - Math.abs(pulse) * 6; g.save(); g.translate(a.x, ay); if (!below) g.rotate(Math.PI); g.beginPath(); g.moveTo(0, 0); g.lineTo(12, 16); g.lineTo(-12, 16); g.closePath(); T.fs(g, '#FFE14D', 3); g.restore();
   cbox(g, bx, by, bw, bh, 22, 'cream', 5, 3.5); stext(g, `新手教學 ${TUT.i + 1} / ${TUTS.length}`, bx + 20, by + 24, 15, '#fff', 5, 'left');
@@ -5301,9 +5624,11 @@ function settingsHTML() { const S = PROG.set, seg = (k, opts) => `<div class="se
   <div class="srow"><b>音量</b><input type="range" id="vol" min="0" max="1" step="0.1" value="${PROG.snd ? S.vol : 0}"></div>
   <div class="srow"><b>震動</b>${seg('vib', [[1, '開'], [0, '關']])}</div>
   <div class="srow"><b>戰鬥動畫</b>${seg('anim', [[1, '開'], [0, '關']])}</div><p class="hint">關掉後不顯示傷害數字、粒子特效、畫面晃動和換頁動畫。</p>
+  <div class="srow"><b>結束回合確認</b>${seg('endc', [[1, '開'], [0, '關']])}</div><p class="hint">還有預算和能出的牌時，按「結束回合」會先提醒一次，避免誤觸。</p>
   <div class="srow"><b>高對比</b>${seg('hc', [[1, '開'], [0, '關']])}</div><p class="hint">「對症」改藍色、「效果不佳」改橘色，加強文字對比，色弱也好分辨。</p>
   <div class="srow"><b>字體大小</b>${seg('fs', [[0.9, '小'], [1, '中'], [1.15, '大']])}</div>
   <div class="srow"><b>背景音樂</b>${seg('mus', [[0.5, '開'], [0, '關']])}</div>
+  <div class="srow"><b>畫質</b>${seg('q31', [[0, '自動'], [1, '高'], [2, '省電']])}</div><p class="hint">「自動」會在手機跑不動時自動減少特效，維持流暢。</p>
   <div class="srow"><b>省電模式</b>${seg('eco', [[1, '開'], [0, '關']])}</div><p class="hint">降低畫面更新率，比較省電；動畫會稍微不那麼滑順。</p>
   <div class="srow"><b>存檔</b><button class="btn sm" data-act="saves">匯出／匯入／備份</button></div>
   <div class="srow"><b>提示程度</b><div class="seg">${[[0, '自動'], [1, '完整'], [2, '精簡']].map(([v, l]) => `<button class="${(S.hint ?? (S.tips === 0 ? 2 : 0)) === v ? 'on' : ''}" data-hint="${v}">${l}</button>`).join('')}</div></div><p class="hint">自動：剛開始會多教一點，熟悉後只在危險時提醒。戰鬥中隨時可以點左側「？」看說明。</p>
@@ -5432,7 +5757,7 @@ $('#homeBtn').addEventListener('click', () => { sfx('tap'); goHome(); });
 $('#sndBtn').addEventListener('click', () => { sfx('tap'); openSettings(); });
 addEventListener('resize', () => { if (SCREEN === 'battle') setupBattle(); });
 applySet(); render(); requestAnimationFrame(loop);
-(() => { const sp = document.createElement('div'); sp.id = 'splash'; const w = Math.min(560, innerWidth - 24), h = Math.round(w * 0.5625); sp.appendChild(artCanvas(w, h, g2 => drawCover1(g2, w, h))); const p = document.createElement('p'); p.textContent = '點一下開始'; sp.appendChild(p); document.body.appendChild(sp); const go = () => { if (sp.classList.contains('out')) return; sp.classList.add('out'); setTimeout(() => sp.remove(), 500); }; sp.addEventListener('pointerdown', go); setTimeout(go, PROG.set.anim ? 1400 : 600); })();
+splash31();
 </script>
 <script>if('serviceWorker' in navigator && location.protocol==='https:' && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body>
