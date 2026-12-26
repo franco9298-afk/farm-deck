@@ -5707,6 +5707,94 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-ftab
   if (b.dataset.dbuy) { const k = b.dataset.dbuy, D = DECOR35.find(x => x[0] === k); if (!D || PROG.decor[k] || PROG.pts < D[2]) return; askConfirm(`購買「${D[1]}」？`, `花 ${D[2]} 防疫積分，擺在牧場裡。`, '購買', () => { const lv0 = farmLv35().lv; PROG.pts -= D[2]; PROG.decor[k] = 1; delete PROG.decorOff[k]; saveProg(); sfx('coin'); buzz(20); const y = scrollY; render(); scrollTo(0, y); const lv1 = farmLv35().lv; toast(lv1 > lv0 ? `牧場升到 Lv ${lv1}！` : `${D[1]} 擺好了`); }); return; }
   if (b.dataset.dtog) { const k = b.dataset.dtog; if (PROG.decorOff[k]) delete PROG.decorOff[k]; else PROG.decorOff[k] = 1; saveProg(); sfx('tap'); const y = scrollY; render(); scrollTo(0, y); } }, true);
 { const _rd35 = render; render = function () { const r = _rd35.apply(this, arguments); try { if (SCREEN === 'farm') { const h = document.getElementById('farm35'); if (h) farmScene35(h); document.querySelectorAll('[data-dart]').forEach(el => { if (!el.firstChild) el.appendChild(decorIcon35(el.dataset.dart)); }); } else cancelAnimationFrame(FARM35.raf); if (SCREEN === 'home') { const s = document.querySelector('section.home'); if (s) { s.classList.add('h35'); const m = s.querySelector('.modes'), st = s.querySelector('.minirow [data-act=story]'); if (m && st) { st.classList.remove('mini'); m.appendChild(st); } } } } catch (err) { console.error(err); } return r; }; }
+/* ═══ v36：美感把關 — 頂部資訊列同色系邊框、緞帶標題重做、選牌區整齊排列 ═══ */
+(() => {
+  const rib = (body, edge, tail, fold) => 'url("data:image/svg+xml,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="46" viewBox="0 0 240 46">
+<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${body[0]}"/><stop offset="1" stop-color="${body[1]}"/></linearGradient></defs>
+<path d="M2 12 H40 V44 H2 L13 28 Z" fill="${tail}" stroke="${edge}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M238 12 H200 V44 H238 L227 28 Z" fill="${tail}" stroke="${edge}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M28 36 L40 44 V36 Z" fill="${fold}" stroke="${edge}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M212 36 L200 44 V36 Z" fill="${fold}" stroke="${edge}" stroke-width="2" stroke-linejoin="round"/>
+<rect x="27.5" y="2" width="185" height="34" rx="9" fill="url(#b)" stroke="${edge}" stroke-width="2.5"/>
+<path d="M35 6.5 H205" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>
+</svg>`) + '")';
+  const RIB = rib(['#FFCB6B', '#F29A2E'], '#B8621A', '#E98A2A', '#A8541A');
+  const ink = c => `0 2px 0 ${c},1.6px 0 0 ${c},-1.6px 0 0 ${c},0 -1.6px 0 ${c},1.2px 1.2px 0 ${c},-1.2px 1.2px 0 ${c},1.2px -1.2px 0 ${c},-1.2px -1.2px 0 ${c}`;
+  const css = `
+/* 頂部列：每顆膠囊的邊框、陰影都取自己的同色系深色，圖示圓片同心內嵌 */
+html body .top{gap:4px!important;align-items:center}
+html body .top .tb{height:36px!important;border-radius:18px!important;border-width:2.5px!important;border-style:solid!important;padding:0 7px 0 3px!important;gap:3px!important;overflow:hidden;position:relative;isolation:isolate}
+html body .top .tb>i{width:26px!important;height:26px!important;margin:0!important;border:2px solid #fff!important;box-shadow:0 1px 2px rgba(0,0,0,.18)!important;flex:0 0 auto}
+html body .top .tb b{font-size:15px!important}
+html body .top .tb.fl{flex:1 1 auto!important;min-width:0!important;justify-content:center}
+html body .top .tb.hpb{background:linear-gradient(180deg,#2F7D43,#246A37)!important;border-color:#1C5A2E!important;box-shadow:0 3px 0 #1C5A2E,inset 0 2px 0 rgba(255,255,255,.18)!important;padding-bottom:0!important}
+html body .top .tb.hpb .mhp{position:absolute!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;height:auto!important;border-radius:0!important;background:transparent!important;z-index:-1!important}
+html body .top .tb.hpb .mhp i{border-radius:0!important;background:linear-gradient(180deg,#8EDC74 0%,#5CC35A 48%,#3FA84A 52%,#3A9E48 100%)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.4)!important}
+html body .top .tb.hpb:has(.mhp.lo){background:linear-gradient(180deg,#8A2A22,#74211B)!important;border-color:#6A1D17!important;box-shadow:0 3px 0 #6A1D17,inset 0 2px 0 rgba(255,255,255,.18)!important}
+html body .top .tb.hpb .mhp.lo i{background:linear-gradient(180deg,#FF9A8A 0%,#F2604F 50%,#D8392E 100%)!important}
+html body .top .tb.hpb b{color:#fff!important;text-shadow:${ink('#1C5A2E')}!important}
+html body .top .tb.hpb:has(.mhp.lo) b,html body .top .tb.hpb:has(.mhp.lo) small{text-shadow:${ink('#6A1D17')}!important}
+html body .top .tb.hpb small{color:#fff!important;font-size:11px!important;text-shadow:${ink('#1C5A2E')}!important}
+html body .top .tb.hpb .ico-ch{background:linear-gradient(180deg,#FFD3DE,#FF8FAE)!important}
+html body .top .tb.gold{background:linear-gradient(180deg,#FFE98A 0%,#FFD24D 50%,#F4B832 100%)!important;border-color:#C9900F!important;box-shadow:0 3px 0 #C9900F,inset 0 2px 0 rgba(255,255,255,.6)!important}
+html body .top .tb.gold b{color:#6A4300!important;text-shadow:0 1px 0 rgba(255,255,255,.6)!important}
+html body .top .tb.gold .ico-coin{background:linear-gradient(180deg,#FFF3B8,#FFD24D)!important}
+html body .top .tb.fl{background:linear-gradient(180deg,#FFFFFF,#EAF4FD)!important;border-color:#8DB6DA!important;box-shadow:0 3px 0 #8DB6DA,inset 0 2px 0 #fff!important;color:#1C4F80!important;padding:0 6px!important;font-size:12px!important;white-space:nowrap;text-overflow:ellipsis}
+html body .top .tb.deckb{background:linear-gradient(180deg,#7DC0F0 0%,#4A9CE0 50%,#2F84CC 100%)!important;border-color:#1F64A3!important;box-shadow:0 3px 0 #1F64A3,inset 0 2px 0 rgba(255,255,255,.45)!important}
+html body .top .tb.deckb b{color:#fff!important;text-shadow:${ink('#1F64A3')}!important}
+html body .top .tb.deckb .ico-deck{background:linear-gradient(180deg,#FFFFFF,#DDEFFC)!important}
+html body .top .ib.sm{width:34px!important;height:34px!important;flex:0 0 auto;border-color:#D69A1C!important;box-shadow:0 3px 0 #C28A14,inset 0 2px 0 rgba(255,255,255,.6)!important}
+/* 設備列：白色圓片＋淺藍邊，與季節膠囊同一家族 */
+html body .relics{padding:6px 12px 2px!important;gap:6px!important}
+html body .relics .rel{width:36px!important;height:36px!important;border-radius:50%!important;background:linear-gradient(180deg,#fff,#EAF4FD)!important;border:2.5px solid #8DB6DA!important;box-shadow:0 3px 0 #8DB6DA!important;display:inline-flex;align-items:center;justify-content:center;padding:0!important}
+html body .relics .rel{position:relative}
+html body .relics .rel::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px #fff;pointer-events:none}
+html body .relics .rel canvas{width:31px!important;height:31px!important;flex:0 0 auto;transform:scale(1.3);clip-path:circle(11.9px at 50% 50%)}
+
+/* 緞帶標題：整條用向量繪製，尾巴、折角、邊框同色系，不再有色塊錯位 */
+html body .page>h3.sec,html body .tp34>h3.sec{display:block!important;width:max-content;max-width:calc(100% - 8px);box-sizing:border-box;height:46px;margin:22px auto 4px!important;padding:0 52px 10px!important;line-height:36px;font-size:17px!important;color:#fff!important;background:none!important;border:0!important;border-style:solid!important;border-width:0 52px!important;border-image:${RIB} 0 52 fill / 0 52px stretch!important;box-shadow:none!important;text-shadow:${ink('#9A4A10')}!important;letter-spacing:1px}
+html body .page>h3.sec,html body .tp34>h3.sec{padding:0 6px 10px!important}
+html body .page>h3.sec::before,html body .page>h3.sec::after,html body .tp34>h3.sec::before,html body .tp34>h3.sec::after{content:none!important;display:none!important}
+html body .page>h3.sec+.hint,html body .page>h3.sec+p.sub{margin:2px 0 12px!important;font-size:13px;color:#24527F;font-weight:800}
+
+/* 選牌區：三張同排、提示標籤統一成同寬同樣式，整齊對齊 */
+html body #pick{background:none!important;padding:4px 0 6px!important;flex-wrap:nowrap!important;gap:8px!important;align-items:flex-start!important;border-radius:0!important}
+html body #pick .pcol{width:113px;gap:6px!important}
+html body #pick .phint,html body #pick .ar16{width:113px;max-width:113px!important;gap:4px!important}
+html body #pick .phint span,html body #pick .ar16 span{box-sizing:border-box;width:113px;max-width:113px!important;min-height:24px;height:auto;line-height:14px;padding:3px 7px!important;border-radius:12px!important;font-size:11px!important;font-weight:900;text-align:center;white-space:normal!important;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;background:#fff!important;border:2px solid var(--c,#8DB6DA)!important;color:var(--c,#1C4F80)!important;box-shadow:0 2px 0 rgba(16,40,72,.12)!important;text-shadow:none!important}
+html body #pick .phint .ph-g{--c:#3A9E48}
+html body #pick .phint .ph-b{--c:#2F7FCC}
+html body #pick .phint .ph-w{--c:#7A8A9C}
+html body #pick .ar16 span.hit{box-shadow:0 0 0 2px #FFE15A,0 2px 0 rgba(16,40,72,.12)!important}
+
+html body .page p,html body .objr,html body .rwi b,html body .rwi small{text-wrap:balance}
+html body .objr.ok{background:linear-gradient(180deg,#E3F5D6,#CDEBB8)!important;border-color:#86C26C!important;box-shadow:0 4px 0 #86C26C!important;color:#2C5E2E}
+html body .f35t.on{border-color:#C9900F!important;box-shadow:0 3px 0 #C9900F!important}
+html body .f35t{border-color:#D9CFC0!important}
+html body .chc.lk18{border-color:#CFC4B0!important}
+@media (max-width:375px){
+html body .top{gap:3px!important}
+html body .top .tb{padding:0 5px 0 2px!important;gap:2px!important;height:34px!important}
+html body .top .tb>i{width:23px!important;height:23px!important}
+html body .top .tb b{font-size:13.5px!important}
+html body .top .tb.hpb small{font-size:10px!important}
+html body .top .tb.fl{font-size:11px!important;padding:0 4px!important}
+html body .top .ib.sm{width:30px!important;height:30px!important}
+html body #pick{flex-wrap:wrap!important}
+}
+/* 已領取：清楚的完成狀態，不再整塊變灰 */
+html body .rwi>b:last-child{grid-row:span 2;align-self:center}
+html body .rwi{align-items:center!important}
+html body .rwi:disabled[data-take]{opacity:1!important;background:linear-gradient(180deg,#F3FBEE,#E4F5DA)!important;border-color:#8FCB78!important;box-shadow:0 3px 0 #8FCB78!important}
+html body .rwi:disabled[data-take] b{color:#2F7A3A!important}
+html body .rwi:disabled[data-take] small{color:#5C8A5E!important}
+html body .rwi:disabled[data-take] span{filter:saturate(.9)}
+`;
+  const st = document.createElement('style'); st.id = 'v36css'; st.textContent = css;
+  const put = () => document.head.appendChild(st);
+  put(); setTimeout(put, 0);
+})();
 
 /* 防疫牌局 v2 — 畫面與操作（卡通風1） */
 const $ = s => document.querySelector(s);
@@ -6241,8 +6329,8 @@ function enemyInfo(e) { const sts = Object.entries(e.st).filter(([k, v]) => v > 
 function withHints(el, id) { const hs = pickHints(id); const box = document.createElement('div'); box.className = 'pcol'; box.appendChild(el); if (hs.length) box.insertAdjacentHTML('beforeend', `<div class="phint">${hs.map(([c, t]) => `<span class="ph-${c}">${esc(t)}</span>`).join('')}</div>`); return box; }
 function rewardHTML() { const R = CTX.reward; return `${topbar()}<section class="page"><h2>${CTX.kind === 'boss' ? '打倒頭目！' : CTX.kind === 'elite' ? '擊退重大疫病！' : '疫情控制住了'}</h2>
   ${R.obj ? `<p class="objr ${R.objOk ? 'ok' : ''}">${R.objOk ? '✓ 達成' : '✗ 沒達成'}戰鬥目標「${esc(CORE.OBJ[R.obj].n)}」${R.objOk ? '：基金 +25、獎勵牌都是升級版' : ''}</p>` : ''}
-  <div class="rw">${R.gold ? `<button class="rwi" data-take="gold" ${R.taken.gold ? 'disabled' : ''}><span id="rwcoin"></span><b>${R.taken.gold ? '已領取' : `防疫基金 +${R.gold}`}</b></button>` : ''}
-  ${R.relic ? `<button class="rwi" data-take="relic" ${R.taken.relic ? 'disabled' : ''}><span id="rwrel"></span><b>${R.taken.relic ? '已領取' : `設備：${esc(CORE.RELICS[R.relic].n)}`}</b><small>${esc(CORE.RELICS[R.relic].d)}</small></button>` : ''}</div>
+  <div class="rw">${R.gold ? `<button class="rwi" data-take="gold" ${R.taken.gold ? 'disabled' : ''}><span id="rwcoin"></span><b>${R.taken.gold ? `✓ 已領取　防疫基金 +${R.gold}` : `防疫基金 +${R.gold}`}</b></button>` : ''}
+  ${R.relic ? `<button class="rwi" data-take="relic" ${R.taken.relic ? 'disabled' : ''}><span id="rwrel"></span><b>${R.taken.relic ? `✓ 已領取　${esc(CORE.RELICS[R.relic].n)}` : `設備：${esc(CORE.RELICS[R.relic].n)}`}</b><small>${esc(CORE.RELICS[R.relic].d)}</small></button>` : ''}</div>
   ${R.bossRelics && !R.taken.boss ? `<h3 class="sec">選一個頭目設備</h3><div class="brel">${R.bossRelics.map(k => `<button class="rwi" data-brel="${k}"><span data-ric="${k}"></span><b>${esc(CORE.RELICS[k].n)}</b><small>${esc(CORE.RELICS[k].d)}</small></button>`).join('')}</div>` : ''}
   ${!R.taken.card ? `<h3 class="sec">${CTX.kind === 'boss' ? '選一張傳說牌' : '選一張牌加入牌組'}</h3><p class="hint">點卡牌可以放大看說明</p><div class="pick" id="pick"></div><button class="btn" data-act="skipcard">不拿牌</button>` : ''}
   <button class="btn go" data-act="${CTX.kind === 'boss' ? 'nextact' : 'tomap'}" style="margin-top:10px">${CTX.kind === 'boss' ? (RUN.act >= 3 ? `進入無盡第 ${RUN.act - 1} 週` : `前往第 ${RUN.act + 1} 幕`) : '回到地圖'}</button></section>`; }
